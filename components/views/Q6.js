@@ -9,6 +9,7 @@ import { Split, occDetail } from '../Detail';
 import { RankedBars } from '../charts';
 import DataTable from '../DataTable';
 import Sections from '../Sections';
+import Reach from './Reach';
 import { awardMix, credGap } from '@/lib/insight';
 
 // Callout and N below are used only by the section(s) hidden further down. Kept
@@ -332,6 +333,11 @@ export default function Q6({ lw, setLw, section }) {
                 </Picker>
               </>
             ),
+          },
+          {
+            id: 'what-vscs-reaches',
+            label: 'What VSCS reaches',
+            render: () => <Reach />,
           },
           // --- Hidden for now ---------------------------------------------
           // Methods defines linked completions under "What the measures mean".
