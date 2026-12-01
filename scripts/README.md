@@ -101,6 +101,38 @@ Change them here, not in the app.
 - **VSCS = `[230861, 231165]`** — Community College of Vermont and Vermont State
   University. UVM (231174) is deliberately excluded; it is not part of VSCS.
 
+## Building while a dev server is running
+
+Use `python scripts/next_build.py`, not `next build`.
+
+`next build` writes `.next`, which is the directory `next dev` serves from.
+Build while a dev server is up and that server starts 404ing its own chunks.
+The trap is how quietly it fails: **the sidebar still renders, so a check that
+only asks "did the page load?" passes**, while the section under test is blank.
+Restarting afterwards then hits the port the old process still holds, the new
+one exits on `EADDRINUSE`, and the broken server carries on serving.
+
+Measured on one section, same server, three states:
+
+| | sidebar items | section renders | 4xx/5xx |
+| --- | --- | --- | --- |
+| before any build | 19 | yes | 0 |
+| after `next_build.py` | 19 | yes | 0 |
+| after bare `next build` | 19 | **no** | **5** |
+
+`next_build.py` checks whether anything holds the dev port and sets
+`NEXT_DIST_DIR=.next-verify` when something does, so the build goes elsewhere
+and the dev server is left alone. With nothing running it builds into `.next`
+as usual. `next.config.mjs` has honoured `NEXT_DIST_DIR` for a while and
+`.gitignore` already carried `.next-verify`; nothing was wired to either, which
+is why the hatch only helped whoever remembered it existed.
+
+```
+python scripts/next_build.py              # port from VT_PORT, else 3205
+python scripts/next_build.py --port 3010
+python scripts/next_build.py -- --debug   # after -- goes to next build
+```
+
 ## Known data traps
 
 - **October 2025 CPS is missing nationally**, so 2025 is an 11-month average.
