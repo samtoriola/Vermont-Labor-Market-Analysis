@@ -163,11 +163,15 @@ export default function Reach() {
                 unit: 'jobs',
               }}
             >
-              <div className="reachcols">
+              <div className="reachstack">
                 <div>
                   <h4 className="reachhead">
                     Occupation group{' '}
-                    <span>{live ? '— click again to clear' : '— click one to filter'}</span>
+                    <span>
+                      {live
+                        ? '— showing ' + live + ', click it again for all of them'
+                        : '— click one to open the jobs inside it'}
+                    </span>
                   </h4>
                   <RankedBars
                     rows={groups.map((g) => ({
@@ -178,18 +182,24 @@ export default function Reach() {
                       active: live === g.f,
                     }))}
                     opts={{
-                      labelWidth: 214,
+                      labelWidth: 248,
                       keepFill: true,
                       valueLabel: 'Openings a year',
                       valueHead: 'OPENINGS',
-                      clickHint: 'Click to filter the list',
+                      clickHint: 'Click to open the jobs inside it',
                       aria: 'Openings a year by occupation group',
                     }}
                   />
                 </div>
                 <div>
                   <h4 className="reachhead">
-                    {live || 'Jobs'} <span>— most openings first</span>
+                    {live ? 'Jobs in ' + live : 'Every job on this side'}{' '}
+                    <span>— most openings first</span>
+                    {live ? (
+                      <button type="button" className="reachclear" onClick={() => setFam(null)}>
+                        Show all groups
+                      </button>
+                    ) : null}
                   </h4>
                   <RankedBars
                     rows={show.map((r) => ({
@@ -222,7 +232,7 @@ export default function Reach() {
                       ],
                     }))}
                     opts={{
-                      labelWidth: 268,
+                      labelWidth: 300,
                       valueLabel: 'Openings a year',
                       valueHead: 'OPENINGS',
                       rightHead: band === 0 ? 'PER 100' : undefined,
