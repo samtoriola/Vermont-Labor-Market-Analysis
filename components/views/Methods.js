@@ -229,6 +229,15 @@ export default function Methods({ lw }) {
             },
             {
               cells: [
+                'VSCS alignment · Graduate alignment (Mock 1)',
+                'Graduates a year from VSCS or every Vermont college, as a share of each occupation group’s credential openings, or as openings per graduate by program',
+                'IPEDS 2020–2024 · Lightcast distance-education completions · tailored CIP-to-SOC taxonomy · Lightcast openings and entry credential',
+                'public/mock1/graduate-alignment.html (built in the CIP-SOC Taxonomy folder)',
+                '—',
+              ],
+            },
+            {
+              cells: [
                 'Regions · County map',
                 'County attainment, median income and the local cost floor',
                 'ACS 5-year · MIT by county · simplified county outlines',
@@ -291,6 +300,10 @@ export default function Methods({ lw }) {
             [
               'Linked completions',
               'CIP-to-SOC is many-to-many, so each program’s completions are split across its linked occupations in proportion to their Vermont employment. A model of where graduates go, not an observation of it.',
+            ],
+            [
+              'Graduate alignment (Mock 1)',
+              'A provisional panel built on a different link from the rest of this tab. Graduates are 2020–2024 IPEDS completions (first majors) averaged to one year, for VSCS and for every Vermont college, with online completions at Champlain and Norwich removed because most of those students live out of state. Programs link to occupations through a tailored CIP-to-SOC taxonomy. It starts from the NCES crosswalk and keeps or adds occupations according to where Vermont graduates of that program actually work; national graduates are used only where Vermont data is too thin. The VSCS links were reviewed by hand; those for other colleges apply the same rules automatically and are unreviewed. A program’s graduates are split by the share entering each linked occupation. Liberal arts and general studies are not linked and are listed under the chart. By occupation group, the bar is graduates ÷ openings that ask for a credential (17,437 a year). By program, each occupation’s openings are shared among every Vermont graduate trained for it, and a program’s figure is its share of openings ÷ its graduates. The reference line is the Vermont average, 1.9 openings per graduate. Openings include experienced hires and people moving in, so a program below the average can still place its graduates.',
             ],
           ]}
         />

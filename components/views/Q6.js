@@ -9,7 +9,8 @@ import { Split, occDetail } from '../Detail';
 import { RankedBars } from '../charts';
 import DataTable from '../DataTable';
 import Sections from '../Sections';
-import Reach from './Reach';
+import Reach from './Reach'; // eslint-disable-line no-unused-vars -- section hidden below
+import GradMock from './GradMock';
 import { awardMix, credGap } from '@/lib/insight';
 
 // Callout and N below are used only by the section(s) hidden further down. Kept
@@ -334,10 +335,18 @@ export default function Q6({ lw, setLw, section }) {
               </>
             ),
           },
+          // Hidden for now -- replaced by Graduate alignment (Mock 1). Reach.js and
+          // data/reach.json are untouched; restore by uncommenting this block and
+          // its entry in lib/nav.js.
+          // {
+          //   id: 'what-vscs-reaches',
+          //   label: 'What VSCS reaches',
+          //   render: () => <Reach />,
+          // },
           {
-            id: 'what-vscs-reaches',
-            label: 'What VSCS reaches',
-            render: () => <Reach />,
+            id: 'graduate-alignment-mock-1',
+            label: 'Graduate alignment (Mock 1)',
+            render: () => <GradMock />,
           },
           // --- Hidden for now ---------------------------------------------
           // Methods defines linked completions under "What the measures mean".

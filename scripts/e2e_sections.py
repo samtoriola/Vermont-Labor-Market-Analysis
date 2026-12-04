@@ -85,6 +85,15 @@ with sync_playwright() as pw:
             panels = pg.locator(".view .panel").count()
             charts = pg.locator(".view svg.chart, .view table").count()
             howto = pg.locator(".view .howto").count()
+            # A provisional mock (components/views/GradMock.js) is a framed page
+            # built outside the app, with its own panel, chart and how-to note.
+            # Count those inside the frame instead.
+            if pg.locator(".view iframe").count():
+                fr = pg.frame_locator(".view iframe").first
+                fr.locator("#chart svg").first.wait_for(timeout=5000)
+                panels = fr.locator(".panel").count()
+                charts = fr.locator("#chart svg").count()
+                howto = fr.locator("#howto").count()
             print("%-18s %-26s %6d %6d %5d" % (group, label, panels, charts, howto))
 
             if not panels:
