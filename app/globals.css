@@ -2887,3 +2887,10 @@ thead th[aria-sort='descending'] .sortmark {
   font-weight: 400;
   color: var(--ink-3);
 }
+
+/* VSCS alignment -- Demand and supply (observed) */
+.obsdet { margin-top: 14px; }
+.obsdet h4 { margin: 0 0 7px; font: 700 var(--t-xs) / 1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.obswarn { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.obswarn p { margin: 0; font-size: var(--t-xs); color: var(--ink-2); max-width: 74ch; }
+.obswarn strong { color: var(--ink); }

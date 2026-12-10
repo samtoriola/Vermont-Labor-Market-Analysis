@@ -11,6 +11,7 @@ import DataTable from '../DataTable';
 import Sections from '../Sections';
 import Reach from './Reach'; // eslint-disable-line no-unused-vars -- section hidden below
 import GradMock from './GradMock';
+import Observed from './Observed';
 import { awardMix, credGap } from '@/lib/insight';
 
 // Callout and N below are used only by the section(s) hidden further down. Kept
@@ -347,6 +348,11 @@ export default function Q6({ lw, setLw, section }) {
             id: 'graduate-alignment-mock-1',
             label: 'Graduate alignment (Mock 1)',
             render: () => <GradMock />,
+          },
+          {
+            id: 'observed-demand-supply',
+            label: 'Demand and supply (observed)',
+            render: () => <Observed />,
           },
           // --- Hidden for now ---------------------------------------------
           // Methods defines linked completions under "What the measures mean".
