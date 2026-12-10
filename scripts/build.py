@@ -9,11 +9,12 @@ PRIMARY SOURCE (window-consistent, 2021-2025):
   employees). Definitions and their reconciliation against the old Analyst export are in
   corelmi.py.
 
-STILL FROM LIGHTCAST ANALYST EXPORTS (to be moved to BigQuery tab by tab):
+INDUSTRIES: corelmi.load_vt_industries() - Core LMI dat_ind, detailed NAICS, classes 1+2,
+  jobs 2021-2025 and WAGES per job (the old export's "Avg. Earnings Per Job" added
+  supplements, ~22% higher; wages keep industry pay on the occupations' basis).
+
+STILL FROM A LIGHTCAST ANALYST EXPORT (to be moved to BigQuery tab by tab):
   Job_Postings_Table_Vermont_...csv  - unique postings Jan 2021 - Jan 2026 by SOC
-  Industry_Table_..._2f9f3aeb90250b18.csv - 947 NAICS; carries ONLY 2001 and 2025 job
-    columns, so NO 2021 baseline exists at sector level. Sector change is therefore
-    omitted rather than shown out-of-window.
   sandbox.mit_living_wage_2025 - Vermont state + 14 counties
 
 ANNUALISATION: "2021 - 2025 Openings" is a cumulative total across the 2021->2025 span.
@@ -23,11 +24,10 @@ ANNUALISATION: "2021 - 2025 Openings" is a cumulative total across the 2021->202
 import pandas as pd, numpy as np, json, os
 
 from build_maps import SOC_MAJOR, NAICS_SECTOR
-from corelmi import load_vt_occ, meta
+from corelmi import load_vt_occ, load_vt_industries, meta
 
 FOLDER = r"G:\My Drive\Vermont Labor Market Analysis"
 POST = os.path.join(FOLDER, "Job_Postings_Table_Vermont_46d10895226907a6.csv")
-IND = os.path.join(FOLDER, "Industry_Table_All_Industries_in_Vermont_2f9f3aeb90250b18.csv")
 
 OPEN_YEARS = 4
 HOURS = 2080.0
@@ -35,7 +35,7 @@ HOURS = 2080.0
 upd = load_vt_occ()
 META = meta()
 post = pd.read_csv(POST, encoding="utf-8-sig")
-ind = pd.read_csv(IND, encoding="utf-8-sig", low_memory=False)
+ind = load_vt_industries()
 
 EDU_TIER = {
  "No formal educational credential":"No formal credential",
@@ -272,9 +272,10 @@ out["allOcc"] = [
      "t": r["tier"], "f": r["family"]}
     for _, r in o.iterrows() if r["family"] not in ("Military", "Other")]
 
-# ---- industry: 2025 level only. The export has no 2021 column, so sector-level
-# change over the study window is NOT available and is deliberately omitted.
+# ---- industry: Core LMI carries every year, so sectors now have a 2021 baseline
+# (j21, chg, chgPct). The page does not draw sector change yet.
 ind2 = pd.DataFrame({"naics": ind["NAICS"].astype(str),
+                     "jobs21": ind["2021 Jobs"].astype(float),
                      "jobs25": ind["2025 Jobs"].astype(float),
                      "earn": ind["Avg. Earnings Per Job"].astype(float)})
 ind2["p2"] = ind2["naics"].str[:2].astype(int)
@@ -291,7 +292,9 @@ for s, d in ind2.groupby("sector"):
     if j <= 0:
         continue
     m = d["earn"] > 0
-    secrows.append({"s": s, "j": round(j),
+    j21 = float(d["jobs21"].sum())
+    secrows.append({"s": s, "j": round(j), "j21": round(j21), "chg": round(j - j21),
+                    "chgPct": round((j - j21) / j21 * 1000) / 10 if j21 else None,
                     "earn": (round(float(np.average(d.loc[m, "earn"],
                               weights=d.loc[m, "jobs25"]))) if m.any() and
                               d.loc[m, "jobs25"].sum() > 0 else None),
@@ -299,8 +302,8 @@ for s, d in ind2.groupby("sector"):
                     "nnaics": int(len(d))})
 secrows.sort(key=lambda r: -r["j"])
 out["sectors"] = secrows
-out["sectorNote"] = ("industry export carries only 2001 and 2025 job columns; "
-                     "no 2021 baseline, so sector change over the window is unavailable")
+out["sectorNote"] = ("Core LMI industries, classes 1+2; pay is wages per job, without "
+                     "supplements, on the same basis as occupation pay")
 
 lw = pd.read_csv("vt_living_wage.csv")
 cty = lw[(lw["region_type"] == "county") & (lw["wage_type"] == "Living Wage")]

@@ -145,7 +145,7 @@ export default function Q1({ lw, setLw, section }) {
         ['Industries', fmt(ind.length)],
         ['Jobs', fmt(r.j)],
         ['Share of all jobs', r.share + '%'],
-        ['Average pay per job', r.earn ? money(r.earn) : '\u2014'],
+        ['Average wages per job', r.earn ? money(r.earn) : '\u2014'],
       ],
       src: 'Search, filter and sort with the controls at the top; export downloads the filtered rows',
     });
@@ -158,7 +158,7 @@ export default function Q1({ lw, setLw, section }) {
       stats: [
         [fmt(r.j), 'Jobs'],
         [r.share + '%', 'Of all VT jobs'],
-        [r.earn ? money(r.earn) : '\u2014', 'Average pay'],
+        [r.earn ? money(r.earn) : '\u2014', 'Average wages'],
       ],
       onMore: () => indDrill(r),
     });
@@ -234,7 +234,7 @@ export default function Q1({ lw, setLw, section }) {
         name: (r) => r.s,
       }),
       cap: `Each industry's share of the state's ${fmt(TOTJ)} jobs.`,
-      src: 'Vermont industry data, 2025 \u00b7 757 detailed industries with Vermont jobs, rolled up to sector',
+      src: `Vermont industry data, 2025 \u00b7 ${fmt(LC.industries.length)} detailed industries with Vermont jobs, rolled up to sector \u00b7 pay is wages per job`,
       table: 'industries',
       sort: { k: 'j', dir: -1 },
       chart: (
@@ -251,7 +251,7 @@ export default function Q1({ lw, setLw, section }) {
                   active: active === r.s,
                   big: [[fmt(r.j), 'Jobs']],
                   extra: [
-                    ['Avg. earnings per job', r.earn ? money(r.earn) : '\u2014'],
+                    ['Avg. wages per job', r.earn ? money(r.earn) : '\u2014'],
                     ['Industries in this sector', fmt(r.nnaics)],
                   ],
                 }))}

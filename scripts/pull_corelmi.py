@@ -24,8 +24,16 @@ result is cached: re-run only when the release (datarunVersion) changes.
 Output: G:\\My Drive\\Vermont Labor Market Analysis\\corelmi\\<datarunVersion>\\
   occ.parquet, earn.parquet, hires_seps.parquet, dim_occ.parquet, meta.json
 
-Run: python pull_corelmi.py --dry    (prints bytes, runs nothing)
-     python pull_corelmi.py
+EMPLOYMENT SET (--set employment, for the Employment tab):
+  corelmi_us_v3_dat_ind             emp, earn (avg earnings per job) by NAICS, 2021-2025
+  corelmi_us_v3_dat_occ_gender_age  emp by occupation x age band, 2025
+  corelmi_us_v3_dat_ind_gender_age  emp by industry x age band, 2025
+  corelmi_us_v3_dim_indid           NAICS names and hierarchy
+  Written beside the occupation set, in the same release folder.
+
+Run: python pull_corelmi.py --dry                 (prints bytes, runs nothing)
+     python pull_corelmi.py                       (occupation set)
+     python pull_corelmi.py --set employment [--dry]   (1.07 TB: needs --approved)
 """
 import json, pathlib, sys, warnings
 
@@ -58,6 +66,28 @@ SQL = {
         FROM `{P}.corelmi_us_v3_dim_occid`""",
 }
 
+SQL_EMPLOYMENT = {
+    "ind": f"""
+        SELECT CAST(year AS INT64) AS year, areaid, classid, indid, emp, earn
+        FROM `{P}.corelmi_us_v3_dat_ind`
+        WHERE areaid IN ({AREA_SQL}) AND classid IN ({CLASSES}) AND year BETWEEN 2021 AND 2025""",
+    "occ_age": f"""
+        SELECT areaid, classid, occid, ageid, ageid_name, SUM(emp) AS emp
+        FROM `{P}.corelmi_us_v3_dat_occ_gender_age`
+        WHERE areaid IN ({AREA_SQL}) AND classid IN ({CLASSES}) AND year = 2025
+        GROUP BY 1, 2, 3, 4, 5""",
+    "ind_age": f"""
+        SELECT areaid, classid, indid, ageid, ageid_name, SUM(emp) AS emp
+        FROM `{P}.corelmi_us_v3_dat_ind_gender_age`
+        WHERE areaid IN ({AREA_SQL}) AND classid IN ({CLASSES}) AND year = 2025
+        GROUP BY 1, 2, 3, 4, 5""",
+    "dim_ind": f"""
+        SELECT indid, name, CAST(level AS INT64) AS level, indid_parent
+        FROM `{P}.corelmi_us_v3_dim_indid`""",
+}
+if "--set" in sys.argv and sys.argv[sys.argv.index("--set") + 1] == "employment":
+    SQL = SQL_EMPLOYMENT
+
 client = bigquery.Client(project="strada-data-lab-c9d1")
 meta = {r.key: r.value for r in client.query(
     f"SELECT key, value FROM `{P}.corelmi_us_v3_corelmi_meta`").result()}
@@ -69,8 +99,8 @@ for name, sql in SQL.items():
     total += b
     print(f"{name:11s} {b / 1e9:9.1f} GB")
 print(f"{'total':11s} {total / 1e9:9.1f} GB  (~${total / 2**40 * 6.25:.2f})   release {release}")
-if total > 1e12:
-    sys.exit("Over 1 TB: stopping for review.")
+if total > 1e12 and "--approved" not in sys.argv:
+    sys.exit("Over 1 TB: stopping for review. Re-run with --approved once a person has OK'd the cost.")
 if "--dry" in sys.argv:
     sys.exit()
 
@@ -81,5 +111,6 @@ for name, sql in SQL.items():
     df.to_parquet(out / f"{name}.parquet", index=False)
     print(f"{name:11s} {len(df):>9,} rows -> {out / (name + '.parquet')}")
 (out / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
-(ROOT / "LATEST").write_text(release, encoding="utf-8")
+if SQL is not SQL_EMPLOYMENT:
+    (ROOT / "LATEST").write_text(release, encoding="utf-8")
 print("release", release, "written to", out)

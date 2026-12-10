@@ -122,3 +122,56 @@ if __name__ == "__main__":
     print("jobs 2021 %.0f  2025 %.0f  2030 %.0f" % (o["2021 Jobs"].sum(), o["2025 Jobs"].sum(), o["2030 Jobs"].sum()))
     print("openings 2021-2025 %.0f  separations 2025 %.0f" % (o["2021 - 2025 Openings"].sum(), o["2025 Separations"].sum()))
     print("priced (median > 0):", (o["Median Annual Earnings"] > 0).sum())
+
+
+# ---------------------------------------------------------------------------
+# Employment set (pull_corelmi.py --set employment): industries and age.
+#
+#   Industry jobs   dat_ind emp, classes 1+2, detailed NAICS (dim_indid level 6).
+#                   Matched the Analyst industry export job-for-job (756 NAICS
+#                   with Vermont jobs; the export also listed 191 at zero).
+#   Industry pay    dat_ind earn is the industry's total WAGE bill, so pay per job
+#                   = earn / emp. The export's "Avg. Earnings Per Job" added
+#                   supplements (benefits, employer contributions): ~22% higher,
+#                   16-36% by industry. Wages are used here so industry pay sits on
+#                   the same basis as occupation pay, which is OEWS wages.
+#   Age             dat_*_gender_age emp summed over gender, classes 1+2, 2025, in
+#                   the export's eight bands (65-99 is the export's 65+).
+# ---------------------------------------------------------------------------
+AGE_COLS = {"14-18": "Current Year Age 14-18", "19-21": "Current Year Age 19-21",
+            "22-24": "Current Year Age 22-24", "25-34": "Current Year Age 25-34",
+            "35-44": "Current Year Age 35-44", "45-54": "Current Year Age 45-54",
+            "55-64": "Current Year Age 55-64", "65-99": "Current Year Age 65+"}
+
+
+def _age_wide(df, key, keep):
+    a = df[df[key].isin(keep)].groupby([key, "ageid_name"]).emp.sum().unstack("ageid_name")
+    return a.reindex(columns=list(AGE_COLS)).fillna(0.0).rename(columns=AGE_COLS)
+
+
+def load_vt_industries(release=None, area=VT):
+    d = release_dir(release)
+    dim = pd.read_parquet(d / "dim_ind.parquet")
+    d6 = dim[dim.level == 6].set_index("indid")
+    ind = pd.read_parquet(d / "ind.parquet")
+    ind = ind[(ind.areaid == area) & ind.indid.isin(d6.index)]
+    ind = ind.assign(earn=ind.earn.fillna(0.0))
+    g = ind.groupby(["indid", "year"])[["emp", "earn"]].sum()
+    emp, wage = g.emp.unstack("year"), g.earn.unstack("year")
+    out = pd.DataFrame(index=emp.index)
+    out["Description"] = d6.name.reindex(out.index)
+    for y in range(2021, 2026):
+        out[f"{y} Jobs"] = emp[y].fillna(0.0) if y in emp else 0.0
+    out["Avg. Earnings Per Job"] = np.where(emp[2025] > 0, wage[2025] / emp[2025], 0.0)
+    out["Avg. Earnings Per Job"] = out["Avg. Earnings Per Job"].fillna(0.0)
+    age = _age_wide(pd.read_parquet(d / "ind_age.parquet").query("areaid == @area"), "indid", d6.index)
+    out = out.join(age).fillna({c: 0.0 for c in AGE_COLS.values()})
+    return out.reset_index().rename(columns={"indid": "NAICS"}).sort_values("NAICS").reset_index(drop=True)
+
+
+def load_vt_occ_age(release=None, area=VT):
+    d = release_dir(release)
+    dim = pd.read_parquet(d / "dim_occ.parquet")
+    d5 = dim[dim.level == 5].occid
+    age = _age_wide(pd.read_parquet(d / "occ_age.parquet").query("areaid == @area"), "occid", set(d5))
+    return age.reset_index().rename(columns={"occid": "SOC"})

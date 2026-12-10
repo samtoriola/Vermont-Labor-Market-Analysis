@@ -38,17 +38,17 @@ export default function Methods({ lw }) {
             {
               cells: [
                 'Lightcast Core LMI (BigQuery)',
-                'Vermont occupations: jobs, openings, separations, typical entry education and wage percentiles, classes 1+2 (wage and salary jobs). The same release supplies the county slice',
+                'Vermont occupations: jobs, openings, replacements, separations, typical entry education and wage percentiles. Vermont industries: jobs and wages per job (without supplements, so industry pay sits on the same basis as occupation pay). Age mix of occupations and industries. All classes 1+2 (wage and salary jobs). The same release supplies the county slice',
                 `Release ${LC.release}; 2021–${LC.jobsYear}, projections to 2030`,
-                '“Vermont occupation data”, “Vermont occupation data by county”, “Vermont employment by county”',
+                '“Vermont occupation data”, “Vermont industry data”, “Vermont occupation data by county”, “Vermont employment by county”',
               ],
             },
             {
               cells: [
                 'Lightcast exports',
-                'Vermont industries and job postings, including posting education, experience and geography. Being moved to BigQuery tab by tab',
-                '2021–2025; postings to Jan 2026',
-                '“Vermont industry data”, “Job ads”, “Vermont job postings”',
+                'Vermont job postings, including posting education, experience and geography. Being moved to BigQuery',
+                'Postings Jan 2021 – Jan 2026',
+                '“Job ads”, “Vermont job postings”',
               ],
             },
             {

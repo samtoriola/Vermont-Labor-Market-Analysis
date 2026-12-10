@@ -1,6 +1,6 @@
 """Adds the detailed industries and the age mix to data/lightcast.json.
 
-Additive on purpose. build.py rebuilds the whole file from the exports; this reads
+Additive on purpose. build.py rebuilds the whole file from Core LMI; this reads
 the file build.py produced and writes two new keys into it, so every number already
 on the page stays byte-identical and a reviewer only has to check what is new.
 
@@ -11,7 +11,8 @@ Adds:
   age          on every family and every sector row: three ordered bands rolled up
                from the eight the exports carry.
 
-The exports give age as eight bands from 14-18 to 65+. Three is what a reader can
+Core LMI (dat_occ_gender_age, dat_ind_gender_age, via corelmi.py) gives age as eight
+bands from 14-18 to 65+. Three is what a reader can
 hold at once and the cut points are the ones that matter here: who is early in a
 career, who is mid, and who is close enough to leaving that the work has to be
 replaced. 55+ is the share VSCS should read as replacement demand.
@@ -28,14 +29,11 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 FOLDER = r"G:\My Drive\Vermont Labor Market Analysis"
-OCC = os.path.join(
-    FOLDER, "Occupation_Table_All_Occupations_in_Vermont_947ddfb5a42985dc.csv"
-)
-IND = os.path.join(FOLDER, "Industry_Table_All_Industries_in_Vermont_2f9f3aeb90250b18.csv")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "lightcast.json")
 
 # Kept in step with build.py by importing them, not by copying them.
 from build_maps import NAICS_SECTOR, SOC_MAJOR  # noqa: E402
+from corelmi import load_vt_industries, load_vt_occ_age  # noqa: E402
 
 BANDS = {
     "u35": ["14-18", "19-21", "22-24", "25-34"],
@@ -65,7 +63,7 @@ def main():
     lc = json.load(open(OUT, encoding="utf-8"))
 
     # ---- occupations -> families -------------------------------------------
-    occ = pd.read_csv(OCC, encoding="utf-8-sig", low_memory=False)
+    occ = load_vt_occ_age()
     occ["family"] = occ["SOC"].astype(str).str[:2].map(SOC_MAJOR).fillna("Other")
     occ = occ[~occ["family"].isin(("Military", "Other"))]
 
@@ -90,7 +88,7 @@ def main():
         covered += 1
 
     # ---- industries -> sectors, and the detail rows themselves --------------
-    ind = pd.read_csv(IND, encoding="utf-8-sig", low_memory=False)
+    ind = load_vt_industries()
     ind["sector"] = ind["NAICS"].map(sector_of)
 
     detail = []

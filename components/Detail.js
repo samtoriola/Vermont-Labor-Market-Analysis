@@ -161,7 +161,7 @@ export function industryDetail({ title, ind, stats, top = 8, onMore }) {
       ind.length > top
         ? `The ${top} largest of ${fmt(ind.length)} industries.`
         : `All ${fmt(ind.length)} industries.`,
-    cols: ['Industry', 'Jobs', 'Average pay'],
+    cols: ['Industry', 'Jobs', 'Average wages'],
     rows: ind.slice(0, top).map((d) => [d.n, fmt(d.j), d.earn ? money(d.earn) : '—']),
     more: onMore
       ? { label: `All ${fmt(ind.length)} industries in this sector`, onClick: onMore }
