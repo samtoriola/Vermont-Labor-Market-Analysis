@@ -167,7 +167,10 @@ else:
              "jobs with a published pay ladder"),
             ("By credential level", "${:,.0f}".format(head["Midpoint high-school job"]),
              "the midpoint high-school job"),
-            ("Against demand", "{:,.0f}".format(head["Openings asking for a VSCS credential"]),
+            # This used to be read off Against demand. That panel now shows
+            # observed people against postings and does not carry the figure;
+            # Methods still publishes it, so the figure is still checked.
+            ("Methods", "{:,.0f}".format(head["Openings asking for a VSCS credential"]),
              "openings asking for a VSCS credential"),
         ]
         for section, figure, what in want:

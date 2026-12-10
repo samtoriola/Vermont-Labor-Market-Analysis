@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
 import { OBS } from '@/lib/data';
 import { fmt } from '@/lib/format';
 import { HowTo, Panel } from '../ui';
 import { RankedBars } from '../charts';
+import { Split } from '../Detail';
 import { shortLabel } from '@/lib/labels';
 
 /**
@@ -29,16 +29,34 @@ import { shortLabel } from '@/lib/labels';
  * can.
  */
 export default function Observed() {
-  const [open, setOpen] = useState(null);
-
   const rows = OBS.groups
     .slice()
     .map((r) => ({ ...r, per: r.d ? (r.u / r.d) * 100 : null }))
     .sort((a, b) => (b.per || 0) - (a.per || 0));
-
-  const live = rows.some((r) => r.f === open) ? open : null;
-  const det = live ? OBS.detail[live] || [] : [];
   const top = rows[0];
+  const overall = (OBS.supplyTotal / OBS.demandTotal) * 100;
+
+  /** What opens beside the chart when a bar is clicked. */
+  const detail = (r) => {
+    const det = OBS.detail[r.f] || [];
+    return {
+      label: 'Occupation group',
+      title: r.f,
+      stats: [
+        [fmt(r.u), 'VSCS people here'],
+        [fmt(r.d), 'Postings, 3 years'],
+        [r.per === null ? '—' : r.per.toFixed(1), 'Per 100 postings'],
+      ],
+      note:
+        r.per === null
+          ? null
+          : r.per >= overall
+            ? 'Above the ' + overall.toFixed(1) + ' per 100 these groups average together.'
+            : 'Below the ' + overall.toFixed(1) + ' per 100 these groups average together.',
+      cols: ['Occupation', 'Postings', 'People'],
+      rows: det.map((x) => [x.n, fmt(x.d), x.u ? fmt(x.u) : '—']),
+    };
+  };
 
   return (
     <>
@@ -65,7 +83,7 @@ export default function Observed() {
                 ' has the most VSCS people for the work advertised — ' +
                 top.per.toFixed(1) +
                 ' for every 100 postings, against ' +
-                ((OBS.supplyTotal / OBS.demandTotal) * 100).toFixed(1) +
+                overall.toFixed(1) +
                 ' across all groups.'
               : 'Click a bar for the occupations inside the group.',
         }}
@@ -85,63 +103,40 @@ export default function Observed() {
           unit: 'occupation groups',
         }}
       >
-        <RankedBars
-          rows={rows.map((r) => ({
-            label: shortLabel(r.f),
-            value: r.per || 0,
-            // Grey where VSCS has nobody in that work. That is an absent
-            // pipeline rather than a thin one, and the two should not look
-            // the same -- the same rule Against demand uses.
-            color: r.u > 0 ? '--s1' : '--ink-3',
-            right: fmt(r.d),
-            onClick: () => setOpen(live === r.f ? null : r.f),
-            active: live === r.f,
-            extra: [
-              ['VSCS people working here', fmt(r.u)],
-              ['Postings, last 3 years', fmt(r.d)],
-              ['Share of all VSCS people here', r.ssh.toFixed(1) + '%'],
-              ['Share of all postings', r.dsh.toFixed(1) + '%'],
-            ],
-          }))}
-          opts={{
-            dec: 1,
-            labelWidth: 236,
-            keepFill: true,
-            valueLabel: 'VSCS people per 100 postings',
-            valueHead: 'PER 100',
-            rightHead: 'POSTINGS',
-            clickHint: 'Click for the occupations inside it',
-            aria: 'VSCS people per 100 Vermont postings, by occupation group',
-          }}
-        />
-        {live ? (
-          <div className="obsdet">
-            <h4>Inside {live}</h4>
-            <div className="tw">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Occupation</th>
-                    <th className="n">Postings, 3 years</th>
-                    <th className="n">VSCS people here</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {det.map((x) => (
-                    <tr key={x.s}>
-                      <td>{x.n}</td>
-                      <td className="n">{fmt(x.d)}</td>
-                      <td className="n">{x.u ? fmt(x.u) : '—'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {det.length === 0 ? (
-              <p className="cap">No occupation in this group clears 25 postings.</p>
-            ) : null}
-          </div>
-        ) : null}
+        <Split items={rows} keyOf={(r) => r.f} detail={detail}>
+          {(select, active, width) => (
+            <RankedBars
+              rows={rows.map((r) => ({
+                label: shortLabel(r.f),
+                value: r.per || 0,
+                // Grey where VSCS has nobody in that work. That is an absent
+                // pipeline rather than a thin one, and the two should not look
+                // the same -- the same rule the modelled chart used.
+                color: r.u > 0 ? '--s1' : '--ink-3',
+                right: fmt(r.d),
+                onClick: () => select(r.f),
+                active: active === r.f,
+                extra: [
+                  ['VSCS people working here', fmt(r.u)],
+                  ['Postings, last 3 years', fmt(r.d)],
+                  ['Share of all VSCS people here', r.ssh.toFixed(1) + '%'],
+                  ['Share of all postings', r.dsh.toFixed(1) + '%'],
+                ],
+              }))}
+              opts={{
+                dec: 1,
+                labelWidth: 236,
+                width,
+                keepFill: true,
+                valueLabel: 'VSCS people per 100 postings',
+                valueHead: 'PER 100',
+                rightHead: 'POSTINGS',
+                clickHint: 'Click for the occupations inside it',
+                aria: 'VSCS people per 100 Vermont postings, by occupation group',
+              }}
+            />
+          )}
+        </Split>
         <div className="obswarn">
           <p>
             <strong>This ranks groups against each other. It is not a fill rate.</strong>{' '}

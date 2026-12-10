@@ -1,60 +1,44 @@
-"""VSCS alignment, checked against the denominator it is supposed to divide by.
+"""Against demand: the observed panel agrees with the file behind it.
 
-The chart measures each occupation group's VSCS graduates against the openings
-whose entry credential is one VSCS awards, rather than against every opening it
-has. Both versions draw a plausible chart -- same bars, same groups, different
-lengths and a different order -- so the only way to tell which one is on screen
-is to recompute both and check which the printed shares match. This pins the one
-that must be drawn and the one that must not.
+The panel sets the people VSCS taught who work in Vermont against what Vermont
+has advertised for over three years. Neither side is modelled.
 
-It also checks the floor. Lightcast models openings to a fraction, so food
-preparation carries 0.3 credential-requiring openings a year; on a bare "greater
-than zero" test it joins Sales and Legal as though a 0.3-opening base were the
-same kind of finding as a 201-opening one.
+This suite used to test the modelled panel, whose point was that two plausible
+denominators -- openings that ask for a credential VSCS awards, or every
+opening -- draw the same bars in a different order, so the only way to tell
+which was on screen was to recompute both. That panel is commented in Q6.js and
+its checks are in git at e381fb9.
+
+The new panel has a denominator trap of its own, and it is checked below: the
+bar must be people per 100 POSTINGS, not either side's share of its own total.
+The three numbers are close enough to be mistaken for one another and mean
+different things.
+
+Checked here:
+  every group in observed.json is drawn, and only those
+  the bar is people per 100 postings, recomputed from the file
+  the order is that ratio, descending, and not either share
+  the right-hand column is the postings count
+  clicking a bar opens the pane beside the chart with that group's occupations
+  a second click closes it
+  both caveats are on the page, because a single ratio invites being read as a
+    fill rate and it is not one
+  no modelled figure has leaked back onto the panel
 
 Run against a dev or `next start` server on VT_PORT.
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
-from collections import defaultdict
+
 from playwright.sync_api import sync_playwright
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = os.path.dirname(os.path.abspath(__file__))
-
-
-def D(name):
-    with open(os.path.join(HERE, "..", "data", name), encoding="utf-8") as f:
-        return json.load(f)
-
-
-LC, SOW = D("lightcast.json"), D("sow.json")
-V = SOW["vscs"]
-# Must track VSCS_TIERS in lib/data.js and CRED in scripts/build_sow.py.
-CRED = {"Sub-baccalaureate", "Bachelor's", "Graduate / professional"}
-MIN_OPEN = 10
-
-cred = defaultdict(float)
-for o in LC["allOcc"]:
-    if o["t"] in CRED:
-        cred[o["f"]] += o.get("o") or 0
-
-ROWS = []
-for r in V["byFamily"]:
-    oc = cred.get(r["f"], 0.0)
-    ROWS.append({
-        "f": r["f"], "linked": r["linked"], "openCred": oc, "openAll": r["open"],
-        "ratio": (r["linked"] / oc * 100) if oc else None,
-        "ratioAll": (r["linked"] / r["open"] * 100) if r["open"] else None,
-    })
-DRAWN = sorted([r for r in ROWS if r["openCred"] >= MIN_OPEN],
-               key=lambda r: -r["ratio"])
-OFF = [r for r in ROWS if r["openCred"] < MIN_OPEN]
-TOTAL = sum(r["openCred"] for r in ROWS)
-BARE = [r for r in DRAWN if not r["linked"]]
+OBS = json.load(open(os.path.join(HERE, "..", "data", "observed.json"), encoding="utf-8"))
 
 URL = "http://127.0.0.1:%s/" % os.environ.get("VT_PORT", "3205")
 for _ in range(90):
@@ -65,127 +49,110 @@ for _ in range(90):
         time.sleep(1)
 
 fails = []
+rows = sorted(
+    [dict(r, per=(r["u"] / r["d"] * 100) if r["d"] else 0) for r in OBS["groups"]],
+    key=lambda r: -r["per"])
+overall = OBS["supplyTotal"] / OBS["demandTotal"] * 100
+# The two orders the panel must NOT be in.
+by_dsh = [r["f"] for r in sorted(OBS["groups"], key=lambda r: -r["dsh"])]
+by_ssh = [r["f"] for r in sorted(OBS["groups"], key=lambda r: -r["ssh"])]
+
+print("expected: %d groups, lead %s at %.1f per 100, %.1f overall"
+      % (len(rows), rows[0]["f"], rows[0]["per"], overall))
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()
-    pg = b.new_context(viewport={"width": 1680, "height": 1400}).new_page()
+    pg = b.new_context(viewport={"width": 1700, "height": 1300}).new_page()
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
-    pg.goto(URL, wait_until="networkidle")
-    pg.evaluate("localStorage.clear()")
-    pg.reload(wait_until="networkidle")
+    pg.goto(URL, wait_until="load")
+    pg.wait_for_timeout(4000)
     pg.locator(".sbitem", has_text="Against demand").first.click()
-    pg.wait_for_timeout(1400)
+    pg.wait_for_timeout(2200)
 
-    # ---- the right groups, in the right order ---------------------------
-    labels = [t.strip() for t in pg.eval_on_selector_all(
-        ".view svg.chart text.clab", "els => els.map(e => e.textContent)")]
-    print("--- the chart ---")
-    print("  %d bars, leads with %s" % (len(labels), labels[0] if labels else "-"))
-    if len(labels) != len(DRAWN):
-        fails.append("%d bars, expected %d" % (len(labels), len(DRAWN)))
-    if labels and not DRAWN[0]["f"].lower().startswith(labels[0].split(" &")[0].lower()[:10]):
-        fails.append("leads with %r, expected %r" % (labels[0], DRAWN[0]["f"]))
+    # ---- the bars -------------------------------------------------------
+    print("\n--- bars ---")
+    bars = pg.locator(".view svg.chart g.bar").count()
+    print("  drawn %d, expected %d" % (bars, len(rows)))
+    if bars != len(rows):
+        fails.append("%d bars, expected %d" % (bars, len(rows)))
 
-    # ---- the share is against the credential-requiring openings ---------
-    shown = [t.strip() for t in pg.eval_on_selector_all(
-        ".view svg.chart text.vlab", "els => els.map(e => e.textContent)")]
-    figs = [t.strip() for t in pg.eval_on_selector_all(
-        ".view svg.chart text.nbadge", "els => els.map(e => e.textContent)")]
-    print("--- which denominator ---")
-    wrong = []
-    for r, got in zip(DRAWN, shown):
-        want = "%.0f%%" % r["ratio"]
-        alt = "%.0f%%" % r["ratioAll"] if r["ratioAll"] is not None else None
-        if got != want:
-            wrong.append((r["f"], got, want, alt))
-        if got == alt and alt != want:
-            fails.append("%s prints %s — that is the share of ALL its openings" % (r["f"], got))
-    for r in DRAWN[:5]:
-        print("  %-38s %5s   (against all openings it would read %4s)"
-              % (r["f"][:38], "%.0f%%" % r["ratio"],
-                 "—" if r["ratioAll"] is None else "%.0f%%" % r["ratioAll"]))
-    if wrong:
-        fails.append("printed shares do not match the recomputed ones: %s" % wrong[:3])
-    # the openings column beside each bar
-    missing = [r["f"] for r in DRAWN[:8]
-               if format(int(round(r["openCred"])), ",") not in figs]
+    labels = pg.eval_on_selector_all(
+        ".view svg.chart g.bar text", "e => e.map(x => x.textContent.trim())")
+    vals = [t for t in labels if re.fullmatch(r"\d+\.\d", t or "")]
+    want = ["%.1f" % r["per"] for r in rows]
+    if vals[:len(want)] != want:
+        fails.append("ratios read %s, expected %s" % (vals[:6], want[:6]))
+    else:
+        print("  every ratio matches the file, in descending order")
+
+    # the trap: make sure it is the ratio and not either share
+    if [r["f"] for r in rows] == by_dsh:
+        fails.append("the order matches share of postings, not people per 100")
+    if [r["f"] for r in rows] == by_ssh:
+        fails.append("the order matches share of people, not people per 100")
+
+    txt = " ".join(pg.locator(".view").inner_text().split())
+    missing = [r["f"] for r in rows[:8] if "{:,}".format(r["d"]) not in txt]
     if missing:
-        fails.append("no openings column for %s" % missing[:3])
-    print("  openings column present for the top eight: %s" % (not missing))
-
-    # ---- what is held off the chart, and why ----------------------------
-    nc = pg.locator(".view .nocred")
-    print("--- below the floor ---")
-    if not nc.count():
-        fails.append("the groups with no base to divide by are not named")
+        fails.append("postings counts missing for %s" % missing)
     else:
-        txt = " ".join(nc.first.inner_text().split())
-        print("  %s" % txt[:150])
-        for r in OFF:
-            if r["f"] not in txt:
-                fails.append("%s is neither drawn nor named" % r["f"])
-        for r in DRAWN:
-            if r["f"] in txt:
-                fails.append("%s is drawn and also named as having no base" % r["f"])
+        print("  postings counts present for the eight largest ratios")
 
-    # ---- the read-out names the real gaps, not the fractional ones ------
-    note = " ".join(pg.locator(".view .pnote").first.inner_text().split())
-    print("--- read-out ---\n  %s" % note[:200])
-    if format(int(round(TOTAL)), ",") not in note:
-        fails.append("the read-out does not carry the %s total" % format(int(round(TOTAL)), ","))
-    for r in BARE:
-        if r["f"].split(" &")[0] not in note:
-            fails.append("the read-out does not name %s, which has a base and no graduates" % r["f"])
-    for r in OFF:
-        if r["f"].split(" &")[0] in note and r["f"] not in [x["f"] for x in BARE]:
-            fails.append("the read-out names %s, whose base is below the floor" % r["f"])
-
-    # ---- the table keeps every group and both denominators --------------
-    pg.locator(".view button", has_text="Show the figures").first.click()
-    pg.wait_for_timeout(700)
-    heads = [t.strip().lower() for t in pg.eval_on_selector_all(
-        ".view table thead th", "els => els.map(e => e.textContent)")]
-    rows = pg.locator(".view table tbody tr").count()
-    print("--- the figures ---")
-    print("  %d rows, columns: %s" % (rows, " / ".join(heads)[:160]))
-    if rows < len(ROWS):
-        fails.append("the table shows %d groups, expected all %d" % (rows, len(ROWS)))
-    if not any("ask" in h for h in heads):
-        fails.append("the table does not carry the credential-requiring openings column")
-    if not any("all openings" in h for h in heads):
-        fails.append("the table dropped the all-openings column, which is the contrast")
-
-    # ---- the click-through ----------------------------------------------
-    before = pg.locator(".view svg.chart").first.get_attribute("viewBox")
-    pg.locator(".view svg.chart g.bar").nth(2).click()
-    pg.wait_for_timeout(800)
-    pane = pg.locator(".view .detail")
-    print("--- click-through ---")
-    if not pane.count():
-        fails.append("clicking a group opened no pane")
+    # ---- the pane -------------------------------------------------------
+    print("\n--- detail pane ---")
+    if pg.locator(".split.open").count():
+        fails.append("the pane is open before anything is clicked")
+    w0 = pg.locator(".view svg.chart").first.bounding_box()["width"]
+    pg.locator(".view svg.chart g.bar").first.click()
+    pg.wait_for_timeout(1200)
+    w1 = pg.locator(".view svg.chart").first.bounding_box()["width"]
+    if not pg.locator("aside.detail").count():
+        fails.append("clicking a bar opened no pane")
+    elif w1 >= w0:
+        fails.append("the chart did not narrow for the pane (%.0f -> %.0f)" % (w0, w1))
     else:
-        stats = [" ".join(x.inner_text().split())
-                 for x in pane.locator(".detail-stats > div").all()]
-        print("  pane: %s" % " | ".join(stats))
-        if len(stats) < 3:
-            fails.append("the pane shows %d figures, expected 3" % len(stats))
-        if not pane.locator(".morelink").count():
-            fails.append("the pane offers no way through to the whole table")
-    if pg.locator(".view svg.chart").first.get_attribute("viewBox") == before:
-        fails.append("the chart did not narrow for the pane")
-    ops = pg.evaluate(
-        "() => [...new Set([...document.querySelectorAll('.view svg.chart g.bar rect')]"
-        ".filter(r => (r.getAttribute('fill') || '').startsWith('var'))"
-        ".map(r => getComputedStyle(r).fillOpacity))]")
-    print("  fill-opacities with a bar chosen: %s" % sorted(ops))
-    if any(float(o) < 1 for o in ops):
-        fails.append("choosing a bar faded the shading that marks an absent pipeline")
+        print("  chart narrows %.0f -> %.0f to make room" % (w0, w1))
 
+    top = rows[0]["f"]
+    if pg.locator("aside.detail h4").count():
+        head = pg.locator("aside.detail h4").first.inner_text().strip()
+        if head != top:
+            fails.append("the pane is headed %r, expected %r" % (head, top))
+        want_occ = [x["n"] for x in (OBS["detail"].get(top) or [])]
+        got = pg.eval_on_selector_all(
+            "aside.detail .minitable tbody tr td:first-child",
+            "e => e.map(x => x.textContent.trim())")
+        if got != want_occ:
+            fails.append("the pane lists %s, expected %s" % (got[:3], want_occ[:3]))
+        else:
+            print("  pane lists the %d occupations the file holds for %s" % (len(got), top))
+
+    pg.locator(".view svg.chart g.bar").first.click()
+    pg.wait_for_timeout(900)
+    if pg.locator("aside.detail").count():
+        fails.append("clicking the same bar again did not close the pane")
+    else:
+        print("  a second click closes it")
+
+    # ---- what the page must say, and must not --------------------------
+    print("\n--- caveats ---")
+    for phrase in ["not a fill rate", "shape, not a level", "public work profile"]:
+        if phrase not in txt.lower():
+            fails.append("the page does not say %r" % phrase)
+    print("  both caveats present" if not [f for f in fails if "does not say" in f]
+          else "  MISSING")
+    for stale in ["graduates attributed", "graduates as % of the openings"]:
+        if stale in txt.lower():
+            fails.append("a modelled figure is still on this panel: %r" % stale)
+
+    if errs:
+        fails.append("page errors: %s" % errs[:2])
     b.close()
 
-print("")
-if errs:
-    print("PAGE ERRORS:", errs[:3])
-print("FAIL: " + "; ".join(fails) if fails or errs else "CLEAN")
-sys.exit(1 if fails or errs else 0)
+print()
+if fails:
+    for f in fails:
+        print("FAIL  %s" % f)
+    sys.exit(1)
+print("OK  Against demand agrees with observed.json")

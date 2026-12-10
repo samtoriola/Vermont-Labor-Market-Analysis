@@ -38,7 +38,9 @@ PANELS = [
     # one distribution. The pay ladder replaced all three, and e2e_pathways.py
     # checks it against the arithmetic; here it only has to open a pane.
     ("By credential level", "The pay ladder", 0),
-    ("Against demand", "By occupation group", 0),
+    # Against demand no longer carries a grain chip: the modelled panel it had
+    # one for was replaced by the observed one, which is a single chart.
+    ("Against demand", None, 0),
 ]
 
 

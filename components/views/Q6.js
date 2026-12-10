@@ -204,138 +204,150 @@ export default function Q6({ lw, setLw, section }) {
           {
             id: 'against-demand',
             label: 'Against demand',
-            render: () => (
-              <>
-                <HowTo>
-                  VSCS graduates measured against the Vermont openings that ask for a
-                  credential it awards, at whichever grain you pick: the 22 occupation
-                  groups, or occupation by occupation. A share here is graduates as a
-                  percentage of those openings — never the share of openings filled,
-                  which no figure on this dashboard can tell you.
-                </HowTo>
-                <LwPicker value={lw} onChange={setLw} />
-                <Picker id="q6-level" label="Level" options={LEVELS}>
-                  {(level) =>
-                    level === 'occupation' ? (
-                      <Panel
-                        title="Where does VSCS production sit relative to demand?"
-                        cap="Occupations with at least 50 openings a year, shown at both ends: those paying above the living wage with the fewest graduates, and those with the most. Sort any column or search for an occupation. A lot of graduates per opening can mean a strong pipeline or an oversupplied one, and these figures cannot tell the two apart."
-                        src="Federal completions data, 2024, against Vermont openings · openings ≥ 50"
-                      >
-                        <DataTable
-                          cols={ratioCols}
-                          rows={ratioRows}
-                          initialSort={{ k: 'ratio', dir: 1 }}
-                          exportLabel="vscs-production-against-demand"
-                          rowKey={(r) => r.soc}
-                          pageSize={30}
-                        />
-                      </Panel>
-                    ) : (
-                      <Panel
-                        title="Where does VSCS production line up with openings?"
-                        note={credGap(famRows, MIN_CRED_OPEN)}
-                        cap={`Each occupation group's VSCS graduates measured against the openings it has each year whose entry credential is one VSCS awards — ${fmt(CRED_TOTAL)} of Vermont's ${fmt(V.openAll)} annual openings. 25% means VSCS graduates a number equal to a quarter of those openings, not that it fills a quarter of them, which no figure here can tell you. The openings column sits beside the bar because a high share of a small number is a different finding from a high share of a large one. Hover for the counts; click for the occupations behind it.`}
-                        src={`Federal completions data, 2024, against Vermont openings asking for a sub-baccalaureate, bachelor's or graduate credential · ${fmt(CRED_TOTAL)} openings a year · graduates spread by employment`}
-                        data={{
-                          cols: [
-                            { k: 'f', label: 'Occupation group', kind: 'text', get: (r) => r.f },
-                            { k: 'openCred', label: 'Openings asking for a VSCS credential', kind: 'num', get: (r) => r.openCred },
-                            { k: 'linked', label: 'Graduates attributed', kind: 'num1', get: (r) => r.linked },
-                            {
-                              k: 'ratio',
-                              label: 'Graduates as % of the openings that ask',
-                              kind: 'rate',
-                              get: famShare,
-                            },
-                            { k: 'openAll', label: 'All openings a year', kind: 'num', get: (r) => r.openAll },
-                            {
-                              k: 'ratioAll',
-                              label: 'Against all openings',
-                              kind: 'rate',
-                              get: (r) => (r.openAll ? (r.linked / r.openAll) * 100 : null),
-                            },
-                            ...AWARDS.map((a) => ({
-                              k: 'aw_' + a,
-                              label: a,
-                              kind: 'num1',
-                              get: (r) => (awardMix(r.f) || {})[a] || null,
-                            })),
-                            { k: 'jobs', label: 'Jobs', kind: 'num', get: (r) => r.jobs },
-                          ],
-                          // Every group, including the three with nothing to divide
-                          // by -- the table is where the full list belongs.
-                          rows: famRows,
-                          label: 'graduates-against-openings',
-                          initialSort: { k: 'ratio', dir: -1 },
-                          unit: 'occupation groups',
-                          onRowClick: famDrill,
-                          note: 'Click a row for the occupations behind it.',
-                        }}
-                      >
-                        <>
-                        <Split items={famAlign} keyOf={(r) => r.f} detail={famDetail}>
-                          {(select, active, width) => (
-                        <Ranked id="q6-align" rows={famAlign}>
-                          {(pick) => (
-                            <RankedBars
-                              rows={pick.map((r) => ({
-                                label: r.f,
-                                value: famShare(r) || 0,
-                                // Grey where work asks for a credential VSCS awards and
-                                // no graduate reaches it. That is the absence of a
-                                // pipeline rather than a low one, and the two should not
-                                // look the same. The groups with nothing to divide by are
-                                // off the chart entirely, named underneath.
-                                color: r.linked > 0 ? '--s1' : '--ink-3',
-                                right: fmt(r.openCred),
-                                onClick: () => select(r.f),
-                                active: active === r.f,
-                                extra: [
-                                  ['Openings asking for a VSCS credential', fmt(r.openCred)],
-                                  ['All openings a year', fmt(r.openAll)],
-                                  ['Against all openings', r.openAll ? ((r.linked / r.openAll) * 100).toFixed(1) + '%' : '—'],
-                                  ['Graduates attributed', r.linked.toFixed(1)],
-                                  ...awardRows(r.f),
-                                  ['Jobs', fmt(r.jobs)],
-                                ],
-                              }))}
-                              opts={{
-                                mode: 'pct',
-                                dec: 0,
-                                labelWidth: 236,
-                                width,
-                                keepFill: true,
-                                valueLabel: 'Graduates as % of the openings that ask',
-                                valueHead: 'SHARE',
-                                rightHead: 'OPENINGS',
-                                clickHint: 'Click for the occupations inside it',
-                                aria:
-                                  'Graduates as a share of the credential-requiring openings in each occupation group',
-                              }}
-                            />
-                          )}
-                        </Ranked>
-                          )}
-                        </Split>
-                        {noCred.length ? (
-                          <p className="cap nocred">
-                            Not on the chart: <strong>{noCred.map((r) => r.f).join(', ')}</strong>.
-                            Between {noCred.length === 1 ? 'it' : 'them'}{' '}
-                            {fmt(noCred.reduce((a, r) => a + r.openAll, 0))} openings a year, and
-                            fewer than {MIN_CRED_OPEN} of those ask for a credential VSCS awards —
-                            too small a base to divide by, so there is no share to draw. They are
-                            in the table below.
-                          </p>
-                        ) : null}
-                        </>
-                      </Panel>
-                    )
-                  }
-                </Picker>
-              </>
-            ),
+            render: () => <Observed />,
           },
+          // --- The modelled Against demand, replaced ---------------------
+          // Graduates spread across the occupations a programme's code links to,
+          // weighted by Vermont employment, against the openings that ask for a
+          // credential VSCS awards. Replaced by the observed panel above, which
+          // answers the same question without modelling either side. Its setup
+          // (famRows, famAlign, famShare, noCred, CRED_OPEN, MIN_CRED_OPEN,
+          // famDrill, famDetail) is still above and comes back with this block.
+          // {
+          // id: 'against-demand',
+          // label: 'Against demand',
+          // render: () => (
+          // <>
+          // <HowTo>
+          // VSCS graduates measured against the Vermont openings that ask for a
+          // credential it awards, at whichever grain you pick: the 22 occupation
+          // groups, or occupation by occupation. A share here is graduates as a
+          // percentage of those openings — never the share of openings filled,
+          // which no figure on this dashboard can tell you.
+          // </HowTo>
+          // <LwPicker value={lw} onChange={setLw} />
+          // <Picker id="q6-level" label="Level" options={LEVELS}>
+          // {(level) =>
+          // level === 'occupation' ? (
+          // <Panel
+          // title="Where does VSCS production sit relative to demand?"
+          // cap="Occupations with at least 50 openings a year, shown at both ends: those paying above the living wage with the fewest graduates, and those with the most. Sort any column or search for an occupation. A lot of graduates per opening can mean a strong pipeline or an oversupplied one, and these figures cannot tell the two apart."
+          // src="Federal completions data, 2024, against Vermont openings · openings ≥ 50"
+          // >
+          // <DataTable
+          // cols={ratioCols}
+          // rows={ratioRows}
+          // initialSort={{ k: 'ratio', dir: 1 }}
+          // exportLabel="vscs-production-against-demand"
+          // rowKey={(r) => r.soc}
+          // pageSize={30}
+          // />
+          // </Panel>
+          // ) : (
+          // <Panel
+          // title="Where does VSCS production line up with openings?"
+          // note={credGap(famRows, MIN_CRED_OPEN)}
+          // cap={`Each occupation group's VSCS graduates measured against the openings it has each year whose entry credential is one VSCS awards — ${fmt(CRED_TOTAL)} of Vermont's ${fmt(V.openAll)} annual openings. 25% means VSCS graduates a number equal to a quarter of those openings, not that it fills a quarter of them, which no figure here can tell you. The openings column sits beside the bar because a high share of a small number is a different finding from a high share of a large one. Hover for the counts; click for the occupations behind it.`}
+          // src={`Federal completions data, 2024, against Vermont openings asking for a sub-baccalaureate, bachelor's or graduate credential · ${fmt(CRED_TOTAL)} openings a year · graduates spread by employment`}
+          // data={{
+          // cols: [
+          // { k: 'f', label: 'Occupation group', kind: 'text', get: (r) => r.f },
+          // { k: 'openCred', label: 'Openings asking for a VSCS credential', kind: 'num', get: (r) => r.openCred },
+          // { k: 'linked', label: 'Graduates attributed', kind: 'num1', get: (r) => r.linked },
+          // {
+          // k: 'ratio',
+          // label: 'Graduates as % of the openings that ask',
+          // kind: 'rate',
+          // get: famShare,
+          // },
+          // { k: 'openAll', label: 'All openings a year', kind: 'num', get: (r) => r.openAll },
+          // {
+          // k: 'ratioAll',
+          // label: 'Against all openings',
+          // kind: 'rate',
+          // get: (r) => (r.openAll ? (r.linked / r.openAll) * 100 : null),
+          // },
+          // ...AWARDS.map((a) => ({
+          // k: 'aw_' + a,
+          // label: a,
+          // kind: 'num1',
+          // get: (r) => (awardMix(r.f) || {})[a] || null,
+          // })),
+          // { k: 'jobs', label: 'Jobs', kind: 'num', get: (r) => r.jobs },
+          // ],
+          // // Every group, including the three with nothing to divide
+          // // by -- the table is where the full list belongs.
+          // rows: famRows,
+          // label: 'graduates-against-openings',
+          // initialSort: { k: 'ratio', dir: -1 },
+          // unit: 'occupation groups',
+          // onRowClick: famDrill,
+          // note: 'Click a row for the occupations behind it.',
+          // }}
+          // >
+          // <>
+          // <Split items={famAlign} keyOf={(r) => r.f} detail={famDetail}>
+          // {(select, active, width) => (
+          // <Ranked id="q6-align" rows={famAlign}>
+          // {(pick) => (
+          // <RankedBars
+          // rows={pick.map((r) => ({
+          // label: r.f,
+          // value: famShare(r) || 0,
+          // // Grey where work asks for a credential VSCS awards and
+          // // no graduate reaches it. That is the absence of a
+          // // pipeline rather than a low one, and the two should not
+          // // look the same. The groups with nothing to divide by are
+          // // off the chart entirely, named underneath.
+          // color: r.linked > 0 ? '--s1' : '--ink-3',
+          // right: fmt(r.openCred),
+          // onClick: () => select(r.f),
+          // active: active === r.f,
+          // extra: [
+          // ['Openings asking for a VSCS credential', fmt(r.openCred)],
+          // ['All openings a year', fmt(r.openAll)],
+          // ['Against all openings', r.openAll ? ((r.linked / r.openAll) * 100).toFixed(1) + '%' : '—'],
+          // ['Graduates attributed', r.linked.toFixed(1)],
+          // ...awardRows(r.f),
+          // ['Jobs', fmt(r.jobs)],
+          // ],
+          // }))}
+          // opts={{
+          // mode: 'pct',
+          // dec: 0,
+          // labelWidth: 236,
+          // width,
+          // keepFill: true,
+          // valueLabel: 'Graduates as % of the openings that ask',
+          // valueHead: 'SHARE',
+          // rightHead: 'OPENINGS',
+          // clickHint: 'Click for the occupations inside it',
+          // aria:
+          // 'Graduates as a share of the credential-requiring openings in each occupation group',
+          // }}
+          // />
+          // )}
+          // </Ranked>
+          // )}
+          // </Split>
+          // {noCred.length ? (
+          // <p className="cap nocred">
+          // Not on the chart: <strong>{noCred.map((r) => r.f).join(', ')}</strong>.
+          // Between {noCred.length === 1 ? 'it' : 'them'}{' '}
+          // {fmt(noCred.reduce((a, r) => a + r.openAll, 0))} openings a year, and
+          // fewer than {MIN_CRED_OPEN} of those ask for a credential VSCS awards —
+          // too small a base to divide by, so there is no share to draw. They are
+          // in the table below.
+          // </p>
+          // ) : null}
+          // </>
+          // </Panel>
+          // )
+          // }
+          // </Picker>
+          // </>
+          // ),
+          // },
           // Hidden for now -- replaced by Graduate alignment (Mock 1). Reach.js and
           // data/reach.json are untouched; restore by uncommenting this block and
           // its entry in lib/nav.js.
@@ -348,11 +360,6 @@ export default function Q6({ lw, setLw, section }) {
             id: 'graduate-alignment-mock-1',
             label: 'Graduate alignment (Mock 1)',
             render: () => <GradMock />,
-          },
-          {
-            id: 'observed-demand-supply',
-            label: 'Demand and supply (observed)',
-            render: () => <Observed />,
           },
           // --- Hidden for now ---------------------------------------------
           // Methods defines linked completions under "What the measures mean".
