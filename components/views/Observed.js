@@ -3,186 +3,161 @@
 import { useState } from 'react';
 import { OBS } from '@/lib/data';
 import { fmt } from '@/lib/format';
-import { HowTo, Panel, Picker } from '../ui';
+import { HowTo, Panel } from '../ui';
 import { RankedBars } from '../charts';
 import { shortLabel } from '@/lib/labels';
 
 /**
  * OBSERVED DEMAND AND SUPPLY
  * --------------------------
- * Every other VSCS panel on this tab is modelled: completions spread across the
- * occupations a programme's code links to. This one is not. Demand is three
- * years of Vermont job postings; supply is the people VSCS taught, placed by
- * the work they are actually doing now. Both sides are coded by the same model,
- * so the taxonomy is applied once rather than reconciled between two vendors.
+ * Shaped like Against demand on purpose: one bar per occupation group, one
+ * ratio, the demand count on the right. The first cut of this panel had three
+ * orderings and a diverging gap chart, which asked the reader to hold two
+ * shares and a subtraction in their head before anything meant anything.
  *
- * SHARES, NOT A FILL RATE
- * -----------------------
- * Demand is a three-year flow of postings and supply is a stock of people
- * currently employed, so the two cannot be divided into anything meaningful.
- * The panel compares each side's SHARE of its own total, which is a question
- * the units do support: of everything Vermont advertises for, how much is this
- * kind of work, and of the VSCS people now working here, how many do it.
+ * What is different from Against demand is where both sides come from. There,
+ * supply is modelled -- completions spread across the occupations a programme's
+ * code links to. Here nothing is modelled: supply is the people VSCS taught,
+ * placed by the work they are actually doing now, and demand is three years of
+ * postings. Both sides are coded by the same model, so the taxonomy is applied
+ * once rather than reconciled between two vendors.
  *
- * The gap between those two shares is the finding, and it is the only number
- * here worth arguing about.
+ * NOT A FILL RATE, for the same reason Against demand's number is not one, and
+ * one more besides: postings are a three-year flow while the people are a stock
+ * employed today. The ratio ranks groups against each other. It does not say
+ * what share of Vermont's advertised jobs VSCS people fill, and no figure here
+ * can.
  */
-
-const VIEWS = [
-  { id: 'gap', label: 'Where the shares differ' },
-  { id: 'demand', label: 'By demand' },
-  { id: 'supply', label: 'By supply' },
-];
-
 export default function Observed() {
   const [open, setOpen] = useState(null);
 
+  const rows = OBS.groups
+    .slice()
+    .map((r) => ({ ...r, per: r.d ? (r.u / r.d) * 100 : null }))
+    .sort((a, b) => (b.per || 0) - (a.per || 0));
+
+  const live = rows.some((r) => r.f === open) ? open : null;
+  const det = live ? OBS.detail[live] || [] : [];
+  const top = rows[0];
+
   return (
-    <Picker id="obs" label="Order by" options={VIEWS}>
-      {(view) => {
-        const rows = OBS.groups.slice();
-        if (view === 'gap') rows.sort((a, b) => b.gap - a.gap);
-        if (view === 'demand') rows.sort((a, b) => b.d - a.d);
-        if (view === 'supply') rows.sort((a, b) => b.u - a.u);
-
-        const live = rows.some((r) => r.f === open) ? open : null;
-        const det = live ? OBS.detail[live] || [] : [];
-
-        return (
+    <>
+      <HowTo>
+        The people VSCS taught who are working in Vermont now, set against what Vermont has
+        advertised for over the last three years. <strong>Neither side is modelled</strong>{' '}
+        &mdash; the people are placed by the job they actually hold, not by what their
+        programme maps to.
+      </HowTo>
+      <Panel
+        title="VSCS people against what Vermont advertises for"
+        cap={
           <>
-            <HowTo>
-              Vermont&rsquo;s job postings over the last three years, set against the people
-              VSCS taught who are working here now. <strong>Both sides are read the same
-              way</strong> &mdash; each occupation as a share of its own total &mdash; because
-              postings over three years and people employed today are not the same kind of
-              count and cannot be divided into one another.
-            </HowTo>
-            <Panel
-              title={
-                view === 'gap'
-                  ? 'Where VSCS supply and Vermont demand sit differently'
-                  : view === 'demand'
-                    ? 'What Vermont advertises for'
-                    : 'What VSCS people do here'
-              }
-              cap={
-                <>
-                  <strong>{fmt(OBS.demandTotal)} postings</strong> over {OBS.window}, against{' '}
-                  <strong>{fmt(OBS.supplyInVt)}</strong> VSCS people working in Vermont &mdash;{' '}
-                  {Math.round((OBS.supplyInVt / OBS.supplyAll) * 100)}% of the{' '}
-                  {fmt(OBS.supplyAll)} whose current job is known. Groups with fewer than{' '}
-                  {OBS.minDemand} postings are left out: a share needs a base worth dividing by.
-                </>
-              }
-              note={{
-                text:
-                  view === 'gap'
-                    ? 'Management is the widest gap on the supply side; sales, food service and transport on the demand side.'
-                    : 'Click a bar for the occupations inside the group.',
-              }}
-              src="Postings are the last three years · supply is each person’s current job, not the programme they studied"
-              data={{
-                cols: [
-                  { k: 'f', label: 'Occupation group', get: (r) => r.f },
-                  { k: 'd', label: 'Postings, 3 years', kind: 'num', get: (r) => r.d },
-                  { k: 'dsh', label: 'Share of postings', kind: 'rate', get: (r) => r.dsh },
-                  { k: 'u', label: 'VSCS people here', kind: 'num', get: (r) => r.u },
-                  { k: 'ssh', label: 'Share of VSCS people', kind: 'rate', get: (r) => r.ssh },
-                  { k: 'gap', label: 'Supply share minus demand share', kind: 'pp', get: (r) => r.gap },
-                ],
-                rows: OBS.groups,
-                label: 'observed-demand-supply',
-                initialSort: { k: 'd', dir: -1 },
-                unit: 'occupation groups',
-              }}
-            >
-              <RankedBars
-                rows={rows.map((r) => ({
-                  label: shortLabel(r.f),
-                  // The bar is the measure the view is ordered by, so switching
-                  // the order never leaves the bar meaning something else.
-                  value: view === 'gap' ? r.gap : view === 'demand' ? r.dsh : r.ssh,
-                  color: view === 'gap' ? (r.gap >= 0 ? '--s1' : '--s2') : '--s1',
-                  right: view === 'gap' ? null : fmt(view === 'demand' ? r.d : r.u),
-                  onClick: () => setOpen(live === r.f ? null : r.f),
-                  active: live === r.f,
-                  extra: [
-                    ['Postings, last 3 years', fmt(r.d)],
-                    ['Share of all postings', r.dsh.toFixed(1) + '%'],
-                    ['VSCS people working here', fmt(r.u)],
-                    ['Share of those people', r.ssh.toFixed(1) + '%'],
-                    ['Supply share minus demand share', (r.gap > 0 ? '+' : '') + r.gap.toFixed(1) + ' pp'],
-                  ],
-                }))}
-                opts={{
-                  // The gap is one share minus another, which is points, not
-                  // percent. Labelling it '%' is how "+11.8 pp" gets read aloud
-                  // as "11.8% more", and format.js grew the pp mode for exactly
-                  // this. The other two views are genuine shares.
-                  mode: view === 'gap' ? 'pp' : 'pct',
-                  dec: 1,
-                  signed: view === 'gap',
-                  labelWidth: 236,
-                  keepFill: true,
-                  valueLabel:
-                    view === 'gap'
-                      ? 'Supply share minus demand share'
-                      : view === 'demand'
-                        ? 'Share of Vermont postings'
-                        : 'Share of VSCS people working here',
-                  valueHead: view === 'gap' ? 'DIFFERENCE' : 'SHARE',
-                  rightHead: view === 'gap' ? null : view === 'demand' ? 'POSTINGS' : 'PEOPLE',
-                  clickHint: 'Click for the occupations inside it',
-                  aria: 'Vermont demand and VSCS supply by occupation group',
-                }}
-              />
-              {live ? (
-                <div className="obsdet">
-                  <h4>Inside {live}</h4>
-                  <div className="tw">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Occupation</th>
-                          <th className="n">Postings, 3 years</th>
-                          <th className="n">VSCS people here</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {det.map((x) => (
-                          <tr key={x.s}>
-                            <td>{x.n}</td>
-                            <td className="n">{fmt(x.d)}</td>
-                            <td className="n">{x.u ? fmt(x.u) : '—'}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  {det.length === 0 ? (
-                    <p className="cap">No occupation in this group clears 25 postings.</p>
-                  ) : null}
-                </div>
-              ) : null}
-              <div className="obswarn">
-                <p>
-                  <strong>Read the demand side as a shape, not a level.</strong> Only about
-                  three in ten Vermont postings carry an occupation code, and the coded
-                  share is not a scale model of the whole &mdash; against the coding used
-                  elsewhere on this dashboard, barely a quarter of occupations sit within
-                  25% of the same share. The supply side does not have this problem: every
-                  job record in the VSCS set is coded.
-                </p>
-                <p>
-                  <strong>The supply side counts people who keep a public work profile.</strong>{' '}
-                  That group leans white-collar and mobile, so the people most likely to be
-                  missing are those who stayed in Vermont in local, non-desk work.
-                </p>
-              </div>
-            </Panel>
+            <strong>{fmt(OBS.supplyInVt)} people</strong> working in Vermont, against{' '}
+            <strong>{fmt(OBS.demandTotal)} postings</strong> over {OBS.window}. Groups with
+            fewer than {OBS.minDemand} postings are left out: a ratio needs a base worth
+            dividing by.
           </>
-        );
-      }}
-    </Picker>
+        }
+        note={{
+          text:
+            top && top.per
+              ? shortLabel(top.f) +
+                ' has the most VSCS people for the work advertised — ' +
+                top.per.toFixed(1) +
+                ' for every 100 postings, against ' +
+                ((OBS.supplyTotal / OBS.demandTotal) * 100).toFixed(1) +
+                ' across all groups.'
+              : 'Click a bar for the occupations inside the group.',
+        }}
+        src="Postings are the last three years · each person is counted by the job they hold now"
+        data={{
+          cols: [
+            { k: 'f', label: 'Occupation group', get: (r) => r.f },
+            { k: 'u', label: 'VSCS people here', kind: 'num', get: (r) => r.u },
+            { k: 'd', label: 'Postings, 3 years', kind: 'num', get: (r) => r.d },
+            { k: 'per', label: 'People per 100 postings', kind: 'num1', get: (r) => r.per },
+            { k: 'ssh', label: 'Share of VSCS people', kind: 'rate', get: (r) => r.ssh },
+            { k: 'dsh', label: 'Share of postings', kind: 'rate', get: (r) => r.dsh },
+          ],
+          rows,
+          label: 'observed-demand-supply',
+          initialSort: { k: 'per', dir: -1 },
+          unit: 'occupation groups',
+        }}
+      >
+        <RankedBars
+          rows={rows.map((r) => ({
+            label: shortLabel(r.f),
+            value: r.per || 0,
+            // Grey where VSCS has nobody in that work. That is an absent
+            // pipeline rather than a thin one, and the two should not look
+            // the same -- the same rule Against demand uses.
+            color: r.u > 0 ? '--s1' : '--ink-3',
+            right: fmt(r.d),
+            onClick: () => setOpen(live === r.f ? null : r.f),
+            active: live === r.f,
+            extra: [
+              ['VSCS people working here', fmt(r.u)],
+              ['Postings, last 3 years', fmt(r.d)],
+              ['Share of all VSCS people here', r.ssh.toFixed(1) + '%'],
+              ['Share of all postings', r.dsh.toFixed(1) + '%'],
+            ],
+          }))}
+          opts={{
+            dec: 1,
+            labelWidth: 236,
+            keepFill: true,
+            valueLabel: 'VSCS people per 100 postings',
+            valueHead: 'PER 100',
+            rightHead: 'POSTINGS',
+            clickHint: 'Click for the occupations inside it',
+            aria: 'VSCS people per 100 Vermont postings, by occupation group',
+          }}
+        />
+        {live ? (
+          <div className="obsdet">
+            <h4>Inside {live}</h4>
+            <div className="tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Occupation</th>
+                    <th className="n">Postings, 3 years</th>
+                    <th className="n">VSCS people here</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {det.map((x) => (
+                    <tr key={x.s}>
+                      <td>{x.n}</td>
+                      <td className="n">{fmt(x.d)}</td>
+                      <td className="n">{x.u ? fmt(x.u) : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {det.length === 0 ? (
+              <p className="cap">No occupation in this group clears 25 postings.</p>
+            ) : null}
+          </div>
+        ) : null}
+        <div className="obswarn">
+          <p>
+            <strong>This ranks groups against each other. It is not a fill rate.</strong>{' '}
+            Postings are three years of advertising and the people are a count of who is
+            employed today, so the two are different kinds of number. Nothing here says what
+            share of Vermont&rsquo;s advertised jobs VSCS people fill.
+          </p>
+          <p>
+            <strong>Read the postings as a shape, not a level.</strong> About three in ten
+            Vermont postings carry an occupation code, and the coded share is not a scale
+            model of the whole. The people do not have this problem &mdash; every one of
+            their job records is coded &mdash; but they are people who keep a public work
+            profile, which leans white-collar and mobile.
+          </p>
+        </div>
+      </Panel>
+    </>
   );
 }
