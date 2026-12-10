@@ -12,6 +12,8 @@ import Sections from '../Sections';
 import Reach from './Reach'; // eslint-disable-line no-unused-vars -- section hidden below
 import GradMock from './GradMock';
 import Observed from './Observed';
+import AwardsAds from './AwardsAds';
+import FieldsAds from './FieldsAds';
 import { awardMix, credGap } from '@/lib/insight';
 
 // Callout and N below are used only by the section(s) hidden further down. Kept
@@ -200,6 +202,16 @@ export default function Q6({ lw, setLw, section }) {
                 </Panel>
               </>
             ),
+          },
+          {
+            id: 'awards-and-ads',
+            label: 'Awards and ads',
+            render: () => <AwardsAds />,
+          },
+          {
+            id: 'fields-and-ads',
+            label: 'Fields and ads',
+            render: () => <FieldsAds />,
           },
           {
             id: 'against-demand',

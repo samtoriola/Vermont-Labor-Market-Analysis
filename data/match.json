@@ -1,0 +1,1497 @@
+{
+ "window": "December 2023 – December 2026",
+ "catchAll": {
+  "f": "Management",
+  "n": "General and Operations Managers",
+  "u": 96.7,
+  "sh": 24.4
+ },
+ "adsAll": 379352,
+ "adsStated": 187695,
+ "adsCoded": 108923,
+ "nComp": 1983,
+ "cred": [
+  {
+   "k": "Associate degree",
+   "v": 805,
+   "vsh": 40.59505799293999,
+   "a": 19766,
+   "ash": 10.530914515570473,
+   "flag": null
+  },
+  {
+   "k": "Bachelor's degree",
+   "v": 706,
+   "vsh": 35.60262228946041,
+   "a": 79781,
+   "ash": 42.505660779456036,
+   "flag": null
+  },
+  {
+   "k": "Certificates",
+   "v": 343,
+   "vsh": 17.2970247100353,
+   "a": null,
+   "ash": null,
+   "flag": "no-ad-category"
+  },
+  {
+   "k": "Master's degree or higher",
+   "v": 129,
+   "vsh": 6.505295007564296,
+   "a": 14827,
+   "ash": 7.899517834785157,
+   "flag": null
+  },
+  {
+   "k": "High school or equivalent",
+   "v": 0,
+   "vsh": 0.0,
+   "a": 73321,
+   "ash": 39.06390687018833,
+   "flag": "no-vscs-award"
+  }
+ ],
+ "minDemand": 200,
+ "minPeople": 30,
+ "bridgeRows": 16665,
+ "bridgePeople": 14183,
+ "coveredPct": 98.5,
+ "weightedPct": 90.0,
+ "supTotal": 1785.0,
+ "groups": [
+  {
+   "f": "Healthcare Practitioners & Technical",
+   "d": 15897,
+   "dsh": 14.6,
+   "u": 410.8,
+   "ush": 23.0,
+   "modsh": 32.4,
+   "gap": 8.4
+  },
+  {
+   "f": "Sales",
+   "d": 12771,
+   "dsh": 11.7,
+   "u": 94.9,
+   "ush": 5.3,
+   "modsh": 0.0,
+   "gap": -6.4
+  },
+  {
+   "f": "Management",
+   "d": 12610,
+   "dsh": 11.6,
+   "u": 395.4,
+   "ush": 22.2,
+   "modsh": 17.5,
+   "gap": 10.6
+  },
+  {
+   "f": "Office & Administrative Support",
+   "d": 10521,
+   "dsh": 9.7,
+   "u": 145.0,
+   "ush": 8.1,
+   "modsh": 1.3,
+   "gap": -1.5
+  },
+  {
+   "f": "Business & Financial Operations",
+   "d": 8295,
+   "dsh": 7.6,
+   "u": 142.7,
+   "ush": 8.0,
+   "modsh": 5.5,
+   "gap": 0.4
+  },
+  {
+   "f": "Food Preparation & Serving",
+   "d": 7618,
+   "dsh": 7.0,
+   "u": 35.6,
+   "ush": 2.0,
+   "modsh": 0.0,
+   "gap": -5.0
+  },
+  {
+   "f": "Computer & Mathematical",
+   "d": 7061,
+   "dsh": 6.5,
+   "u": 71.6,
+   "ush": 4.0,
+   "modsh": 4.0,
+   "gap": -2.5
+  },
+  {
+   "f": "Transportation & Material Moving",
+   "d": 5855,
+   "dsh": 5.4,
+   "u": 18.8,
+   "ush": 1.1,
+   "modsh": 0.8,
+   "gap": -4.3
+  },
+  {
+   "f": "Installation, Maintenance & Repair",
+   "d": 3675,
+   "dsh": 3.4,
+   "u": 18.1,
+   "ush": 1.0,
+   "modsh": 0.9,
+   "gap": -2.4
+  },
+  {
+   "f": "Production",
+   "d": 3097,
+   "dsh": 2.8,
+   "u": 18.1,
+   "ush": 1.0,
+   "modsh": 0.0,
+   "gap": -1.8
+  },
+  {
+   "f": "Healthcare Support",
+   "d": 2883,
+   "dsh": 2.6,
+   "u": 49.0,
+   "ush": 2.7,
+   "modsh": 3.0,
+   "gap": 0.1
+  },
+  {
+   "f": "Arts, Design, Entertainment & Media",
+   "d": 2782,
+   "dsh": 2.6,
+   "u": 95.6,
+   "ush": 5.4,
+   "modsh": 6.4,
+   "gap": 2.8
+  },
+  {
+   "f": "Building & Grounds Cleaning",
+   "d": 2480,
+   "dsh": 2.3,
+   "u": 12.0,
+   "ush": 0.7,
+   "modsh": 0.0,
+   "gap": -1.6
+  },
+  {
+   "f": "Educational Instruction & Library",
+   "d": 2443,
+   "dsh": 2.2,
+   "u": 67.6,
+   "ush": 3.8,
+   "modsh": 11.9,
+   "gap": 1.5
+  },
+  {
+   "f": "Community & Social Service",
+   "d": 2374,
+   "dsh": 2.2,
+   "u": 96.7,
+   "ush": 5.4,
+   "modsh": 4.1,
+   "gap": 3.2
+  },
+  {
+   "f": "Architecture & Engineering",
+   "d": 2143,
+   "dsh": 2.0,
+   "u": 29.2,
+   "ush": 1.6,
+   "modsh": 3.0,
+   "gap": -0.3
+  },
+  {
+   "f": "Construction & Extraction",
+   "d": 2085,
+   "dsh": 1.9,
+   "u": 8.6,
+   "ush": 0.5,
+   "modsh": 0.0,
+   "gap": -1.4
+  },
+  {
+   "f": "Personal Care & Service",
+   "d": 1609,
+   "dsh": 1.5,
+   "u": 36.8,
+   "ush": 2.1,
+   "modsh": 4.5,
+   "gap": 0.6
+  },
+  {
+   "f": "Protective Service",
+   "d": 1160,
+   "dsh": 1.1,
+   "u": 14.2,
+   "ush": 0.8,
+   "modsh": 0.6,
+   "gap": -0.3
+  },
+  {
+   "f": "Life, Physical & Social Science",
+   "d": 821,
+   "dsh": 0.8,
+   "u": 18.2,
+   "ush": 1.0,
+   "modsh": 4.1,
+   "gap": 0.3
+  },
+  {
+   "f": "Legal",
+   "d": 618,
+   "dsh": 0.6,
+   "u": 5.8,
+   "ush": 0.3,
+   "modsh": 0.0,
+   "gap": -0.2
+  }
+ ],
+ "detail": {
+  "Healthcare Practitioners & Technical": [
+   {
+    "s": "29-1141",
+    "n": "Registered Nurses",
+    "d": 5719,
+    "u": 248.0
+   },
+   {
+    "s": "29-2061",
+    "n": "Licensed Practical and Licensed Vocational Nurses",
+    "d": 1234,
+    "u": 45.6
+   },
+   {
+    "s": "29-2052",
+    "n": "Pharmacy Technicians",
+    "d": 1155,
+    "u": 6.9
+   },
+   {
+    "s": "29-1123",
+    "n": "Physical Therapists",
+    "d": 970,
+    "u": 0.4
+   },
+   {
+    "s": "29-2034",
+    "n": "Radiologic Technologists and Technicians",
+    "d": 791,
+    "u": 1.6
+   },
+   {
+    "s": "29-1171",
+    "n": "Nurse Practitioners",
+    "d": 479,
+    "u": 15.9
+   },
+   {
+    "s": "29-1122",
+    "n": "Occupational Therapists",
+    "d": 451,
+    "u": 0.1
+   },
+   {
+    "s": "29-1127",
+    "n": "Speech-Language Pathologists",
+    "d": 422,
+    "u": 0.3
+   },
+   {
+    "s": "29-1051",
+    "n": "Pharmacists",
+    "d": 415,
+    "u": 0.4
+   },
+   {
+    "s": "29-1126",
+    "n": "Respiratory Therapists",
+    "d": 378,
+    "u": 10.2
+   }
+  ],
+  "Sales": [
+   {
+    "s": "41-2031",
+    "n": "Retail Salespersons",
+    "d": 4157,
+    "u": 19.8
+   },
+   {
+    "s": "41-1011",
+    "n": "First-Line Supervisors of Retail Sales Workers",
+    "d": 4048,
+    "u": 15.2
+   },
+   {
+    "s": "41-4012",
+    "n": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+    "d": 1362,
+    "u": 10.8
+   },
+   {
+    "s": "41-2011",
+    "n": "Cashiers",
+    "d": 876,
+    "u": 7.8
+   },
+   {
+    "s": "41-3091",
+    "n": "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+    "d": 741,
+    "u": 5.8
+   },
+   {
+    "s": "41-3021",
+    "n": "Insurance Sales Agents",
+    "d": 267,
+    "u": 6.3
+   },
+   {
+    "s": "41-2022",
+    "n": "Parts Salespersons",
+    "d": 255,
+    "u": 1.5
+   },
+   {
+    "s": "41-3031",
+    "n": "Securities, Commodities, and Financial Services Sales Agents",
+    "d": 217,
+    "u": 3.4
+   },
+   {
+    "s": "41-2021",
+    "n": "Counter and Rental Clerks",
+    "d": 185,
+    "u": 0.3
+   },
+   {
+    "s": "41-4011",
+    "n": "Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",
+    "d": 179,
+    "u": 4.0
+   }
+  ],
+  "Management": [
+   {
+    "s": "11-1021",
+    "n": "General and Operations Managers",
+    "d": 1488,
+    "u": 96.7
+   },
+   {
+    "s": "11-3031",
+    "n": "Financial Managers",
+    "d": 1200,
+    "u": 14.5
+   },
+   {
+    "s": "11-9111",
+    "n": "Medical and Health Services Managers",
+    "d": 1193,
+    "u": 65.3
+   },
+   {
+    "s": "11-2021",
+    "n": "Marketing Managers",
+    "d": 1059,
+    "u": 11.6
+   },
+   {
+    "s": "11-9051",
+    "n": "Food Service Managers",
+    "d": 994,
+    "u": 5.8
+   },
+   {
+    "s": "11-9199",
+    "n": "Managers, All Other",
+    "d": 805,
+    "u": 8.2
+   },
+   {
+    "s": "11-2022",
+    "n": "Sales Managers",
+    "d": 755,
+    "u": 11.9
+   },
+   {
+    "s": "11-3021",
+    "n": "Computer and Information Systems Managers",
+    "d": 609,
+    "u": 12.4
+   },
+   {
+    "s": "11-3051",
+    "n": "Industrial Production Managers",
+    "d": 415,
+    "u": 5.3
+   },
+   {
+    "s": "11-1011",
+    "n": "Chief Executives",
+    "d": 335,
+    "u": 40.3
+   }
+  ],
+  "Office & Administrative Support": [
+   {
+    "s": "43-4051",
+    "n": "Customer Service Representatives",
+    "d": 1695,
+    "u": 17.5
+   },
+   {
+    "s": "43-6014",
+    "n": "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+    "d": 996,
+    "u": 20.8
+   },
+   {
+    "s": "43-1011",
+    "n": "First-Line Supervisors of Office and Administrative Support Workers",
+    "d": 994,
+    "u": 15.3
+   },
+   {
+    "s": "43-3031",
+    "n": "Bookkeeping, Accounting, and Auditing Clerks",
+    "d": 739,
+    "u": 11.1
+   },
+   {
+    "s": "43-5071",
+    "n": "Shipping, Receiving, and Inventory Clerks",
+    "d": 648,
+    "u": 2.6
+   },
+   {
+    "s": "43-5052",
+    "n": "Postal Service Mail Carriers",
+    "d": 593,
+    "u": 0.8
+   },
+   {
+    "s": "43-6013",
+    "n": "Medical Secretaries and Administrative Assistants",
+    "d": 591,
+    "u": 9.9
+   },
+   {
+    "s": "43-3071",
+    "n": "Tellers",
+    "d": 559,
+    "u": 4.0
+   },
+   {
+    "s": "43-4171",
+    "n": "Receptionists and Information Clerks",
+    "d": 505,
+    "u": 5.5
+   },
+   {
+    "s": "43-9061",
+    "n": "Office Clerks, General",
+    "d": 453,
+    "u": 4.7
+   }
+  ],
+  "Business & Financial Operations": [
+   {
+    "s": "13-1082",
+    "n": "Project Management Specialists",
+    "d": 1900,
+    "u": 8.6
+   },
+   {
+    "s": "13-2011",
+    "n": "Accountants and Auditors",
+    "d": 921,
+    "u": 12.6
+   },
+   {
+    "s": "13-1071",
+    "n": "Human Resources Specialists",
+    "d": 920,
+    "u": 13.0
+   },
+   {
+    "s": "13-1111",
+    "n": "Management Analysts",
+    "d": 799,
+    "u": 20.1
+   },
+   {
+    "s": "13-1199",
+    "n": "Business Operations Specialists, All Other",
+    "d": 788,
+    "u": 8.0
+   },
+   {
+    "s": "13-1161",
+    "n": "Market Research Analysts and Marketing Specialists",
+    "d": 553,
+    "u": 14.5
+   },
+   {
+    "s": "13-2051",
+    "n": "Financial and Investment Analysts",
+    "d": 460,
+    "u": 4.1
+   },
+   {
+    "s": "13-1041",
+    "n": "Compliance Officers",
+    "d": 289,
+    "u": 11.1
+   },
+   {
+    "s": "13-1121",
+    "n": "Meeting, Convention, and Event Planners",
+    "d": 210,
+    "u": 7.5
+   },
+   {
+    "s": "13-2052",
+    "n": "Personal Financial Advisors",
+    "d": 198,
+    "u": 3.2
+   }
+  ],
+  "Food Preparation & Serving": [
+   {
+    "s": "35-3023",
+    "n": "Fast Food and Counter Workers",
+    "d": 2454,
+    "u": 7.5
+   },
+   {
+    "s": "35-1012",
+    "n": "First-Line Supervisors of Food Preparation and Serving Workers",
+    "d": 1073,
+    "u": 4.9
+   },
+   {
+    "s": "35-2014",
+    "n": "Cooks, Restaurant",
+    "d": 924,
+    "u": 5.0
+   },
+   {
+    "s": "35-3031",
+    "n": "Waiters and Waitresses",
+    "d": 615,
+    "u": 5.8
+   },
+   {
+    "s": "35-1011",
+    "n": "Chefs and Head Cooks",
+    "d": 526,
+    "u": 2.2
+   },
+   {
+    "s": "35-9021",
+    "n": "Dishwashers",
+    "d": 522,
+    "u": 0.6
+   },
+   {
+    "s": "35-2021",
+    "n": "Food Preparation Workers",
+    "d": 323,
+    "u": 3.1
+   },
+   {
+    "s": "35-3011",
+    "n": "Bartenders",
+    "d": 305,
+    "u": 3.2
+   },
+   {
+    "s": "35-2012",
+    "n": "Cooks, Institution and Cafeteria",
+    "d": 281,
+    "u": 1.5
+   },
+   {
+    "s": "35-3041",
+    "n": "Food Servers, Nonrestaurant",
+    "d": 214,
+    "u": 0.0
+   }
+  ],
+  "Computer & Mathematical": [
+   {
+    "s": "15-1252",
+    "n": "Software Developers",
+    "d": 1902,
+    "u": 9.4
+   },
+   {
+    "s": "15-1299",
+    "n": "Computer Occupations, All Other",
+    "d": 868,
+    "u": 7.8
+   },
+   {
+    "s": "15-1232",
+    "n": "Computer User Support Specialists",
+    "d": 801,
+    "u": 15.3
+   },
+   {
+    "s": "15-1211",
+    "n": "Computer Systems Analysts",
+    "d": 678,
+    "u": 7.7
+   },
+   {
+    "s": "15-2051",
+    "n": "Data Scientists",
+    "d": 559,
+    "u": 4.2
+   },
+   {
+    "s": "15-1212",
+    "n": "Information Security Analysts",
+    "d": 413,
+    "u": 3.4
+   },
+   {
+    "s": "15-1243",
+    "n": "Database Architects",
+    "d": 361,
+    "u": 0.5
+   },
+   {
+    "s": "15-1244",
+    "n": "Network and Computer Systems Administrators",
+    "d": 343,
+    "u": 11.4
+   },
+   {
+    "s": "15-1241",
+    "n": "Computer Network Architects",
+    "d": 225,
+    "u": 1.8
+   },
+   {
+    "s": "15-1253",
+    "n": "Software Quality Assurance Analysts and Testers",
+    "d": 206,
+    "u": 2.2
+   }
+  ],
+  "Transportation & Material Moving": [
+   {
+    "s": "53-7065",
+    "n": "Stockers and Order Fillers",
+    "d": 1400,
+    "u": 3.0
+   },
+   {
+    "s": "53-7062",
+    "n": "Laborers and Freight, Stock, and Material Movers, Hand",
+    "d": 1337,
+    "u": 1.5
+   },
+   {
+    "s": "53-3033",
+    "n": "Light Truck Drivers",
+    "d": 1274,
+    "u": 1.4
+   },
+   {
+    "s": "53-3032",
+    "n": "Heavy and Tractor-Trailer Truck Drivers",
+    "d": 580,
+    "u": 1.1
+   },
+   {
+    "s": "53-3031",
+    "n": "Driver/Sales Workers",
+    "d": 191,
+    "u": 1.0
+   },
+   {
+    "s": "53-7051",
+    "n": "Industrial Truck and Tractor Operators",
+    "d": 186,
+    "u": 0.0
+   },
+   {
+    "s": "53-3053",
+    "n": "Shuttle Drivers and Chauffeurs",
+    "d": 172,
+    "u": 0.1
+   },
+   {
+    "s": "53-7061",
+    "n": "Cleaners of Vehicles and Equipment",
+    "d": 131,
+    "u": 0.6
+   },
+   {
+    "s": "53-3051",
+    "n": "Bus Drivers, School",
+    "d": 121,
+    "u": 0.3
+   },
+   {
+    "s": "53-7064",
+    "n": "Packers and Packagers, Hand",
+    "d": 120,
+    "u": 0.3
+   }
+  ],
+  "Installation, Maintenance & Repair": [
+   {
+    "s": "49-9071",
+    "n": "Maintenance and Repair Workers, General",
+    "d": 1450,
+    "u": 2.5
+   },
+   {
+    "s": "49-3023",
+    "n": "Automotive Service Technicians and Mechanics",
+    "d": 403,
+    "u": 2.7
+   },
+   {
+    "s": "49-9021",
+    "n": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+    "d": 337,
+    "u": 0.4
+   },
+   {
+    "s": "49-3031",
+    "n": "Bus and Truck Mechanics and Diesel Engine Specialists",
+    "d": 296,
+    "u": 0.9
+   },
+   {
+    "s": "49-9041",
+    "n": "Industrial Machinery Mechanics",
+    "d": 230,
+    "u": 1.9
+   },
+   {
+    "s": "49-1011",
+    "n": "First-Line Supervisors of Mechanics, Installers, and Repairers",
+    "d": 185,
+    "u": 2.9
+   },
+   {
+    "s": "49-2022",
+    "n": "Telecommunications Equipment Installers and Repairers, Except Line Installers",
+    "d": 154,
+    "u": 0.8
+   },
+   {
+    "s": "49-2094",
+    "n": "Electrical and Electronics Repairers, Commercial and Industrial Equipment",
+    "d": 105,
+    "u": 0.8
+   },
+   {
+    "s": "49-9099",
+    "n": "Installation, Maintenance, and Repair Workers, All Other",
+    "d": 68,
+    "u": 0.3
+   },
+   {
+    "s": "49-3042",
+    "n": "Mobile Heavy Equipment Mechanics, Except Engines",
+    "d": 60,
+    "u": 0.2
+   }
+  ],
+  "Production": [
+   {
+    "s": "51-9199",
+    "n": "Production Workers, All Other",
+    "d": 894,
+    "u": 1.6
+   },
+   {
+    "s": "51-3011",
+    "n": "Bakers",
+    "d": 433,
+    "u": 1.5
+   },
+   {
+    "s": "51-9061",
+    "n": "Inspectors, Testers, Sorters, Samplers, and Weighers",
+    "d": 240,
+    "u": 1.7
+   },
+   {
+    "s": "51-1011",
+    "n": "First-Line Supervisors of Production and Operating Workers",
+    "d": 237,
+    "u": 4.2
+   },
+   {
+    "s": "51-4041",
+    "n": "Machinists",
+    "d": 213,
+    "u": 0.4
+   },
+   {
+    "s": "51-3021",
+    "n": "Butchers and Meat Cutters",
+    "d": 186,
+    "u": 0.1
+   },
+   {
+    "s": "51-6011",
+    "n": "Laundry and Dry-Cleaning Workers",
+    "d": 119,
+    "u": 0.0
+   },
+   {
+    "s": "51-4121",
+    "n": "Welders, Cutters, Solderers, and Brazers",
+    "d": 98,
+    "u": 0.1
+   },
+   {
+    "s": "51-9111",
+    "n": "Packaging and Filling Machine Operators and Tenders",
+    "d": 80,
+    "u": 0.6
+   },
+   {
+    "s": "51-8099",
+    "n": "Plant and System Operators, All Other",
+    "d": 63,
+    "u": 0.0
+   }
+  ],
+  "Healthcare Support": [
+   {
+    "s": "31-1131",
+    "n": "Nursing Assistants",
+    "d": 958,
+    "u": 15.3
+   },
+   {
+    "s": "31-9092",
+    "n": "Medical Assistants",
+    "d": 542,
+    "u": 16.5
+   },
+   {
+    "s": "31-9095",
+    "n": "Pharmacy Aides",
+    "d": 262,
+    "u": 0.0
+   },
+   {
+    "s": "31-2021",
+    "n": "Physical Therapist Assistants",
+    "d": 230,
+    "u": 1.0
+   },
+   {
+    "s": "31-9091",
+    "n": "Dental Assistants",
+    "d": 220,
+    "u": 4.8
+   },
+   {
+    "s": "31-9097",
+    "n": "Phlebotomists",
+    "d": 147,
+    "u": 2.7
+   },
+   {
+    "s": "31-9096",
+    "n": "Veterinary Assistants and Laboratory Animal Caretakers",
+    "d": 114,
+    "u": 0.4
+   },
+   {
+    "s": "31-9093",
+    "n": "Medical Equipment Preparers",
+    "d": 95,
+    "u": 1.5
+   },
+   {
+    "s": "31-9011",
+    "n": "Massage Therapists",
+    "d": 91,
+    "u": 2.3
+   },
+   {
+    "s": "31-2011",
+    "n": "Occupational Therapy Assistants",
+    "d": 63,
+    "u": 0.6
+   }
+  ],
+  "Arts, Design, Entertainment & Media": [
+   {
+    "s": "27-1026",
+    "n": "Merchandise Displayers and Window Trimmers",
+    "d": 1390,
+    "u": 0.0
+   },
+   {
+    "s": "27-2022",
+    "n": "Coaches and Scouts",
+    "d": 396,
+    "u": 18.4
+   },
+   {
+    "s": "27-3031",
+    "n": "Public Relations Specialists",
+    "d": 182,
+    "u": 4.6
+   },
+   {
+    "s": "27-2012",
+    "n": "Producers and Directors",
+    "d": 127,
+    "u": 2.6
+   },
+   {
+    "s": "27-3042",
+    "n": "Technical Writers",
+    "d": 81,
+    "u": 0.4
+   },
+   {
+    "s": "27-1024",
+    "n": "Graphic Designers",
+    "d": 79,
+    "u": 15.4
+   },
+   {
+    "s": "27-3043",
+    "n": "Writers and Authors",
+    "d": 75,
+    "u": 13.0
+   },
+   {
+    "s": "27-3023",
+    "n": "News Analysts, Reporters, and Journalists",
+    "d": 55,
+    "u": 1.4
+   },
+   {
+    "s": "27-3041",
+    "n": "Editors",
+    "d": 50,
+    "u": 0.3
+   },
+   {
+    "s": "27-1011",
+    "n": "Art Directors",
+    "d": 43,
+    "u": 0.6
+   }
+  ],
+  "Building & Grounds Cleaning": [
+   {
+    "s": "37-2011",
+    "n": "Janitors and Cleaners, Except Maids and Housekeeping Cleaners",
+    "d": 870,
+    "u": 1.8
+   },
+   {
+    "s": "37-2012",
+    "n": "Maids and Housekeeping Cleaners",
+    "d": 751,
+    "u": 4.2
+   },
+   {
+    "s": "37-3011",
+    "n": "Landscaping and Groundskeeping Workers",
+    "d": 342,
+    "u": 2.4
+   },
+   {
+    "s": "37-1011",
+    "n": "First-Line Supervisors of Housekeeping and Janitorial Workers",
+    "d": 197,
+    "u": 1.9
+   },
+   {
+    "s": "37-3013",
+    "n": "Tree Trimmers and Pruners",
+    "d": 110,
+    "u": 0.1
+   },
+   {
+    "s": "37-2021",
+    "n": "Pest Control Workers",
+    "d": 95,
+    "u": 0.1
+   },
+   {
+    "s": "37-1012",
+    "n": "First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",
+    "d": 59,
+    "u": 1.6
+   },
+   {
+    "s": "37-3012",
+    "n": "Pesticide Handlers, Sprayers, and Applicators, Vegetation",
+    "d": 45,
+    "u": 0.0
+   }
+  ],
+  "Educational Instruction & Library": [
+   {
+    "s": "25-2059",
+    "n": "Special Education Teachers, All Other",
+    "d": 410,
+    "u": 2.4
+   },
+   {
+    "s": "25-2011",
+    "n": "Preschool Teachers, Except Special Education",
+    "d": 400,
+    "u": 14.6
+   },
+   {
+    "s": "25-2031",
+    "n": "Secondary School Teachers, Except Special and Career/Technical Education",
+    "d": 346,
+    "u": 7.9
+   },
+   {
+    "s": "25-2021",
+    "n": "Elementary School Teachers, Except Special Education",
+    "d": 333,
+    "u": 8.9
+   },
+   {
+    "s": "25-9031",
+    "n": "Instructional Coordinators",
+    "d": 190,
+    "u": 5.7
+   },
+   {
+    "s": "25-3021",
+    "n": "Self-Enrichment Teachers",
+    "d": 145,
+    "u": 6.0
+   },
+   {
+    "s": "25-3031",
+    "n": "Substitute Teachers, Short-Term",
+    "d": 130,
+    "u": 8.1
+   },
+   {
+    "s": "25-2022",
+    "n": "Middle School Teachers, Except Special and Career/Technical Education",
+    "d": 118,
+    "u": 1.1
+   },
+   {
+    "s": "25-2051",
+    "n": "Special Education Teachers, Preschool",
+    "d": 58,
+    "u": 0.6
+   },
+   {
+    "s": "25-3041",
+    "n": "Tutors",
+    "d": 58,
+    "u": 4.0
+   }
+  ],
+  "Community & Social Service": [
+   {
+    "s": "21-1093",
+    "n": "Social and Human Service Assistants",
+    "d": 810,
+    "u": 31.4
+   },
+   {
+    "s": "21-1012",
+    "n": "Educational, Guidance, and Career Counselors and Advisors",
+    "d": 329,
+    "u": 16.4
+   },
+   {
+    "s": "21-1099",
+    "n": "Community and Social Service Specialists, All Other",
+    "d": 216,
+    "u": 2.5
+   },
+   {
+    "s": "21-1021",
+    "n": "Child, Family, and School Social Workers",
+    "d": 152,
+    "u": 4.2
+   },
+   {
+    "s": "21-1022",
+    "n": "Healthcare Social Workers",
+    "d": 144,
+    "u": 9.6
+   },
+   {
+    "s": "21-1023",
+    "n": "Mental Health and Substance Abuse Social Workers",
+    "d": 125,
+    "u": 2.8
+   },
+   {
+    "s": "21-1019",
+    "n": "Counselors, All Other",
+    "d": 110,
+    "u": 3.6
+   },
+   {
+    "s": "21-1091",
+    "n": "Health Education Specialists",
+    "d": 103,
+    "u": 4.4
+   },
+   {
+    "s": "21-1029",
+    "n": "Social Workers, All Other",
+    "d": 95,
+    "u": 0.4
+   },
+   {
+    "s": "21-1015",
+    "n": "Rehabilitation Counselors",
+    "d": 77,
+    "u": 2.4
+   }
+  ],
+  "Architecture & Engineering": [
+   {
+    "s": "17-2112",
+    "n": "Industrial Engineers",
+    "d": 378,
+    "u": 4.2
+   },
+   {
+    "s": "17-2199",
+    "n": "Engineers, All Other",
+    "d": 324,
+    "u": 3.0
+   },
+   {
+    "s": "17-2141",
+    "n": "Mechanical Engineers",
+    "d": 239,
+    "u": 3.1
+   },
+   {
+    "s": "17-2051",
+    "n": "Civil Engineers",
+    "d": 235,
+    "u": 2.2
+   },
+   {
+    "s": "17-2071",
+    "n": "Electrical Engineers",
+    "d": 160,
+    "u": 2.7
+   },
+   {
+    "s": "17-3026",
+    "n": "Industrial Engineering Technologists and Technicians",
+    "d": 155,
+    "u": 1.4
+   },
+   {
+    "s": "17-1011",
+    "n": "Architects, Except Landscape and Naval",
+    "d": 100,
+    "u": 1.6
+   },
+   {
+    "s": "17-2072",
+    "n": "Electronics Engineers, Except Computer",
+    "d": 90,
+    "u": 0.7
+   },
+   {
+    "s": "17-3023",
+    "n": "Electrical and Electronic Engineering Technologists and Technicians",
+    "d": 88,
+    "u": 1.6
+   },
+   {
+    "s": "17-3028",
+    "n": "Calibration Technologists and Technicians",
+    "d": 45,
+    "u": 0.1
+   }
+  ],
+  "Construction & Extraction": [
+   {
+    "s": "47-2031",
+    "n": "Carpenters",
+    "d": 392,
+    "u": 2.0
+   },
+   {
+    "s": "47-2111",
+    "n": "Electricians",
+    "d": 225,
+    "u": 0.5
+   },
+   {
+    "s": "47-1011",
+    "n": "First-Line Supervisors of Construction Trades and Extraction Workers",
+    "d": 220,
+    "u": 1.1
+   },
+   {
+    "s": "47-2061",
+    "n": "Construction Laborers",
+    "d": 210,
+    "u": 1.0
+   },
+   {
+    "s": "47-2152",
+    "n": "Plumbers, Pipefitters, and Steamfitters",
+    "d": 167,
+    "u": 0.1
+   },
+   {
+    "s": "47-2073",
+    "n": "Operating Engineers and Other Construction Equipment Operators",
+    "d": 153,
+    "u": 0.4
+   },
+   {
+    "s": "47-4051",
+    "n": "Highway Maintenance Workers",
+    "d": 124,
+    "u": 0.4
+   },
+   {
+    "s": "47-3019",
+    "n": "Helpers, Construction Trades, All Other",
+    "d": 114,
+    "u": 0.0
+   },
+   {
+    "s": "47-2181",
+    "n": "Roofers",
+    "d": 89,
+    "u": 0.0
+   },
+   {
+    "s": "47-2141",
+    "n": "Painters, Construction and Maintenance",
+    "d": 75,
+    "u": 0.5
+   }
+  ],
+  "Personal Care & Service": [
+   {
+    "s": "39-9032",
+    "n": "Recreation Workers",
+    "d": 318,
+    "u": 4.5
+   },
+   {
+    "s": "39-9011",
+    "n": "Childcare Workers",
+    "d": 236,
+    "u": 11.3
+   },
+   {
+    "s": "39-3091",
+    "n": "Amusement and Recreation Attendants",
+    "d": 170,
+    "u": 1.6
+   },
+   {
+    "s": "39-5012",
+    "n": "Hairdressers, Hairstylists, and Cosmetologists",
+    "d": 168,
+    "u": 1.7
+   },
+   {
+    "s": "39-2021",
+    "n": "Animal Caretakers",
+    "d": 149,
+    "u": 3.2
+   },
+   {
+    "s": "39-9031",
+    "n": "Exercise Trainers and Group Fitness Instructors",
+    "d": 140,
+    "u": 7.7
+   },
+   {
+    "s": "39-9041",
+    "n": "Residential Advisors",
+    "d": 58,
+    "u": 1.9
+   },
+   {
+    "s": "39-1022",
+    "n": "First-Line Supervisors of Personal Service Workers",
+    "d": 56,
+    "u": 1.4
+   },
+   {
+    "s": "39-6012",
+    "n": "Concierges",
+    "d": 54,
+    "u": 0.2
+   },
+   {
+    "s": "39-4031",
+    "n": "Morticians, Undertakers, and Funeral Arrangers",
+    "d": 44,
+    "u": 0.3
+   }
+  ],
+  "Protective Service": [
+   {
+    "s": "33-9032",
+    "n": "Security Guards",
+    "d": 365,
+    "u": 3.7
+   },
+   {
+    "s": "33-3051",
+    "n": "Police and Sheriff's Patrol Officers",
+    "d": 198,
+    "u": 0.8
+   },
+   {
+    "s": "33-3012",
+    "n": "Correctional Officers and Jailers",
+    "d": 120,
+    "u": 0.4
+   },
+   {
+    "s": "33-9099",
+    "n": "Protective Service Workers, All Other",
+    "d": 99,
+    "u": 0.0
+   },
+   {
+    "s": "33-9021",
+    "n": "Private Detectives and Investigators",
+    "d": 86,
+    "u": 0.1
+   },
+   {
+    "s": "33-9031",
+    "n": "Gambling Surveillance Officers and Gambling Investigators",
+    "d": 70,
+    "u": 0.0
+   },
+   {
+    "s": "33-9092",
+    "n": "Lifeguards, Ski Patrol, and Other Recreational Protective Service Workers",
+    "d": 66,
+    "u": 2.0
+   },
+   {
+    "s": "33-3021",
+    "n": "Detectives and Criminal Investigators",
+    "d": 34,
+    "u": 1.2
+   },
+   {
+    "s": "33-9091",
+    "n": "Crossing Guards and Flaggers",
+    "d": 30,
+    "u": 0.0
+   },
+   {
+    "s": "33-1091",
+    "n": "First-Line Supervisors of Security Workers",
+    "d": 26,
+    "u": 1.4
+   }
+  ],
+  "Life, Physical & Social Science": [
+   {
+    "s": "19-3033",
+    "n": "Clinical and Counseling Psychologists",
+    "d": 85,
+    "u": 1.5
+   },
+   {
+    "s": "19-2041",
+    "n": "Environmental Scientists and Specialists, Including Health",
+    "d": 78,
+    "u": 0.8
+   },
+   {
+    "s": "19-3034",
+    "n": "School Psychologists",
+    "d": 73,
+    "u": 0.8
+   },
+   {
+    "s": "19-4021",
+    "n": "Biological Technicians",
+    "d": 61,
+    "u": 1.8
+   },
+   {
+    "s": "19-5011",
+    "n": "Occupational Health and Safety Specialists",
+    "d": 53,
+    "u": 0.6
+   },
+   {
+    "s": "19-1042",
+    "n": "Medical Scientists, Except Epidemiologists",
+    "d": 52,
+    "u": 0.9
+   },
+   {
+    "s": "19-3051",
+    "n": "Urban and Regional Planners",
+    "d": 41,
+    "u": 0.8
+   },
+   {
+    "s": "19-3039",
+    "n": "Psychologists, All Other",
+    "d": 39,
+    "u": 0.3
+   },
+   {
+    "s": "19-4099",
+    "n": "Life, Physical, and Social Science Technicians, All Other",
+    "d": 37,
+    "u": 0.2
+   },
+   {
+    "s": "19-1041",
+    "n": "Epidemiologists",
+    "d": 29,
+    "u": 0.5
+   }
+  ],
+  "Legal": [
+   {
+    "s": "23-2011",
+    "n": "Paralegals and Legal Assistants",
+    "d": 304,
+    "u": 3.0
+   },
+   {
+    "s": "23-1011",
+    "n": "Lawyers",
+    "d": 291,
+    "u": 1.7
+   }
+  ]
+ }
+}

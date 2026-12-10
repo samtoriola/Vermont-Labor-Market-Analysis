@@ -65,7 +65,11 @@ export function RankedBars({ rows, opts = {} }) {
   const hasSel = rows.some((r) => r.active);
 
   const maxAbs = Math.max(
-    ...rows.map((r) => Math.max(Math.abs(r.value), Math.abs(r.backdrop || 0)))
+    // A mark is a value on this row's scale like any other, so a mark past the
+    // longest bar has to widen the axis -- otherwise it is drawn off the plot.
+    ...rows.map((r) =>
+      Math.max(Math.abs(r.value), Math.abs(r.backdrop || 0), Math.abs(r.mark || 0))
+    )
   );
   // Round the axis to four round steps rather than to one round top. niceMax alone
   // takes $111,896 to $150,000, whose quarters are $37,500 and $112,500; rounding
@@ -235,6 +239,26 @@ export function RankedBars({ rows, opts = {} }) {
                 stroke={r.active && opts.keepFill ? V('--ink') : undefined}
                 strokeWidth={r.active && opts.keepFill ? 1.5 : undefined}
               />
+              {/* A second value for this row, drawn as a target line rather than
+                  a second bar. `backdrop` cannot do this job: it renders behind,
+                  so whenever the bar is the longer of the two the comparison
+                  disappears under it -- which is exactly the rows a reader is
+                  most interested in. A line sits on top and stays legible in
+                  both directions, and the gap between it and the bar's end is
+                  the measure. Drawn past the bar's height so it reads as a
+                  reference rather than a segment of the bar. */}
+              {r.mark !== undefined && r.mark !== null ? (
+                <line
+                  x1={zeroX + r.mark * scale}
+                  y1={y - 2.5}
+                  x2={zeroX + r.mark * scale}
+                  y2={y + rowH + 2.5}
+                  stroke={V(r.markColor || '--ink')}
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  opacity={dim ? 0.45 : 0.85}
+                />
+              ) : null}
               <text
                 {...(opts.track || hasRight
                   // In a column past the end of the plot, not at each bar's tip.
