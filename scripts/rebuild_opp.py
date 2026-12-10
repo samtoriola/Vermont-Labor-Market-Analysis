@@ -164,7 +164,8 @@ OPP["note"] = "equal-weight mean of four percentile ranks, 25% each"
 OPP["dropped"] = ("adequacy (r=1.000 with pay); openings intensity; postings intensity, "
                   "replaced by the replacement rate at the 11/18 review")
 OPP["replacementNote"] = ("Low replacement ranks high: a lower share of the workforce "
-                          "leaving each year is treated as the better position.")
+                          "leaving the occupation each year (Core LMI replacements, not "
+                          "separations) is treated as the better position.")
 OPP["nEligible"] = len(elig)
 OPP["top"] = [row(r) for r in elig[:30]]
 OPP["byTier"] = {

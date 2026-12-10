@@ -1,32 +1,32 @@
-﻿# Opportunities / Highest scoring. Each rank is a percentile against the 406 scored occupations on that measure alone; the score is their mean at 25% each. mean_of_four_ranks is that arithmetic redone here -- it should equal score to a rounding place. The chart draws each rank as a quarter of the bar.
+﻿# Opportunities / Highest scoring. Each rank is a percentile against the 405 scored occupations on that measure alone; the score is their mean at 25% each. mean_of_four_ranks is that arithmetic redone here -- it should equal score to a rounding place. The chart draws each rank as a quarter of the bar.
 soc,occupation,occupation_group,typical_entry_education,score,rank_employment,rank_growth,rank_advertising,rank_pay,mean_of_four_ranks,jobs,projected_pct_2030,ads_per_100_jobs,median_pay,widest_gap_between_ranks
-11-3021,Computer and Information Systems Managers,Management,Bachelor's,90.6,83,91,92,97,90.8,1138.2,9.9,39.8,138466,14
-11-9111,Medical and Health Services Managers,Management,Bachelor's,90.1,78,97,92,94,90.2,905.0,13.5,711.4,128690,19
-11-3031,Financial Managers,Management,Bachelor's,89.3,91,89,83,94,89.2,1857.5,8.8,233.6,128690,11
-15-1252,Software Developers,Computer & Mathematical,Bachelor's,86.1,90,96,65,93,86.0,1801.2,13.0,604.9,125278,31
-13-2052,Personal Financial Advisors,Business & Financial Operations,Bachelor's,84.7,65,84,99,91,84.8,533.8,7.5,159.0,110011,34
-15-1299,"Computer Occupations, All Other",Computer & Mathematical,Bachelor's,81.7,88,76,70,92,81.5,1381.6,5.7,558.4,111530,22
-29-1171,Nurse Practitioners,Healthcare Practitioners & Technical,Graduate / professional,81.6,71,100,60,96,81.8,720.7,19.1,182.2,134742,40
-17-2141,Mechanical Engineers,Architecture & Engineering,Bachelor's,81.4,64,76,96,90,81.5,529.6,5.6,227.7,107328,32
-11-9199,"Managers, All Other",Management,Bachelor's,81.4,85,67,80,93,81.2,1248.6,4.9,368.3,125445,26
-15-1211,Computer Systems Analysts,Computer & Mathematical,Bachelor's,80.7,69,88,79,88,81.0,639.6,8.4,312.4,99611,19
-11-1011,Chief Executives,Management,Bachelor's,80.6,57,85,82,98,80.5,410.0,7.7,260.5,175074,41
-17-2112,Industrial Engineers,Architecture & Engineering,Bachelor's,80.4,61,79,94,88,80.5,465.5,6.3,539.2,103002,33
-29-1141,Registered Nurses,Healthcare Practitioners & Technical,Bachelor's,80.3,99,52,83,86,80.0,7555.5,3.6,253.7,97469,47
-13-1111,Management Analysts,Business & Financial Operations,Bachelor's,79.5,76,95,57,90,79.5,846.1,12.1,351.0,107515,38
-11-9021,Construction Managers,Management,Bachelor's,79.3,78,76,74,88,79.0,926.0,5.7,151.8,103459,14
-13-1082,Project Management Specialists,Business & Financial Operations,Bachelor's,78.8,85,85,69,76,78.8,1250.4,7.6,354.9,80808,16
-29-1131,Veterinarians,Healthcare Practitioners & Technical,Graduate / professional,78.6,45,84,90,95,78.5,285.1,7.5,101.7,131830,50
-49-1011,"First-Line Supervisors of Mechanics, Installers, and Repairers","Installation, Maintenance & Repair",High school,77.9,74,74,85,79,78.0,777.1,5.5,157.5,83054,11
-29-1071,Physician Assistants,Healthcare Practitioners & Technical,Graduate / professional,77.3,58,90,63,98,77.2,426.1,9.7,141.5,150488,40
-17-2051,Civil Engineers,Architecture & Engineering,Bachelor's,77.1,74,67,82,85,77.0,779.4,4.9,211.4,95597,18
-11-3012,Administrative Services Managers,Management,Bachelor's,77.1,63,77,82,86,77.0,501.1,5.8,74.0,97032,23
-11-2022,Sales Managers,Management,Bachelor's,77.1,80,62,70,97,77.2,981.0,4.4,401.2,138653,35
-11-1021,General and Operations Managers,Management,Bachelor's,77.0,100,58,63,87,77.0,7986.9,4.1,71.1,98634,42
-11-9121,Natural Sciences Managers,Management,Bachelor's,76.8,47,72,93,95,76.8,296.8,5.4,357.1,131290,48
-51-1011,First-Line Supervisors of Production and Operating Workers,Production,High school,76.8,82,58,98,70,77.0,1047.0,4.1,65.1,75546,40
-49-9041,Industrial Machinery Mechanics,"Installation, Maintenance & Repair",High school,76.6,71,90,88,58,76.8,711.5,9.2,23.6,63170,32
-47-1011,First-Line Supervisors of Construction Trades and Extraction Workers,Construction & Extraction,High school,76.4,82,72,73,78,76.2,1049.1,5.4,26.5,82493,10
-13-2051,Financial and Investment Analysts,Business & Financial Operations,Bachelor's,76.3,48,90,80,87,76.2,305.1,9.2,885.6,99091,42
-41-3031,"Securities, Commodities, and Financial Services Sales Agents",Sales,Bachelor's,76.2,44,81,98,82,76.2,274.8,6.8,501.5,88275,54
-15-2031,Operations Research Analysts,Computer & Mathematical,Bachelor's,75.1,28,97,92,83,75.0,187.0,14.2,326.2,89794,69
+15-1252,Software Developers,Computer & Mathematical,Bachelor's,92.2,90,97,89,93,92.2,1801.4,10.8,604.8,125278,8
+29-1171,Nurse Practitioners,Healthcare Practitioners & Technical,Graduate / professional,90.4,71,100,95,96,90.5,720.5,17.3,182.2,134742,29
+11-3021,Computer and Information Systems Managers,Management,Bachelor's,90.1,83,92,89,97,90.2,1138.7,8.3,39.8,138466,14
+11-3031,Financial Managers,Management,Bachelor's,87.4,91,90,75,94,87.5,1858.3,7.2,233.5,128690,19
+15-1299,"Computer Occupations, All Other",Computer & Mathematical,Bachelor's,85.6,88,77,85,92,85.5,1381.0,4.3,558.7,111530,15
+29-1071,Physician Assistants,Healthcare Practitioners & Technical,Graduate / professional,85.3,58,91,94,98,85.2,419.4,8.2,143.8,150488,40
+11-9111,Medical and Health Services Managers,Management,Bachelor's,84.2,78,97,68,94,84.2,905.8,11.5,710.8,128690,29
+13-1082,Project Management Specialists,Business & Financial Operations,Bachelor's,83.5,85,83,90,76,83.5,1254.8,5.6,353.7,80808,14
+11-2021,Marketing Managers,Management,Bachelor's,82.8,86,56,92,97,82.8,1263.8,2.4,420.4,140770,41
+15-2051,Data Scientists,Computer & Mathematical,Bachelor's,82.7,43,100,94,94,82.8,269.4,21.1,1781.0,127067,57
+13-2052,Personal Financial Advisors,Business & Financial Operations,Bachelor's,82.5,64,86,89,91,82.5,533.8,6.3,159.0,110011,27
+15-1211,Computer Systems Analysts,Computer & Mathematical,Bachelor's,82.0,69,87,85,87,82.0,638.9,6.5,312.7,99611,18
+29-1141,Registered Nurses,Healthcare Practitioners & Technical,Bachelor's,81.7,99,51,90,86,81.5,7561.5,2.0,253.5,97469,48
+15-1212,Information Security Analysts,Computer & Mathematical,Bachelor's,81.6,41,99,96,91,81.8,256.2,14.7,202.2,109762,58
+29-1131,Veterinarians,Healthcare Practitioners & Technical,Graduate / professional,80.7,45,85,98,95,80.8,283.0,6.1,102.5,131830,53
+11-9021,Construction Managers,Management,Bachelor's,79.8,78,77,76,88,79.8,922.2,4.3,152.5,103459,12
+13-1151,Training and Development Specialists,Business & Financial Operations,Bachelor's,78.5,75,89,79,72,78.8,817.7,6.8,98.9,77813,17
+17-2141,Mechanical Engineers,Architecture & Engineering,Bachelor's,78.5,64,76,85,90,78.8,528.9,4.1,228.0,107328,26
+11-9199,"Managers, All Other",Management,Bachelor's,78.3,85,67,68,93,78.2,1249.1,3.3,368.1,125445,26
+11-2022,Sales Managers,Management,Bachelor's,77.9,80,58,77,97,78.0,983.2,2.6,400.3,138653,39
+11-1021,General and Operations Managers,Management,Bachelor's,77.0,100,58,64,87,77.2,7982.5,2.6,71.1,98634,42
+13-1111,Management Analysts,Business & Financial Operations,Bachelor's,76.9,76,95,47,90,77.0,846.7,9.9,350.8,107515,48
+13-2051,Financial and Investment Analysts,Business & Financial Operations,Bachelor's,76.8,49,90,82,87,77.0,306.5,7.2,881.6,99091,41
+17-2051,Civil Engineers,Architecture & Engineering,Bachelor's,76.6,74,66,82,85,76.8,778.8,3.2,211.6,95597,19
+29-1229,"Physicians, All Other",Healthcare Practitioners & Technical,Graduate / professional,76.6,63,46,98,100,76.8,503.3,1.6,223.7,343054,54
+17-2112,Industrial Engineers,Architecture & Engineering,Bachelor's,76.5,61,77,80,88,76.5,466.2,4.3,538.4,103002,27
+25-1099,Postsecondary Teachers,Educational Instruction & Library,Graduate / professional,76.5,98,64,64,80,76.5,5527.2,3.1,63.3,85001,34
+29-1051,Pharmacists,Healthcare Practitioners & Technical,Graduate / professional,76.4,65,48,96,96,76.2,543.0,1.7,265.9,136282,48
+13-2011,Accountants and Auditors,Business & Financial Operations,Bachelor's,76.3,94,73,64,74,76.2,2721.1,3.9,108.2,78894,30
+21-1018,"Substance Abuse, Behavioral Disorder, and Mental Health Counselors",Community & Social Service,Graduate / professional,76.3,84,95,73,54,76.5,1165.3,9.8,155.3,61818,41

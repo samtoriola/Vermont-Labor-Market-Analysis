@@ -30,7 +30,7 @@ export default function About() {
           items={[
             [
               'Sources',
-              'Six, and every figure traces to one of them. Lightcast Vermont exports — occupations, industries and job postings, 2021–2025. Lightcast Core LMI — the county slice, and posting-level education, experience and geography. BLS OEWS 2025 — the wage percentiles every pay figure is read off. IPEDS 2024 — credential production at the Community College of Vermont and Vermont State University, with the federal CIP-to-SOC crosswalk linking a programme to the occupations it feeds. MIT Living Wage 2025 — the self-sufficiency benchmark, statewide and per county. Census ACS — county attainment and median income, on the Regions map only. Methods names which of them sits behind each chart, and what each chart calls it.',
+              `Six, and every figure traces to one of them. Lightcast Core LMI, release ${LC.release}, queried from Strada\u2019s BigQuery warehouse — occupation jobs 2021–2030, openings, separations, typical entry education, and the OEWS-based wage percentiles every pay figure is read off, for the state and each county. Lightcast exports — industries and job postings, still being moved to BigQuery. BLS OEWS — the state and national reference bars where a chart compares states. IPEDS 2024 — credential production at the Community College of Vermont and Vermont State University, with the federal CIP-to-SOC crosswalk linking a programme to the occupations it feeds. MIT Living Wage 2025 — the self-sufficiency benchmark, statewide and per county. Census ACS — county attainment and median income, on the Regions map only. Methods names which of them sits behind each chart, and what each chart calls it.`,
             ],
             [
               'Filter',
@@ -46,7 +46,7 @@ export default function About() {
             ],
             [
               'How the data gets in',
-              'Nothing is queried live. Build scripts in scripts/ pull from BigQuery and the Lightcast exports and write eleven JSON files that the app imports at build time. Numbers change only when a script is re-run and the app redeployed, so what is on screen is always the committed data and never a live query that might answer differently tomorrow.',
+              `Nothing is queried live. scripts/pull_corelmi.py pulls Lightcast Core LMI from BigQuery once per release (this build: ${LC.release}, jobs through ${LC.jobsYear}) into a local cache; the build scripts read that cache, plus the remaining Lightcast exports, and write the JSON files that the app imports at build time. Numbers change only when a script is re-run and the app redeployed, so what is on screen is always the committed data and never a live query that might answer differently tomorrow.`,
             ],
             [
               'Checking the numbers',

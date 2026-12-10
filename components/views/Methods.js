@@ -1,7 +1,10 @@
 'use client';
 
-import { SERIES_HEX, ORDINAL_HEX, GOOD_HEX, BAD_HEX, lwHourly, lwAnnual } from '@/lib/data';
-import { money } from '@/lib/format';
+import { SERIES_HEX, ORDINAL_HEX, GOOD_HEX, BAD_HEX, lwHourly, lwAnnual, LC, TOTJ } from '@/lib/data';
+import { money, fmt } from '@/lib/format';
+
+// Jobs the charts total: the 22 occupation groups, without military and unclassified codes.
+const GROUPJ = LC.families.reduce((s, f) => s + f.jobs, 0);
 import { Panel, Table, VHead, Defs } from '../ui';
 
 function Swatches({ items }) {
@@ -34,24 +37,24 @@ export default function Methods({ lw }) {
           rows={[
             {
               cells: [
-                'Lightcast',
-                'Vermont occupations, industries and job postings',
-                '2021–2025; postings to Jan 2026',
-                '“Vermont occupation data”, “Vermont industry data”, “Job ads”, “Vermont job postings”',
+                'Lightcast Core LMI (BigQuery)',
+                'Vermont occupations: jobs, openings, separations, typical entry education and wage percentiles, classes 1+2 (wage and salary jobs). The same release supplies the county slice',
+                `Release ${LC.release}; 2021–${LC.jobsYear}, projections to 2030`,
+                '“Vermont occupation data”, “Vermont occupation data by county”, “Vermont employment by county”',
               ],
             },
             {
               cells: [
-                'Lightcast Core LMI',
-                'The county slice: occupation by county; posting education, experience and geography',
-                '2021–2025',
-                '“Vermont occupation data by county”, “Vermont employment by county”',
+                'Lightcast exports',
+                'Vermont industries and job postings, including posting education, experience and geography. Being moved to BigQuery tab by tab',
+                '2021–2025; postings to Jan 2026',
+                '“Vermont industry data”, “Job ads”, “Vermont job postings”',
               ],
             },
             {
               cells: [
                 'BLS OEWS',
-                'Wage percentiles and means by occupation',
+                'Wage percentiles and means by occupation. Vermont pay comes through Core LMI, which is built on OEWS; OEWS itself is read only for the state comparison bars',
                 'Vermont and New Hampshire 2025; United States 2024',
                 'Folded into “Vermont occupation data”; named where a chart compares states',
               ],
@@ -267,11 +270,11 @@ export default function Methods({ lw }) {
             ],
             [
               'Openings',
-              'Lightcast’s 2021–2025 openings (195,571) ÷ 4 = 48,893 a year, 15.0% of employment. Not separations (202,870), which count job-to-job moves.',
+              `Core LMI openings for 2021–2025 (${fmt(LC.openTotal)}) ÷ 4 = ${fmt(LC.openTotal / LC.openYears)} a year, ${((LC.openTotal / LC.openYears / TOTJ) * 100).toFixed(1)}% of employment. Openings are replacements (${fmt(LC.repTotal)} a year) plus growth (${fmt(LC.growTotal)} a year). Not separations (${fmt(LC.sepTotal)} in ${LC.jobsYear}), which count every move between employers.`,
             ],
             [
               'Replacement rate',
-              'Separations over jobs. Includes people moving between employers, so it reads as churn, not unmet hiring need.',
+              `Replacements a year over jobs: people leaving the occupation — retiring, leaving the labor force or changing occupation — whose jobs have to be refilled. Core LMI replacements, averaged over 2021–2024 (the years behind openings), over ${LC.jobsYear} jobs; ${LC.repPct}% statewide. Not separations over jobs (${LC.sepPct}%), which counts every move between employers and measures churn rather than the need for new workers; the dashboard used that measure under this name until December 2026.`,
             ],
             [
               'Wage percentiles',
@@ -326,7 +329,7 @@ export default function Methods({ lw }) {
             ],
             [
               'Two job totals',
-              'The home page prints 326,582 jobs and every chart totals 325,132. The difference is 1,450 jobs in military occupations and in SOC codes falling outside the 22 occupation groups, which the exports carry in the statewide total and the charts drop, because neither has an occupation group, a credential or a pay ladder to sit under. It is 0.4% of employment, and it is why group shares read off a chart will not quite reproduce against the tile.',
+              `The home page prints ${fmt(TOTJ)} jobs and every chart totals ${fmt(GROUPJ)}. The difference is ${fmt(TOTJ - GROUPJ)} jobs in military occupations and in SOC codes falling outside the 22 occupation groups, which Core LMI carries in the statewide total and the charts drop, because neither has an occupation group, a credential or a pay ladder to sit under. It is 0.4% of employment, and it is why group shares read off a chart will not quite reproduce against the tile.`,
             ],
             [
               'Rates need a real base',

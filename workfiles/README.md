@@ -22,7 +22,7 @@ Nothing in the app reads these files.
 | File | What it carries | Rows |
 | --- | --- | --- |
 | `00_headline_figures.csv` | Every number quoted in a caption, a read-out or a tile, with the workfile and the arithmetic that reproduces it | 14 rows |
-| `01_occupations_master.csv` | Every Vermont occupation | 796 rows |
+| `01_occupations_master.csv` | Every Vermont occupation | 790 rows |
 | `02_overview_and_wage_by_group.csv` | The Overview chart and Wage quality / Wage benchmark, by occupation group | 22 rows |
 | `03_pathways_credential_ladder.csv` | Pathways / By credential level | 5 rows |
 | `04_pathways_openings_by_credential.csv` | Pathways / Which credentials pay | 5 rows |

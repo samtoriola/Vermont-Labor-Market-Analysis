@@ -1,15 +1,15 @@
-"""Integrate Lightcast Vermont exports + MIT living wage into the dashboard dataset.
+"""Integrate Lightcast Core LMI (BigQuery) + MIT living wage into the dashboard dataset.
 
 PRIMARY SOURCE (window-consistent, 2021-2025):
-  Occupation_Table_..._37191a85abaf7e4a_Updated.csv - 798 detailed SOC
-    2021/2025 Jobs, 2021-2025 Change, 2021-2025 Openings (Lightcast's own measure),
-    2025 Separations, Median + Pct 10/25/75/90 ANNUAL Earnings, entry education,
-    projections to 2030.
+  Lightcast Core LMI, strada-data-lab-c9d1.lightcast.corelmi_us_v3_*, read from the local
+  cache that pull_corelmi.py writes (one pull per Core LMI release). corelmi.load_vt_occ()
+  returns detailed SOC rows for Vermont: 2021/2025/2030 jobs, 2021-2025 change and openings,
+  2025 separations, annual replacements, median + pct 10/25/75/90 annual earnings, BLS typical entry
+  education, and the 2025 location quotient. Jobs are classes 1+2 (QCEW + non-QCEW
+  employees). Definitions and their reconciliation against the old Analyst export are in
+  corelmi.py.
 
-CARRIED FORWARD (same 2025 snapshot, verified identical job totals and percentiles):
-  Occupation_Table_..._947ddfb5a42985dc.csv - only for 2025 Employment Concentration (LQ),
-    which the updated export omits.
-
+STILL FROM LIGHTCAST ANALYST EXPORTS (to be moved to BigQuery tab by tab):
   Job_Postings_Table_Vermont_...csv  - unique postings Jan 2021 - Jan 2026 by SOC
   Industry_Table_..._2f9f3aeb90250b18.csv - 947 NAICS; carries ONLY 2001 and 2025 job
     columns, so NO 2021 baseline exists at sector level. Sector change is therefore
@@ -23,18 +23,17 @@ ANNUALISATION: "2021 - 2025 Openings" is a cumulative total across the 2021->202
 import pandas as pd, numpy as np, json, os
 
 from build_maps import SOC_MAJOR, NAICS_SECTOR
+from corelmi import load_vt_occ, meta
 
 FOLDER = r"G:\My Drive\Vermont Labor Market Analysis"
-UPD = os.path.join(FOLDER, "Occupation_Table_All_Occupations_in_Vermont_37191a85abaf7e4a_Updated.csv")
-PREV = os.path.join(FOLDER, "Occupation_Table_All_Occupations_in_Vermont_947ddfb5a42985dc.csv")
 POST = os.path.join(FOLDER, "Job_Postings_Table_Vermont_46d10895226907a6.csv")
 IND = os.path.join(FOLDER, "Industry_Table_All_Industries_in_Vermont_2f9f3aeb90250b18.csv")
 
 OPEN_YEARS = 4
 HOURS = 2080.0
 
-upd = pd.read_csv(UPD, encoding="utf-8-sig", low_memory=False)
-prev = pd.read_csv(PREV, encoding="utf-8-sig", low_memory=False)
+upd = load_vt_occ()
+META = meta()
 post = pd.read_csv(POST, encoding="utf-8-sig")
 ind = pd.read_csv(IND, encoding="utf-8-sig", low_memory=False)
 
@@ -63,7 +62,8 @@ o = pd.DataFrame({
     "chg": upd["2021 - 2025 Change"].astype(float),
     "openTot": upd["2021 - 2025 Openings"].astype(float),
     "sep25": upd["2025 Separations"].astype(float),
-    "turnRate": upd["2025 Turnover Rate"].astype(float),
+    "rep": upd["Annual Replacements"].astype(float),
+    "repRate": upd["Replacement Rate"].astype(float),
     "med": upd["Median Annual Earnings"].astype(float),
     "p10": upd["Pct. 10 Annual Earnings"].astype(float),
     "p25": upd["Pct. 25 Annual Earnings"].astype(float),
@@ -93,19 +93,15 @@ o["chgPct"] = np.where(o["jobs21"] >= MIN_BASE, o["chg"] / o["jobs21"], np.nan)
 o["g5"] = o["jobs30"] - o["jobs25"]
 o["g5pct"] = np.where(o["jobs25"] >= MIN_BASE, o["g5"] / o["jobs25"], np.nan)
 
-# Turnover: Lightcast's own 2025 rate, with separations/jobs as fallback where blank.
-# Churn-inclusive -- separations count job-to-job transfers, not just exits -- so this
-# reads as a stability signal, not unmet hiring need. Same MIN_BASE rule: Gambling
-# Change Persons carries 0.02 jobs against 129 separations, i.e. 5,281x.
-o["turn"] = np.where(o["turnRate"].notna(), o["turnRate"],
-                     np.where(o["jobs25"] > 0, o["sep25"] / o["jobs25"], np.nan))
-o["turn"] = np.where(o["jobs25"] >= MIN_BASE, o["turn"], np.nan)
+# Replacement rate: Core LMI replacements a year (people leaving the occupation, whose
+# jobs must be refilled; 2021-2024 average, the same years as openings) over 2025 jobs.
+# NOT separations over jobs, which it was until Dec 2026: separations count every move
+# between employers (61% of jobs a year against 10% for replacements), so they measured
+# churn under a replacement label. The key stays "turn" so the app reads it unchanged.
+# Same MIN_BASE rule as every other rate.
+o["turn"] = np.where(o["jobs25"] >= MIN_BASE, o["repRate"], np.nan)
 
-# carry LQ forward from the previous export (verified same snapshot)
-lq = prev[["SOC", "2025 Employment Concentration"]].copy()
-lq.columns = ["soc", "lq"]
-lq["soc"] = lq["soc"].astype(str)
-o = o.merge(lq, on="soc", how="left")
+o["lq"] = upd["2025 Employment Concentration"].astype(float).values
 
 p = post.rename(columns={"SOC": "soc",
     "Unique Postings from Jan 2021 - Jan 2026": "postings",
@@ -167,7 +163,8 @@ def rollup(d):
                   if d["jobs25"].sum() else None),
         "open": round(float(d["open"].sum())),
         "sep": round(float(d["sep25"].sum())),
-        "turn": (round(float(d["sep25"].sum() / d["jobs25"].sum()) * 1000) / 10
+        "rep": round(float(d["rep"].sum())),
+        "turn": (round(float(d["rep"].sum() / d["jobs25"].sum()) * 1000) / 10
                  if d["jobs25"].sum() else None),
         "post": round(float(d["postings"].sum())),
         "med": (round(wavg(d, "med")) if wavg(d, "med") else None),
@@ -176,12 +173,17 @@ def rollup(d):
         "box": boxof(d),
     }
 
-out = {"totalJobs": round(float(TOTJ)), "jobs21": round(float(o["jobs21"].sum())),
+out = {"source": "Lightcast Core LMI " + META["datarunVersion"] + " (BigQuery)",
+       "release": META["datarunVersion"], "jobsYear": int(META["curJobsYear"]),
+       "totalJobs": round(float(TOTJ)), "jobs21": round(float(o["jobs21"].sum())),
        "livingWage": LW, "defaultLW": DEFAULT_LW, "hours": HOURS,
        "openYears": OPEN_YEARS, "openTotal": round(float(o["openTot"].sum())),
        "postWindow": "Jan 2021 - Jan 2026", "window": "2021-2025",
        "sepTotal": round(float(o["sep25"].sum())),
        "sepPct": round(float(o["sep25"].sum() / TOTJ) * 1000) / 10,
+       "repTotal": round(float(o["rep"].sum())),
+       "repPct": round(float(o["rep"].sum() / TOTJ) * 1000) / 10,
+       "growTotal": round(float(upd["Annual Growth"].sum())),
        "statewideBox": boxof(o)}
 
 fam = []

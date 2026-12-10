@@ -63,13 +63,18 @@ and Pathways, where a reader changed unit without being told.
 ## Regenerating the data
 
 The JSON files are build outputs, not hand-edited. The pipeline lives in `scripts/`
-and queries BigQuery (`strada-data-lab-c9d1`) plus the Lightcast CSV exports in
-`G:\My Drive\Vermont Labor Market Analysis`:
+and queries BigQuery (`strada-data-lab-c9d1`). Occupation jobs, openings, separations,
+pay and entry education come from **Lightcast Core LMI in BigQuery**, pulled once per
+release by `pull_corelmi.py` into `G:\My Drive\Vermont Labor Market Analysis\corelmi\<release>\`
+(~0.95 TB scanned, about $5.40: the tables are unpartitioned, so filters do not cut cost).
+Industries and postings still come from the Lightcast CSV exports in that folder, and
+move to BigQuery tab by tab:
 
 | Script | Produces |
 | --- | --- |
 | `get_lw.py` | `vt_living_wage.csv` — MIT benchmarks (committed; rarely re-run) |
 | `cps_vt_extract.py` → `make_js.py` | `cps.json` — CPS Vermont aggregates |
+| `pull_corelmi.py` | **once per Core LMI release** — Vermont, county and U.S. occupation tables to the local cache (`corelmi.py` reads it) |
 | `build.py` | `lightcast.json` — occupation / industry / postings rollups |
 | `build_pct.py` | `percentiles.json` — wage percentile distributions |
 | `build_sow.py` | `sow.json` — opportunity index, VSCS alignment, regions |

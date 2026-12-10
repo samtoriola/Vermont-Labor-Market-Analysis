@@ -1,20 +1,18 @@
 """Wage percentile distributions for Vermont.
 
-Source: Occupation_Table_..._37191a85abaf7e4a_Updated.csv
-  Pct. 10 / 25 / 75 / 90 ANNUAL Earnings + Median Annual Earnings, all 798 occupations.
-  Supplied as annual figures, so no annualisation step is applied.
-  (Verified identical to the previous export's hourly percentiles x 2,080.)
+Source: Lightcast Core LMI (BigQuery corelmi_us_v3_dat_occ_earn), via corelmi.load_vt_occ().
+  Hourly OEWS-based percentiles x 2,080, job-weighted across classes 1+2, 2025.
 
 Rollups are EMPLOYMENT-WEIGHTED MEANS of the constituent occupations' percentiles,
 not a pooled wage distribution. Labeled as such in the UI.
 """
 import pandas as pd, numpy as np, json, os
 
-FOLDER = r"G:\My Drive\Vermont Labor Market Analysis"
-UPD = os.path.join(FOLDER, "Occupation_Table_All_Occupations_in_Vermont_37191a85abaf7e4a_Updated.csv")
+from corelmi import load_vt_occ, meta
+
 SHORT = ["p10", "p25", "p50", "p75", "p90"]
 
-upd = pd.read_csv(UPD, encoding="utf-8-sig", low_memory=False)
+upd = load_vt_occ()
 
 SOC_MAJOR = {
  "11":"Management","13":"Business & Financial Operations","15":"Computer & Mathematical",
@@ -73,7 +71,7 @@ def box(dfx):
     b["nocc"] = int(len(dd))
     return b
 
-res = {"native": "annual", "source": "Lightcast Vermont updated occupation export",
+res = {"native": "annual", "source": "Lightcast Core LMI " + meta()["datarunVersion"] + " (BigQuery)",
        "note": "employment-weighted mean of occupation percentiles"}
 res["families"] = {}
 for f, dfx in o.groupby("family"):

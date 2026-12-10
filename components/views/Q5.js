@@ -231,17 +231,17 @@ export default function Q5({ lw, setLw, section }) {
                       <Panel
                         title={
                           cred === 'all'
-                            ? 'Which occupations combine scale, growth, demand and pay?'
+                            ? 'Which occupations combine scale, growth, stability and pay?'
                             : `Which ${cred.toLowerCase()} occupations score highest?`
                         }
                         note={cred === 'all' ? topScoreCredentials(O.top) : null}
                         cap={
-                          `Each occupation is ranked against all the others on four things — how many it employs, how fast it is growing, how heavily it is advertised, and what it pays — and the four ranks are averaged. The bar is that average; the segments are the four ranks it is made of, each contributing up to a quarter of the length. An even bar is strong on everything; a lopsided one is a bet on one thing. Click a bar for its ranks and the occupations around it.` +
+                          `Each occupation is ranked against all the others on four things — how many it employs, how fast it is growing, how little of it has to be replaced each year as people leave the occupation, and what it pays — and the four ranks are averaged. The bar is that average; the segments are the four ranks it is made of, each contributing up to a quarter of the length. An even bar is strong on everything; a lopsided one is a bet on one thing. Click a bar for its ranks and the occupations around it.` +
                           (cred === 'all'
                             ? ''
                             : ` These are the highest scorers whose entry credential is ${cred.toLowerCase()}; the score is still the one computed across every occupation, so it can be compared with the others.`)
                         }
-                        src={`Vermont occupation data, 2025 · mean of four percentile ranks at ${O.weightEach}% each · occupations with ≥${O.minJobs} jobs (${fmt(O.nEligible)} of 798)`}
+                        src={`Vermont occupation data, 2025 · mean of four percentile ranks at ${O.weightEach}% each · occupations with ≥${O.minJobs} jobs (${fmt(O.nEligible)} of ${fmt(LC.allOcc.length)})`}
                         data={{ cols: scoreCols(), rows: shown, label: 'highest-scoring',
                                 initialSort: { k: 'sc', dir: -1 }, unit: 'occupations' }}
                       >

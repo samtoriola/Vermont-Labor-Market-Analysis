@@ -18,6 +18,14 @@ import sys
 import time
 import urllib.request
 
+import math
+
+
+def whole(v):
+    """A whole number the way the page prints it: halves round up (JS Math.round),
+    where Python's format rounds them to even and would miss a figure ending in .5."""
+    return "{:,}".format(math.floor(float(v) + 0.5))
+
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = os.path.dirname(os.path.abspath(__file__))
 WF = os.path.join(HERE, "..", "workfiles")
@@ -157,20 +165,20 @@ else:
         pg.evaluate("localStorage.clear()")
         pg.reload(wait_until="networkidle")
         want = [
-            ("Home", "{:,.0f}".format(head["Jobs, 2025"]), "the jobs tile"),
-            ("Home", "{:,.0f}".format(head["Employed Vermonters"]),
+            ("Home", whole(head["Jobs, 2025"]), "the jobs tile"),
+            ("Home", whole(head["Employed Vermonters"]),
              "the employed-Vermonters tile"),
-            ("Home", "{:,.0f}".format(head["Annual openings"]), "the openings tile"),
-            ("Home", "{:,.0f}".format(head["VSCS completions, 2024"]),
+            ("Home", whole(head["Annual openings"]), "the openings tile"),
+            ("Home", whole(head["VSCS completions, 2024"]),
              "the completions tile"),
-            ("Overview", "{:,.0f}".format(head["Jobs with a published pay ladder"]),
+            ("Overview", whole(head["Jobs with a published pay ladder"]),
              "jobs with a published pay ladder"),
             ("By credential level", "${:,.0f}".format(head["Midpoint high-school job"]),
              "the midpoint high-school job"),
             # This used to be read off Against demand. That panel now shows
             # observed people against postings and does not carry the figure;
             # Methods still publishes it, so the figure is still checked.
-            ("Methods", "{:,.0f}".format(head["Openings asking for a VSCS credential"]),
+            ("Methods", whole(head["Openings asking for a VSCS credential"]),
              "openings asking for a VSCS credential"),
         ]
         for section, figure, what in want:
