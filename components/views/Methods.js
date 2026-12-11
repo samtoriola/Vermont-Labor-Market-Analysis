@@ -1,6 +1,6 @@
 'use client';
 
-import { SERIES_HEX, ORDINAL_HEX, GOOD_HEX, BAD_HEX, lwHourly, lwAnnual, LC, TOTJ } from '@/lib/data';
+import { SERIES_HEX, ORDINAL_HEX, GOOD_HEX, BAD_HEX, lwHourly, lwAnnual, LC, TOTJ, DEMAND } from '@/lib/data';
 import { money, fmt } from '@/lib/format';
 
 // Jobs the charts total: the 22 occupation groups, without military and unclassified codes.
@@ -45,9 +45,9 @@ export default function Methods({ lw }) {
             },
             {
               cells: [
-                'Lightcast exports',
-                'Vermont job postings, including posting education, experience and geography. Being moved to BigQuery',
-                'Postings Jan 2021 – Jan 2026',
+                'Lightcast job postings (BigQuery)',
+                'Unique postings for permanent, non-staffing positions, counted by the month they were posted: job ads by occupation, and the education and experience postings ask for by county, New Hampshire and the nation',
+                `Job ads by occupation ${LC.postWindow}; education and experience ${DEMAND.window}`,
                 '“Job ads”, “Vermont job postings”',
               ],
             },
@@ -169,7 +169,7 @@ export default function Methods({ lw }) {
               cells: [
                 'Demand & growth · General demand',
                 'What job ads ask for in education and experience, by county and against the nation',
-                'Lightcast Core LMI postings',
+                'Lightcast job postings',
                 'demand.json',
                 '12_demand_what_postings_ask.csv',
               ],

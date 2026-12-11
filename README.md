@@ -67,8 +67,9 @@ and queries BigQuery (`strada-data-lab-c9d1`). Occupation jobs, openings, separa
 pay and entry education come from **Lightcast Core LMI in BigQuery**, pulled once per
 release by `pull_corelmi.py` into `G:\My Drive\Vermont Labor Market Analysis\corelmi\<release>\`
 (~0.95 TB scanned, about $5.40: the tables are unpartitioned, so filters do not cut cost).
-Industries and postings still come from the Lightcast CSV exports in that folder, and
-move to BigQuery tab by tab:
+Industries and age come from the same pull (`--set employment`, ~1.07 TB, about $6.10).
+Job postings come from BigQuery `lightcast.us_postings` via `pull_postings.py` (~11 GB).
+Only the VSCS alignment build (`build_sow.py`) still reads Lightcast CSV exports:
 
 | Script | Produces |
 | --- | --- |
@@ -79,7 +80,7 @@ move to BigQuery tab by tab:
 | `build_pct.py` | `percentiles.json` — wage percentile distributions |
 | `build_sow.py` | `sow.json` — opportunity index, VSCS alignment, regions |
 | `pull_counties.py` | **superseded** by `pull_corelmi.py` — Core LMI county slice to the Drive folder; `build_wagefloor.py` now reads the cache |
-| `pull_postings.py` | **one-off** — postings education/experience by place to the Drive folder |
+| `pull_postings.py` | postings to the Drive folder: education/experience by place (last 24 complete months) and job ads by SOC (Jan 2021 – Jan 2026); `--skills` adds the skills query |
 | `build_demand.py` | `demand.json` — what postings ask for, by place |
 | `build_counties.py` | `counties.json` — county jobs, pay and occupational mix |
 | `mk_app_data.py` | copies all four into `data/` |

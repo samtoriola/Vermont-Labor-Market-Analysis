@@ -43,6 +43,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 FOLDER = r"G:\My Drive\Vermont Labor Market Analysis"
 OUT_REQ = os.path.join(FOLDER, "VT_Postings_Education_Experience_by_Area.csv")
 OUT_SKILL = os.path.join(FOLDER, "VT_Postings_Skills_by_Area.csv")
+OUT_SOC = os.path.join(FOLDER, "VT_Postings_by_SOC_Jan2021_Jan2026.csv")
 
 MAX_SCAN_GIB = 60
 PRICE_PER_TIB = 6.25
@@ -50,8 +51,27 @@ PRICE_PER_TIB = 6.25
 PROJECT = "strada-data-lab-c9d1"
 P = f"`{PROJECT}.lightcast.us_postings`"
 
-# Two years, the window the panel reports.
-WINDOW = ("2024-08-01", "2026-07-31")
+# Two years, the window the panel reports: the latest 24 complete months. Moved from
+# Aug 2024 - Jul 2026 to Dec 2024 - Nov 2026 in Dec 2026 (postings data through
+# 2026-12-10, so November is the last complete month).
+WINDOW = ("2024-12-01", "2026-11-30")
+
+# Job ads per occupation, for the "Job ads" measure and table columns. Replaces the
+# Analyst export Job_Postings_Table_Vermont_*.csv ("Unique Postings from Jan 2021 -
+# Jan 2026"). Postings POSTED in the window, excluding internships and staffing
+# agencies, reproduce that export: 443,241 against 451,134 in all, median ratio
+# 0.99 by occupation, correlation 0.998. soc_5 follows OEWS and joins Core LMI codes;
+# what does not join (unclassified 99-9999, military, two codes with no Vermont jobs)
+# is the same set the export failed to join.
+SOC_WINDOW = ("2021-01-01", "2026-01-31")
+SQL_SOC = f"""
+SELECT 'Vermont' AS area, soc_5 AS soc, COUNT(*) AS postings
+FROM {P}
+WHERE state_name = 'Vermont' AND posted BETWEEN '{SOC_WINDOW[0]}' AND '{SOC_WINDOW[1]}'
+  AND NOT IFNULL(is_internship, false) AND NOT IFNULL(company_is_staffing, false)
+GROUP BY 1, 2
+ORDER BY postings DESC
+"""
 FILTERS = f"""
   posted BETWEEN '{WINDOW[0]}' AND '{WINDOW[1]}'
   AND NOT IFNULL(is_internship, false)
@@ -170,6 +190,13 @@ def main():
         print("    Vermont: %s postings, %s state an education level (%.0f%%)"
               % (f"{tot:,}", f"{stated:,}", stated / tot * 100))
 
+    soc, budget = run(client, "job ads by occupation", SQL_SOC, OUT_SOC, budget)
+    if soc is not None:
+        print("    Vermont job ads %s to %s: %s" % (SOC_WINDOW[0], SOC_WINDOW[1], f"{soc.postings.sum():,}"))
+
+    # No build reads the skills file; opt in with --skills.
+    if "--skills" not in sys.argv:
+        return 0
     skl, budget = run(client, "skills", skills_sql(), OUT_SKILL, budget)
     if skl is not None:
         print("    skills per type: %s"

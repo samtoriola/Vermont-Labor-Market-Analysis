@@ -13,9 +13,12 @@ INDUSTRIES: corelmi.load_vt_industries() - Core LMI dat_ind, detailed NAICS, cla
   jobs 2021-2025 and WAGES per job (the old export's "Avg. Earnings Per Job" added
   supplements, ~22% higher; wages keep industry pay on the occupations' basis).
 
-STILL FROM A LIGHTCAST ANALYST EXPORT (to be moved to BigQuery tab by tab):
-  Job_Postings_Table_Vermont_...csv  - unique postings Jan 2021 - Jan 2026 by SOC
-  sandbox.mit_living_wage_2025 - Vermont state + 14 counties
+JOB ADS: VT_Postings_by_SOC_Jan2021_Jan2026.csv, written by pull_postings.py from BigQuery
+  lightcast.us_postings -- Vermont postings posted Jan 2021 - Jan 2026, excluding
+  internships and staffing agencies, by soc_5. Reproduces the Analyst postings export
+  it replaced (0.99 median ratio by occupation).
+
+LIVING WAGE: sandbox.mit_living_wage_2025 - Vermont state + 14 counties
 
 ANNUALISATION: "2021 - 2025 Openings" is a cumulative total across the 2021->2025 span.
   Divided by 4 to match how "2021 - 2025 Change" is computed (endpoint difference over
@@ -27,7 +30,7 @@ from build_maps import SOC_MAJOR, NAICS_SECTOR
 from corelmi import load_vt_occ, load_vt_industries, meta
 
 FOLDER = r"G:\My Drive\Vermont Labor Market Analysis"
-POST = os.path.join(FOLDER, "Job_Postings_Table_Vermont_46d10895226907a6.csv")
+POST = os.path.join(FOLDER, "VT_Postings_by_SOC_Jan2021_Jan2026.csv")
 
 OPEN_YEARS = 4
 HOURS = 2080.0
@@ -103,9 +106,7 @@ o["turn"] = np.where(o["jobs25"] >= MIN_BASE, o["repRate"], np.nan)
 
 o["lq"] = upd["2025 Employment Concentration"].astype(float).values
 
-p = post.rename(columns={"SOC": "soc",
-    "Unique Postings from Jan 2021 - Jan 2026": "postings",
-    "Median Annual Advertised Salary": "adv"})[["soc", "postings", "adv"]]
+p = post[["soc", "postings"]].copy()
 p["soc"] = p["soc"].astype(str)
 o = o.merge(p, on="soc", how="left")
 o["postings"] = o["postings"].fillna(0.0)

@@ -46,7 +46,7 @@ REQ = os.path.join(FOLDER, "VT_Postings_Education_Experience_by_Area.csv")
 CTY = os.path.join(FOLDER, "VT_CoreLMI_Occupation_by_County_2021_2025.csv")
 OUT = os.path.join(HERE, "..", "data", "demand.json")
 
-WINDOW = "August 2024 \u2013 July 2026"
+WINDOW = "December 2024 \u2013 November 2026"
 NOT_STATED_EDU = "No Education Listed"
 NOT_STATED_EXP = "Not stated"
 
