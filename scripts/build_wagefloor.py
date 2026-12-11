@@ -10,7 +10,8 @@ so the group, credential and occupation figures are computed live in lib/wage.js
 
 The counties are the exception. A county's answer needs the pay ladder of every
 occupation *within that county*, and that lives only in the Core LMI county
-slice on the shared drive. So it is computed here, once, and committed.
+slice (BigQuery, cached by pull_corelmi.py; corelmi.load_county_occ). So it is
+computed here, once, and committed.
 
 THE MEASURE
 -----------
@@ -55,11 +56,12 @@ import sys
 
 import pandas as pd
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from corelmi import load_county_occ  # noqa: E402
+
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FOLDER = r"G:\My Drive\Vermont Labor Market Analysis"
-CSV = os.path.join(FOLDER, "VT_CoreLMI_Occupation_by_County_2021_2025.csv")
 OUT = os.path.join(HERE, "..", "data", "wagefloor.json")
 
 YEAR = 2025
@@ -154,7 +156,8 @@ HOURS = lc["hours"]
 LW_KEY = lc["defaultLW"]
 LWA = round(lc["livingWage"][LW_KEY] * HOURS)
 
-d = pd.read_csv(CSV, dtype={"areaid": str, "occid": str, "classid": int})
+# Core LMI county slice from the BigQuery cache (pull_corelmi.py), not the Drive CSV.
+d = load_county_occ()
 d["year"] = d["year"].astype(float).astype(int)
 d["occ_level"] = d["occ_level"].astype(float).astype(int)
 d = d[(d.year == YEAR) & (d.occ_level == OCC_LEVEL) & d.classid.isin(CLASSES) & (d.emp > 0)]

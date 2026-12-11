@@ -78,7 +78,7 @@ move to BigQuery tab by tab:
 | `build.py` | `lightcast.json` — occupation / industry / postings rollups |
 | `build_pct.py` | `percentiles.json` — wage percentile distributions |
 | `build_sow.py` | `sow.json` — opportunity index, VSCS alignment, regions |
-| `pull_counties.py` | **one-off** — Core LMI county slice to the Drive folder |
+| `pull_counties.py` | **superseded** by `pull_corelmi.py` — Core LMI county slice to the Drive folder; `build_wagefloor.py` now reads the cache |
 | `pull_postings.py` | **one-off** — postings education/experience by place to the Drive folder |
 | `build_demand.py` | `demand.json` — what postings ask for, by place |
 | `build_counties.py` | `counties.json` — county jobs, pay and occupational mix |

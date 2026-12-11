@@ -175,3 +175,20 @@ def load_vt_occ_age(release=None, area=VT):
     d5 = dim[dim.level == 5].occid
     age = _age_wide(pd.read_parquet(d / "occ_age.parquet").query("areaid == @area"), "occid", set(d5))
     return age.reset_index().rename(columns={"occid": "SOC"})
+
+
+def load_county_occ(release=None):
+    """Occupation x county x class rows in the shape of the old
+    VT_CoreLMI_Occupation_by_County_2021_2025.csv (pull_counties.py), from the cache.
+    Checked identical to that file for 2025, classes 1+2, level 5: every emp and
+    every percentile to the last digit."""
+    d = release_dir(release)
+    dim = pd.read_parquet(d / "dim_occ.parquet")[["occid", "name", "level"]]
+    occ = pd.read_parquet(d / "occ.parquet")
+    occ = occ[occ.areaid.str.startswith("500") & (occ.year <= 2025)]
+    earn = pd.read_parquet(d / "earn.parquet").drop(columns=["emp"])
+    out = occ[["areaid", "occid", "year", "classid", "emp"]].merge(
+        earn, on=["areaid", "occid", "year", "classid"], how="left")
+    out = out.merge(dim.rename(columns={"name": "occupation", "level": "occ_level"}), on="occid", how="left")
+    out["classid"] = out.classid.astype(int)
+    return out
