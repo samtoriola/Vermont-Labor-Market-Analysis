@@ -108,6 +108,10 @@ for s, o in occ.items():
     nd = EDU.get(s) == ND
     r = {"s": s, "n": o["n"], "f": o["f"], "t": o["t"], "o": o["o"],
          "m": (int(o["m"]) if o.get("m") else None),
+         # For the pane beside the chart: how big the occupation is now and
+         # which way it has moved, so a reader can tell a large steady employer
+         # from a small growing one before reading anything into the openings.
+         "j": round(o["j"]), "cg": o.get("chgPct"),
          # c=1 when the job asks for a credential VSCS awards. The others are
          # carried so the demand-first section can show, rather than assert,
          # what the credential filter leaves out.
@@ -117,8 +121,11 @@ for s, o in occ.items():
         if s in fed:
             r["g"] = round(alloc[s], 1)
             r["p"] = round(alloc[s] / o["o"] * 100, 1) if o["o"] else None
-            r["by"] = [n for n, _ in sorted(feedby.get(s, {}).items(),
-                                            key=lambda kv: -kv[1])[:2]]
+            # Name the programmes with what each contributes. Two bare names
+            # said which programmes lead here and not whether one of them does
+            # nearly all of it, which is the question a reader asks next.
+            r["by"] = [{"n": n, "v": round(v, 1)} for n, v in
+                       sorted(feedby.get(s, {}).items(), key=lambda kv: -kv[1])[:5]]
         if s in FLAG:
             r["x"] = FLAG[s]
     rows.append(r)

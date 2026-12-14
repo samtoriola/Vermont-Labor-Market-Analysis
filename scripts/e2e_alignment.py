@@ -128,61 +128,50 @@ with sync_playwright() as p:
     # ---- mock 1 ----------------------------------------------------------
     open_section(pg, "Mock 1")
     print("\nMOCK 1")
-    chips = pg.locator(".chips button")
-    if chips.count() != 2:
-        fails.append("Mock 1 has %d view chips, expected 2" % chips.count())
+    ctl = pg.locator(".ctlbar .chips")
+    if ctl.count() != 2:
+        fails.append("Mock 1 shows %d chip rows, expected 2" % ctl.count())
+    views, creds = ctl.nth(0).locator("button"), ctl.nth(1).locator("button")
+    TIERS = [None, "Sub-baccalaureate", "Bachelor's", "Graduate / professional"]
+    if creds.count() != len(TIERS):
+        fails.append("Mock 1 shows %d credential chips, expected %d"
+                     % (creds.count(), len(TIERS)))
 
     allocc = sorted(REACH["occ"], key=lambda r: -r["o"])
-    pools = {"cred": [r for r in allocc if r["c"]], "all": allocc}
 
-    def check_view(key, idx, label):
-        if idx is not None:
-            chips.nth(idx).click()
-            pg.wait_for_timeout(1300)
-        pool = pools[key]
+    def bars():
+        return [t.strip() for t in
+                pg.locator("svg.chart text.vlab").all_text_contents()]
+
+    # math.floor(v + 0.5), not format(): Python rounds a half to even and the
+    # page rounds it up, which differ on an occupation landing on exactly .5
+    # openings.
+    pr = lambda v: "{:,}".format(int(math.floor(v + 0.5)))
+
+    def check_pool(pool, label):
+        """The chart draws the TOP largest of this pool, in openings order."""
         rows = pool[:TOP]
-        svg = pg.locator("svg.chart").first
-        drawn = [t.strip() for t in svg.locator("text.vlab").all_text_contents()]
+        drawn = bars()
         panel = pg.locator(".panel").first.inner_text()
-
-        # Order: openings descending, and not either rival sort. Read off the
-        # printed values rather than the labels -- long occupation names are
-        # shortened on the chart, and matching those skipped bars in silence.
-        # math.floor(v + 0.5), not format(): Python rounds a half to even
-        # and the page rounds it up, which differ on an occupation landing
-        # on exactly .5 openings.
-        pr = lambda v: "{:,}".format(int(math.floor(v + 0.5)))
         by_open = [pr(r["o"]) for r in rows]
         by_per = [pr(r["o"]) for r in sorted(rows, key=lambda r: -(r.get("p") or 0))]
         by_pay = [pr(r["o"]) for r in sorted(rows, key=lambda r: -(r.get("m") or 0))]
-        print("  %-5s pool %4d  %d bars drawn; starts %s"
+        print("  %-24s pool %4d  %2d bars; starts %s"
               % (label, len(pool), len(drawn), ", ".join(drawn[:3])))
-        if len(drawn) != TOP:
-            fails.append("%s: %d bars drawn, expected %d" % (label, len(drawn), TOP))
+        # An empty or short comparison is not a passing one. The first cut of
+        # this suite read the panel's icon instead of the chart, matched
+        # nothing, and reported OK while testing none of the orderings below.
+        if len(drawn) != min(TOP, len(pool)):
+            fails.append("%s: %d bars drawn, expected %d"
+                         % (label, len(drawn), min(TOP, len(pool))))
         if drawn != by_open:
-            fails.append("%s: the bars are not the %d largest openings in order (got %s, "
-                         "expected %s)" % (label, TOP, drawn[:4], by_open[:4]))
+            fails.append("%s: the bars are not the largest openings in order "
+                         "(got %s, expected %s)" % (label, drawn[:4], by_open[:4]))
         if drawn == by_per and by_per != by_open:
             fails.append("%s: bars are ordered by graduates per 100, not openings" % label)
         if drawn == by_pay and by_pay != by_open:
             fails.append("%s: bars are ordered by pay, not openings" % label)
 
-        # The computed line, recomputed here.
-        if key == "cred":
-            reached = sum(1 for r in rows if r["b"] == 0)
-            gap = next((r for r in rows if r["b"] == 1), None)
-            if ("%d have a VSCS programme" % reached) not in panel:
-                fails.append("credential view: the line does not say %d reached" % reached)
-            if gap and gap["n"] not in panel:
-                fails.append("credential view: the largest unreached job (%s) is not named"
-                             % gap["n"])
-        else:
-            nc = [r for r in rows if not r["c"]]
-            if ("%d of Vermont's %d largest" % (len(nc), TOP)) not in panel:
-                fails.append("every-job view: the line does not say %d of %d ask for no "
-                             "credential" % (len(nc), TOP))
-
-        # The key lists only states that are drawn.
         keys = [x.strip() for x in pg.locator(".legend li").all_inner_texts()]
         wants_nocred = any(not r["c"] for r in rows)
         has_nocred = any("no college credential" in k for k in keys)
@@ -190,20 +179,92 @@ with sync_playwright() as p:
             fails.append("%s: the key %s a no-credential entry the chart %s"
                          % (label, "lacks" if wants_nocred else "carries",
                             "needs" if wants_nocred else "does not draw"))
-        return panel
+        return rows, panel
 
-    # Click it rather than trusting the remembered view: the picker restores
-    # the last choice from storage, so "whatever loaded" is not a known state.
-    credpanel = check_view("cred", 0, "cred")
-    allpanel = check_view("all", 1, "all")
-    if credpanel == allpanel:
-        fails.append("switching the view changed nothing on the panel")
+    # Click the chips rather than trusting the remembered view: the picker
+    # restores the last choice from storage, so "whatever loaded" is not a
+    # known state.
+    views.nth(0).click()
+    pg.wait_for_timeout(1100)
+
+    panels = []
+    for i, tier in enumerate(TIERS):
+        creds.nth(i).click()
+        pg.wait_for_timeout(1200)
+        pool = [r for r in allocc if r["c"] and (tier is None or r["t"] == tier)]
+        rows, panel = check_pool(pool, tier or "any VSCS credential")
+        panels.append(panel)
+        reached = sum(1 for r in rows[:TOP] if r["b"] == 0)
+        gap = next((r for r in rows[:TOP] if r["b"] == 1), None)
+        if ("%d have a VSCS programme" % reached) not in panel:
+            fails.append("%s: the line does not say %d reached" % (tier or "any", reached))
+        if gap and gap["n"] not in panel:
+            fails.append("%s: the largest unreached job (%s) is not named"
+                         % (tier or "any", gap["n"]))
+    if len(set(panels)) != len(panels):
+        fails.append("two credential chips drew the same panel")
+
+    # ---- the pane beside the chart ---------------------------------------
+    creds.nth(0).click()
+    pg.wait_for_timeout(1200)
+    credpool = [r for r in allocc if r["c"]]
+    wide = pg.locator("svg.chart").first.get_attribute("viewBox")
+
+    # Open the first occupation a programme leads to, so the pane has a
+    # programme table to carry. A pane that only ever gets tested on an empty
+    # one would not notice the table going missing.
+    target = next((r for r in credpool[:TOP] if r["b"] == 0), None)
+    idx = credpool[:TOP].index(target)
+    pg.locator("svg.chart g.bar").nth(idx).click()
+    pg.wait_for_timeout(1200)
+    pane = pg.locator("aside.detail")
+    print("\n  pane on %s: %d" % (target["n"], pane.count()))
+    if not pane.count():
+        fails.append("clicking a bar opened no pane")
+    else:
+        txt = " ".join(pane.inner_text().split())
+        for want, what in [
+            (target["n"], "the occupation name"),
+            (pr(target["o"]), "openings a year"),
+            ("{:,}".format(target["j"]), "jobs today"),
+        ]:
+            if want not in txt:
+                fails.append("the pane does not carry %s (%s)" % (what, want))
+        # Every programme the file says feeds this job, with its figure.
+        for prog in target.get("by", []):
+            if prog["n"] not in txt:
+                fails.append("the pane omits a feeding programme: %s" % prog["n"])
+        nrows = pane.locator("tbody tr").count()
+        if nrows != len(target.get("by", [])):
+            fails.append("the pane lists %d programmes, the file has %d"
+                         % (nrows, len(target.get("by", []))))
+        narrow = pg.locator("svg.chart").first.get_attribute("viewBox")
+        print("  chart viewBox %s -> %s" % (wide, narrow))
+        if narrow == wide:
+            fails.append("the chart did not make room for the pane")
+    pg.locator("svg.chart g.bar").nth(idx).click()
+    pg.wait_for_timeout(900)
+    if pg.locator("aside.detail").count():
+        fails.append("a second click did not close the pane")
+
+    # ---- the every-job view ----------------------------------------------
+    views.nth(1).click()
+    pg.wait_for_timeout(1300)
+    rows, allpanel = check_pool(allocc, "every job")
+    nc = [r for r in rows if not r["c"]]
+    if ("%d of Vermont's %d largest" % (len(nc), TOP)) not in allpanel:
+        fails.append("every-job view: the line does not say %d of %d ask for no credential"
+                     % (len(nc), TOP))
+    # The credential chips belong to the filtered view; on this one the point
+    # is that most of the work asks for no credential at all.
+    if pg.locator(".ctlbar .chips").count() != 1:
+        fails.append("the credential chips are still shown on the every-job view")
 
     for phrase, why in [
         ("counts the catalogue, not the volume", "the catalogue-not-volume caveat"),
         ("gap in measurement", "the cannot-tell caveat"),
     ]:
-        if phrase not in allpanel and phrase not in credpanel:
+        if phrase not in allpanel and phrase not in panels[0]:
             fails.append("%s is missing" % why)
 
     if errs:
