@@ -41,8 +41,21 @@ const CREDS = [
   { id: 'Graduate / professional', label: 'Graduate degree' },
 ];
 
+// Mock 1 leads in Ocean, this one in Pine, because the two sections answer the
+// same question from different evidence and sat in the same colours.  The lead
+// hue is the whole signature of either chart -- most bars carry it -- so a
+// reader flipping between the tabs can now see which reading is on screen
+// before reading a word.  Ocean against Pine is 21.6 DE2000 to normal vision
+// and no worse than 27.6 simulated dichromatic, so the difference survives the
+// trip between tabs.
+//
+// Absence keeps Mock 1's colours on purpose: red means VSCS is not there and
+// grey means the job asks for no credential, in both sections.  Making those
+// differ too would have bought distinctness by teaching the reader two keys for
+// one idea.  Within this chart Pine/Ember/grey separate by at least 16.1
+// DE2000 under either dichromacy, Pine against Ember by 45.1.
 const STATE = {
-  here: { lab: 'VSCS people work here', col: '--s1' },
+  here: { lab: 'VSCS people work here', col: '--s4' },
   none: { lab: 'None observed here', col: '--s2' },
   nocred: { lab: 'Asks for no college credential', col: '--ink-3' },
 };
@@ -185,6 +198,10 @@ export default function Mock2() {
                 unit: 'occupations',
               }}
             >
+              <Legend
+                labels={shown.map((k) => STATE[k].lab)}
+                colors={shown.map((k) => STATE[k].col)}
+              />
               <Split items={rows} keyOf={(r) => r.s} detail={detail}>
                 {(select, active, width) => (
                   <RankedBars
@@ -218,10 +235,6 @@ export default function Mock2() {
                   />
                 )}
               </Split>
-              <Legend
-                labels={shown.map((k) => STATE[k].lab)}
-                colors={shown.map((k) => STATE[k].col)}
-              />
               <div className="obswarn">
                 <p>
                   <strong>These are people, not a yearly figure, and they are not Mock

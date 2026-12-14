@@ -207,6 +207,10 @@ export default function Mock1() {
                 unit: 'occupations',
               }}
             >
+              <Legend
+                labels={shown.map((k) => STATE[k].lab)}
+                colors={shown.map((k) => STATE[k].col)}
+              />
               <Split items={rows} keyOf={(r) => r.s} detail={detail}>
                 {(select, active, width) => (
                   <RankedBars
@@ -241,10 +245,6 @@ export default function Mock1() {
                   />
                 )}
               </Split>
-              <Legend
-                labels={shown.map((k) => STATE[k].lab)}
-                colors={shown.map((k) => STATE[k].col)}
-              />
               <div className="obswarn">
                 <p>
                   <strong>This counts the catalogue, not the volume.</strong> A programme

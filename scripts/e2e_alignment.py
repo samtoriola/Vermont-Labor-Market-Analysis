@@ -27,7 +27,9 @@ supply is a fraction of one year's awards, split across the occupations a
 programme is linked to; Mock 2's is a count of people at the job they hold
 now. Either page would look plausible carrying the other's figures, so this
 checks each right-hand column against its own file and fails if Mock 2 draws
-Mock 1's. Its second trap is the pane: the people have to be accounted for
+Mock 1's. The same confusability is why the two carry different lead colours,
+checked at the end by the paint the browser actually resolves rather than by
+the token name, which can stay different while both resolve to one colour. Its second trap is the pane: the people have to be accounted for
 whole, so the programme column must carry the tail and the not-stated row and
 add up to the count above it.
 
@@ -45,6 +47,8 @@ Checked here:
   Mock 2 draws the same pools from its own file, people not graduates
   its pane accounts for every person: five programmes, the tail, not stated
   it says plainly that it is not comparable to Mock 1 figure for figure
+  each mock puts its key above the chart, where it is read before the bars
+  the two lead with different paint, so the tab is legible at a glance
 
 Run against a dev or `next start` server on VT_PORT.
 """
@@ -397,6 +401,44 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1200)
     if pg.locator(".ctlbar .chips").count() != 1:
         fails.append("mock 2: the credential chips are still shown on the every-job view")
+
+    # ---- the two mocks must not look alike --------------------------------
+    # They ask one question of different evidence and used to sit in the same
+    # colours. Most bars carry the lead hue, so it is the whole signature of
+    # either chart: if the two ever coincide again, a reader flipping tabs has
+    # nothing to tell them apart. Read the paint the browser resolves, not the
+    # token, because two different tokens can still land on one colour.
+    lead = {}
+    for name in ("Mock 1", "Mock 2"):
+        open_section(pg, name)
+        pg.locator(".ctlbar .chips").nth(0).locator("button").nth(0).click()
+        pg.wait_for_timeout(900)
+        where = pg.evaluate(
+            """() => {
+                 const p = document.querySelector('.panel');
+                 if (!p) return 'no panel';
+                 const k = p.querySelector('.legend');
+                 const c = p.querySelector('svg.chart');
+                 if (!k || !c) return k ? 'no chart' : 'no key';
+                 return (k.compareDocumentPosition(c) &
+                         Node.DOCUMENT_POSITION_FOLLOWING) ? 'key first' : 'chart first';
+               }""")
+        if where != "key first":
+            fails.append("%s: the key is %s, and it has to come before the chart"
+                         % (name, where))
+        first = pg.locator(".panel .legend li").first.inner_text().strip()
+        lead[name] = pg.locator(".panel .legend .sw").first.evaluate(
+            "e => getComputedStyle(e).backgroundColor")
+        print("  %s: %s, leads %s on \u201c%s\u201d"
+              % (name, where, lead[name], first))
+        # The colours only discriminate if the swatch read is the state that
+        # fills most of the chart.
+        if "VSCS" not in first:
+            fails.append("%s: the first key entry is %r, not the VSCS state, so the "
+                         "colour read here says nothing about the chart" % (name, first))
+    if lead.get("Mock 1") == lead.get("Mock 2"):
+        fails.append("both mocks lead with %s, so nothing on either chart says which "
+                     "of the two readings is on screen" % lead.get("Mock 1"))
 
     if errs:
         fails.append("page errors: %s" % errs[:2])
