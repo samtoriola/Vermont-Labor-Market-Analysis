@@ -235,9 +235,10 @@ with sync_playwright() as p:
             if prog["n"] not in txt:
                 fails.append("the pane omits a feeding programme: %s" % prog["n"])
         nrows = pane.locator("tbody tr").count()
-        if nrows != len(target.get("by", [])):
-            fails.append("the pane lists %d programmes, the file has %d"
-                         % (nrows, len(target.get("by", []))))
+        want = len(target.get("by", [])) + (1 if target.get("byRest") else 0)
+        if nrows != want:
+            fails.append("the pane lists %d programme rows, the file wants %d"
+                         % (nrows, want))
         narrow = pg.locator("svg.chart").first.get_attribute("viewBox")
         print("  chart viewBox %s -> %s" % (wide, narrow))
         if narrow == wide:
@@ -246,6 +247,29 @@ with sync_playwright() as p:
     pg.wait_for_timeout(900)
     if pg.locator("aside.detail").count():
         fails.append("a second click did not close the pane")
+
+    # A job fed by more than five programmes: the pane prints five and a tail,
+    # and the column has to add up to the figure above it. Without the tail row
+    # four occupations listed less than they claimed.
+    tailed = next((i for i, r in enumerate(credpool[:TOP]) if r.get("byRest")), None)
+    if tailed is None:
+        print("  (no occupation in the top %d is fed by more than five programmes)" % TOP)
+    else:
+        t = credpool[tailed]
+        pg.locator("svg.chart g.bar").nth(tailed).click()
+        pg.wait_for_timeout(1200)
+        pane = pg.locator("aside.detail")
+        cells = pane.locator("tbody tr td:last-child").all_inner_texts()
+        listed = sum(float(x.strip()) for x in cells if x.strip() not in ("", "\u2014"))
+        print("  tail on %s: %d rows summing to %.1f, file says %.1f"
+              % (t["n"], len(cells), listed, t["g"]))
+        if abs(listed - t["g"]) > 0.3:
+            fails.append("%s: the pane's programme column sums to %.1f, not %.1f"
+                         % (t["n"], listed, t["g"]))
+        if ("%d other programme" % t["byRest"]["n"]) not in pane.inner_text():
+            fails.append("%s: the pane does not name the programmes past the fifth" % t["n"])
+        pg.locator("svg.chart g.bar").nth(tailed).click()
+        pg.wait_for_timeout(800)
 
     # ---- the every-job view ----------------------------------------------
     views.nth(1).click()

@@ -124,8 +124,15 @@ for s, o in occ.items():
             # Name the programmes with what each contributes. Two bare names
             # said which programmes lead here and not whether one of them does
             # nearly all of it, which is the question a reader asks next.
-            r["by"] = [{"n": n, "v": round(v, 1)} for n, v in
-                       sorted(feedby.get(s, {}).items(), key=lambda kv: -kv[1])[:5]]
+            #
+            # Five rows, and the rest as a tail: four occupations are fed by
+            # more than five programmes, and a column of five beside a total
+            # built from all of them does not add up on screen.
+            feeds = sorted(feedby.get(s, {}).items(), key=lambda kv: -kv[1])
+            r["by"] = [{"n": n, "v": round(v, 1)} for n, v in feeds[:5]]
+            if len(feeds) > 5:
+                r["byRest"] = {"n": len(feeds) - 5,
+                               "v": round(sum(v for _, v in feeds[5:]), 1)}
         if s in FLAG:
             r["x"] = FLAG[s]
     rows.append(r)
@@ -203,6 +210,15 @@ if sum(len(g) for g in cat.values()) != sum(1 for r in cr if r["b"] == 1):
     raise SystemExit("the reasons do not partition the unreached occupations")
 if any(r["b"] == 1 and "w" not in r for r in cr):
     raise SystemExit("an unreached occupation carries no reason")
+# The pane prints the feeding programmes under the graduates attributed, so the
+# rows have to add up to it -- tail included.
+for r in cr:
+    if r.get("b") != 0:
+        continue
+    listed = sum(x["v"] for x in r["by"]) + (r.get("byRest", {}).get("v") or 0)
+    if abs(listed - r["g"]) > 0.3:
+        raise SystemExit("%s: feeding programmes list %.1f of %.1f graduates"
+                         % (r["n"], listed, r["g"]))
 
 p = os.path.join(DATA, "reach.json")
 io.open(p, "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, separators=(",", ":")))

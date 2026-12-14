@@ -127,10 +127,26 @@ export default function Mock1() {
                   : ' Vermont employment here has moved ' +
                     (r.cg >= 0 ? 'up ' : 'down ') +
                     Math.abs(r.cg).toFixed(1) +
-                    '% over ten years.'),
-              cols: ['Programme', 'Graduates attributed'],
+                    '% over ten years.') +
+                (by.length
+                  ? ' Graduates are one year of credentials awarded, split across every' +
+                    ' occupation the programme is linked to, so each contributes a' +
+                    ' fraction of its year here.'
+                  : ''),
+              cols: ['Programme', 'Graduates a year'],
               rows: by.length
-                ? by.map((x) => [x.n, x.v.toFixed(1)])
+                ? [
+                    ...by.map((x) => [x.n, x.v.toFixed(1)]),
+                    // So the column adds up to the figure above it.
+                    ...(r.byRest
+                      ? [
+                          [
+                            r.byRest.n + ' other programme' + (r.byRest.n === 1 ? '' : 's'),
+                            r.byRest.v.toFixed(1),
+                          ],
+                        ]
+                      : []),
+                  ]
                 : [['No VSCS programme is linked to this job', '—']],
             };
           };
@@ -182,7 +198,7 @@ export default function Mock1() {
                     get: (r) => STATE[stateOf(r)].lab,
                   },
                   { k: 'w', label: 'If not, why', get: (r) => (r.w ? WHY[r.w] : '—') },
-                  { k: 'p', label: 'Graduates per 100 openings', kind: 'num1', get: (r) => r.p },
+                  { k: 'p', label: 'Graduates a year per 100 openings', kind: 'num1', get: (r) => r.p },
                   { k: 'm', label: 'Typical pay', kind: 'money', get: (r) => r.m },
                 ],
                 rows: pool,
