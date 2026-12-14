@@ -104,22 +104,31 @@ FLAG = {
 
 rows = []
 for s, o in occ.items():
-    if o["t"] not in CRED:
-        continue
+    cred = o["t"] in CRED
     nd = EDU.get(s) == ND
     r = {"s": s, "n": o["n"], "f": o["f"], "t": o["t"], "o": o["o"],
          "m": (int(o["m"]) if o.get("m") else None),
-         "b": 0 if s in fed else (2 if nd else 1)}
-    if s in fed:
-        r["g"] = round(alloc[s], 1)
-        r["p"] = round(alloc[s] / o["o"] * 100, 1) if o["o"] else None
-        r["by"] = [n for n, _ in sorted(feedby.get(s, {}).items(), key=lambda kv: -kv[1])[:2]]
-    if s in FLAG:
-        r["x"] = FLAG[s]
+         # c=1 when the job asks for a credential VSCS awards. The others are
+         # carried so the demand-first section can show, rather than assert,
+         # what the credential filter leaves out.
+         "c": 1 if cred else 0}
+    if cred:
+        r["b"] = 0 if s in fed else (2 if nd else 1)
+        if s in fed:
+            r["g"] = round(alloc[s], 1)
+            r["p"] = round(alloc[s] / o["o"] * 100, 1) if o["o"] else None
+            r["by"] = [n for n, _ in sorted(feedby.get(s, {}).items(),
+                                            key=lambda kv: -kv[1])[:2]]
+        if s in FLAG:
+            r["x"] = FLAG[s]
     rows.append(r)
 rows.sort(key=lambda r: -r["o"])
+cr = [r for r in rows if r["c"]]
 
 # Why nothing leads to the state-1 occupations. Mutually exclusive, in order.
+# The key lands on the row as well as in the summary: the demand-first section
+# names the reason beside each job, and recomputing it there would be a second
+# copy of this ladder waiting to drift from it.
 WHY = [
     ("nothing", "No course of study anywhere is linked to this job"),
     ("grad", "The job needs a graduate or professional degree"),
@@ -127,7 +136,7 @@ WHY = [
     ("notoffered", "A course exists elsewhere, VSCS does not run it"),
 ]
 cat = {}
-for r in rows:
+for r in cr:
     if r["b"] != 1:
         continue
     s = r["s"]
@@ -140,9 +149,10 @@ for r in rows:
         k = "dormant"
     else:
         k = "notoffered"
+    r["w"] = k
     cat.setdefault(k, []).append(s)
 
-band_open = [sum(r["o"] for r in rows if r["b"] == b) for b in (0, 1, 2)]
+band_open = [sum(r["o"] for r in cr if r["b"] == b) for b in (0, 1, 2)]
 why = []
 for k, lab in WHY:
     g = cat.get(k, [])
@@ -156,10 +166,18 @@ for k, lab in WHY:
     })
 why.sort(key=lambda w: -w["o"])
 
+allOpen = sum(r["o"] for r in rows)
+credOpen = sum(r["o"] for r in cr)
 out = {
     "floor": FLOOR,
-    "credOpen": round(sum(r["o"] for r in rows)),
-    "bands": [{"n": sum(1 for r in rows if r["b"] == b), "o": round(band_open[b])}
+    "credOpen": round(credOpen),
+    "allOpen": round(allOpen),
+    "nonCredOpen": round(allOpen - credOpen),
+    "nOcc": len(rows),
+    # The year's completions, so a section can state production against these
+    # openings without reaching into a second file for one number.
+    "nComp": V["totalCompletions"],
+    "bands": [{"n": sum(1 for r in cr if r["b"] == b), "o": round(band_open[b])}
               for b in (0, 1, 2)],
     "why": why,
     # Actionable = a course VSCS could run or already lists. The other two
@@ -167,15 +185,25 @@ out = {
     "whyActionable": sum(w["pct"] for w in why if w["k"] in ("notoffered", "dormant")),
     "occ": rows,
 }
-if sum(w["o"] for w in why) != out["bands"][1]["o"]:
-    raise SystemExit("why rows sum to %d, band is %d"
-                     % (sum(w["o"] for w in why), out["bands"][1]["o"]))
+# Check the partitions on the unrounded figures. Rounding each row for display
+# can leave the printed numbers a unit apart from the printed total, which is a
+# display artefact; an occupation counted twice or not at all would not be.
+if abs(sum(sum(occ[s]["o"] for s in g) for g in cat.values()) - band_open[1]) > 1e-6:
+    raise SystemExit("the reasons do not partition the unreached openings")
+if abs(sum(band_open) - credOpen) > 1e-6:
+    raise SystemExit("the bands do not partition the credential-level openings")
+if sum(len(g) for g in cat.values()) != sum(1 for r in cr if r["b"] == 1):
+    raise SystemExit("the reasons do not partition the unreached occupations")
+if any(r["b"] == 1 and "w" not in r for r in cr):
+    raise SystemExit("an unreached occupation carries no reason")
 
 p = os.path.join(DATA, "reach.json")
 io.open(p, "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 print("wrote %s (%.1f KB)" % (p, os.path.getsize(p) / 1024))
-print("  leads here %s · none does %s · cannot say %s  of %s credential-level openings"
+print("  leads here %s \u00b7 none does %s \u00b7 cannot say %s  of %s credential-level openings"
       % (tuple("{:,}".format(b["o"]) for b in out["bands"])
          + ("{:,}".format(out["credOpen"]),)))
+print("  %s openings a year in all, %s of them asking for no college credential"
+      % ("{:,}".format(out["allOpen"]), "{:,}".format(out["nonCredOpen"])))
 for w in why:
     print("    %-52s %5s openings  %2d%%" % (w["lab"], "{:,}".format(w["o"]), w["pct"]))
