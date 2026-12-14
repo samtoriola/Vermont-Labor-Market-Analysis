@@ -16,6 +16,7 @@ import AwardsAds from './AwardsAds'; // eslint-disable-line no-unused-vars -- se
 import FieldsAds from './FieldsAds'; // eslint-disable-line no-unused-vars -- section hidden below
 import AwardMix from './AwardMix';
 import Mock1 from './Mock1';
+import Mock2 from './Mock2';
 import { awardMix, credGap } from '@/lib/insight';
 
 // Callout and N below are used only by the section(s) hidden further down. Kept
@@ -178,6 +179,11 @@ export default function Q6({ lw, setLw, section }) {
             id: 'mock-1',
             label: 'Mock 1',
             render: () => <Mock1 />,
+          },
+          {
+            id: 'mock-2',
+            label: 'Mock 2',
+            render: () => <Mock2 />,
           },
           // --- Trimmed while the alignment question is being settled -------
           // All four still build and their data files are still produced; each

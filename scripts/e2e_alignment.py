@@ -1,7 +1,7 @@
-"""The two alignment sections agree with the files behind them.
+"""The three alignment sections agree with the files behind them.
 
-The group was cut to two while the question is being settled: Production by
-award, and Mock 1. The sections that were here are commented in Q6.js; their
+The group was cut while the question is being settled: Production by award,
+Mock 1, and Mock 2. The sections that were here are commented in Q6.js; their
 checks are in git -- the modelled panel at e381fb9, the observed one at the
 commit before this.
 
@@ -21,8 +21,18 @@ the filter: the credential view and the every-job view differ by 31,284
 openings a year, and a reader who cannot tell which is on screen cannot read
 either. The computed line under the chart has to change with the view.
 
+MOCK 2 asks Mock 1's question with supply counted rather than modelled, so the
+two sit side by side and the hazard is that they are confusable. Mock 1's
+supply is a fraction of one year's awards, split across the occupations a
+programme is linked to; Mock 2's is a count of people at the job they hold
+now. Either page would look plausible carrying the other's figures, so this
+checks each right-hand column against its own file and fails if Mock 2 draws
+Mock 1's. Its second trap is the pane: the people have to be accounted for
+whole, so the programme column must carry the tail and the not-stated row and
+add up to the count above it.
+
 Checked here:
-  the alignment group holds exactly the two sections, in order
+  the alignment group holds exactly the three sections, in order
   the award mix is the study-history base, not the year's completions
   its shares sum to 100 and each row matches the file
   Mock 1 draws the 20 largest openings of the chosen pool, and only those
@@ -32,6 +42,9 @@ Checked here:
   switching the view changes the pool, the caption and that line
   both caveats are on the page: the catalogue is not the volume, and
     "cannot tell" is a gap in measurement rather than provision
+  Mock 2 draws the same pools from its own file, people not graduates
+  its pane accounts for every person: five programmes, the tail, not stated
+  it says plainly that it is not comparable to Mock 1 figure for figure
 
 Run against a dev or `next start` server on VT_PORT.
 """
@@ -49,6 +62,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = os.path.dirname(os.path.abspath(__file__))
 L = lambda n: json.load(open(os.path.join(HERE, "..", "data", n), encoding="utf-8"))
 REACH, AW = L("reach.json"), L("awardmix.json")
+M2 = L("mock2.json")
 SOW = L("sow.json")
 
 URL = "http://127.0.0.1:%s/" % os.environ.get("VT_PORT", "3205")
@@ -84,7 +98,7 @@ with sync_playwright() as p:
 
     # ---- the group holds two sections, in order --------------------------
     labels = pg.eval_on_selector_all(".sbitem", "els => els.map(e => e.textContent.trim())")
-    want = ["Production by award", "Mock 1"]
+    want = ["Production by award", "Mock 1", "Mock 2"]
     got = [l for l in labels if l in want]
     print("alignment sections on the page: %s" % got)
     if got != want:
@@ -291,6 +305,99 @@ with sync_playwright() as p:
         if phrase not in allpanel and phrase not in panels[0]:
             fails.append("%s is missing" % why)
 
+    # ---- mock 2 ----------------------------------------------------------
+    # The same chart with supply counted instead of modelled. Its figures come
+    # from mock2.json and nowhere else; drawing reach.json's would still look
+    # like a chart of Vermont hiring.
+    open_section(pg, "Mock 2")
+    m2occ = sorted(M2["occ"], key=lambda r: -r["o"])
+    ctl = pg.locator(".ctlbar .chips")
+    if ctl.count() != 2:
+        fails.append("Mock 2 shows %d chip rows, expected 2" % ctl.count())
+    views2, creds2 = ctl.nth(0).locator("button"), ctl.nth(1).locator("button")
+    views2.nth(0).click()
+    pg.wait_for_timeout(500)
+
+    for i, tier in enumerate([None, "Sub-baccalaureate", "Bachelor's",
+                              "Graduate / professional"]):
+        creds2.nth(i).click()
+        pg.wait_for_timeout(1100)
+        whole = [r for r in m2occ if r["c"] and (tier is None or r.get("t") == tier)]
+        pool = whole[:TOP]
+        drawn = pg.locator("svg.chart text.vlab").all_text_contents()[:TOP]
+        exp = [pr(r["o"]) for r in pool]
+        print("  mock 2 %-24s pool %3d / starts %s"
+              % (tier or "any", len(whole), ", ".join(drawn[:3])))
+        if len(drawn) < TOP:
+            fails.append("mock 2 %s drew %d bars, expected %d"
+                         % (tier or "any", len(drawn), TOP))
+        elif drawn != exp:
+            fails.append("mock 2 %s order is %s, the file says %s"
+                         % (tier or "any", drawn[:4], exp[:4]))
+
+    # The right-hand column is people, and must not be Mock 1's graduates.
+    creds2.nth(0).click()
+    pg.wait_for_timeout(1100)
+    pool = [r for r in m2occ if r["c"]][:TOP]
+    panel2 = pg.locator(".panel").first.inner_text()
+    # Read the right-hand column off the chart rather than looking for the
+    # figures anywhere in the text: Mock 1's graduates round to numbers that
+    # would often be found somewhere on the page by chance.
+    right = [x.strip() for x in
+             pg.locator("svg.chart g.bar text.nbadge").all_text_contents()][:TOP]
+    want = ["{:,}".format(r["u"]) if r["u"] else "\u2014" for r in pool]
+    print("  mock 2 people column starts %s" % ", ".join(right[:4]))
+    if right != want:
+        fails.append("mock 2's people column is %s, the file says %s"
+                     % (right[:4], want[:4]))
+    # And it must not be Mock 1's graduates, which is the confusion the two
+    # sections invite.
+    byocc = {r["s"]: r for r in REACH["occ"]}
+    m1col = ["{:,}".format(int(round(byocc[r["s"]].get("g") or 0)))
+             if r["s"] in byocc and (byocc[r["s"]].get("g") or 0) else "\u2014"
+             for r in pool]
+    if want == m1col:
+        fails.append("the two columns now coincide, so this check discriminates "
+                     "nothing -- find another way to tell the two sections apart")
+    elif right == m1col:
+        fails.append("mock 2 is drawing Mock 1's graduates, not its own people")
+
+    # The pane accounts for every person: five programmes, a tail, not stated.
+    tail2 = next((i for i, r in enumerate(pool) if r.get("byRest")), None)
+    if tail2 is None:
+        print("  (no occupation in mock 2's top %d is fed by more than five)" % TOP)
+    else:
+        t = pool[tail2]
+        pg.locator("svg.chart g.bar").nth(tail2).click()
+        pg.wait_for_timeout(1200)
+        pane = pg.locator("aside.detail")
+        if not pane.count():
+            fails.append("mock 2: clicking a bar opened no pane")
+        else:
+            cells = pane.locator("tbody tr td:last-child").all_inner_texts()
+            listed = sum(float(num(x)) for x in cells if num(x))
+            print("  mock 2 pane on %s: %d rows summing to %.0f, file says %d"
+                  % (t["n"], len(cells), listed, t["u"]))
+            if abs(listed - t["u"]) > 0.5:
+                fails.append("mock 2: %s pane sums to %.0f, the file says %d"
+                             % (t["n"], listed, t["u"]))
+            head = " ".join(pane.locator("th").all_inner_texts()).lower()
+            if "programme studied" not in head:
+                fails.append("mock 2: the pane's column is not the programme studied")
+            if t.get("noProg") and "not stated" not in pane.inner_text().lower():
+                fails.append("mock 2: %s pane hides the %d with no programme"
+                             % (t["n"], t["noProg"]))
+        pg.locator("svg.chart g.bar").nth(tail2).click()
+        pg.wait_for_timeout(800)
+
+    if "not comparable" not in panel2.lower() and \
+       "figure for figure" not in panel2.lower():
+        fails.append("mock 2 does not say it is not comparable to Mock 1 figure for figure")
+    views2.nth(1).click()
+    pg.wait_for_timeout(1200)
+    if pg.locator(".ctlbar .chips").count() != 1:
+        fails.append("mock 2: the credential chips are still shown on the every-job view")
+
     if errs:
         fails.append("page errors: %s" % errs[:2])
     b.close()
@@ -301,4 +408,4 @@ if fails:
     for f in fails:
         print("    %s" % f)
     sys.exit(1)
-print("OK: both alignment sections agree with the files behind them")
+print("OK: all three alignment sections agree with the files behind them")
