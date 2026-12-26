@@ -42,7 +42,7 @@ export default function About() {
             ],
             [
               'When outcomes are measured',
-              `Employment and wages are 2025. Change is measured over 2021–2025, projections run to 2030, job postings cover ${LC.postWindow}, and credential production is the 2024 academic year.`,
+              `Employment and wages are 2025. Change is measured over 2021–2025, projections run to 2030 (to 2034 for top jobs), job postings cover ${LC.postWindow}, and credential production is the 2024 academic year.`,
             ],
             [
               'How the data gets in',
@@ -99,7 +99,7 @@ export default function About() {
             {
               cells: [
                 'Opportunities',
-                'Occupations scoring highest on scale, growth, stability and pay, each bar split into the four ranks the score is the mean of',
+                'Occupations scoring highest on scale, growth, stability and pay, each bar split into the four ranks the score is the mean of; and the top jobs — a median above $32 an hour and 300+ projected openings over 2024–2034, the Vermont Department of Labor’s Most Promising Jobs test',
               ],
             },
             {

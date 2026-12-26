@@ -1,0 +1,70 @@
+﻿"# Opportunities / Top jobs. Median hourly = median annual / 2,080. Openings are growth plus replacements summed over 2024-2033. 68 occupations pass."
+soc,occupation,occupation_group,typical_entry_education,openings_2024_2034,median_hourly,median_annual,jobs_2024,jobs_2034,jobs_2025
+11-1021,General and Operations Managers,Management,Bachelor's degree,6678,47.42,98634,7850,8261,7982.5
+25-1099,Postsecondary Teachers,Educational Instruction & Library,Doctoral or professional degree,4715,40.87,85001,5650,5786,5527.2
+29-1141,Registered Nurses,Healthcare Practitioners & Technical,Bachelor's degree,4343,46.86,97469,7459,7751,7561.5
+13-1199,"Business Operations Specialists, All Other",Business & Financial Operations,Bachelor's degree,2365,34.48,71718,2821,2648,2551.4
+13-2011,Accountants and Auditors,Business & Financial Operations,Bachelor's degree,2182,37.93,78894,2809,2868,2721.1
+43-1011,First-Line Supervisors of Office and Administrative Support Workers,Office & Administrative Support,High school diploma or equivalent,1857,33.07,68786,1981,1942,1915.4
+41-4012,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",Sales,High school diploma or equivalent,1709,36.94,76835,2008,1905,1885.1
+25-2031,"Secondary School Teachers, Except Special and Career/Technical Education",Educational Instruction & Library,Bachelor's degree,1682,36.64,76220,2489,2524,2507.5
+13-1041,Compliance Officers,Business & Financial Operations,Bachelor's degree,1662,43.47,90418,1925,2009,1974.4
+11-3031,Financial Managers,Management,Bachelor's degree,1504,61.87,128690,1924,2064,1858.3
+41-3091,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",Sales,High school diploma or equivalent,1360,37.27,77522,1369,1352,1259.9
+13-1071,Human Resources Specialists,Business & Financial Operations,Bachelor's degree,1280,37.4,77792,1453,1540,1440.5
+11-2021,Marketing Managers,Management,Bachelor's degree,1275,67.68,140770,986,1310,1263.8
+15-1252,Software Developers,Computer & Mathematical,Bachelor's degree,1247,60.23,125278,1969,2104,1801.4
+25-2022,"Middle School Teachers, Except Special and Career/Technical Education",Educational Instruction & Library,Bachelor's degree,1237,35.55,73940,1516,1635,1626.4
+13-1082,Project Management Specialists,Business & Financial Operations,Bachelor's degree,1142,38.85,80808,1077,1355,1254.8
+11-9151,Social and Community Service Managers,Management,Bachelor's degree,1092,38.83,80766,1125,1247,1205.8
+51-1011,First-Line Supervisors of Production and Operating Workers,Production,High school diploma or equivalent,1062,36.32,75546,1135,1073,1046.4
+11-9199,"Managers, All Other",Management,Bachelor's degree,1019,60.31,125445,1311,1303,1249.1
+11-3021,Computer and Information Systems Managers,Management,Bachelor's degree,995,66.57,138466,1049,1287,1138.7
+13-1161,Market Research Analysts and Marketing Specialists,Business & Financial Operations,Bachelor's degree,970,36.0,74880,1028,1091,993.0
+29-2061,Licensed Practical and Licensed Vocational Nurses,Healthcare Practitioners & Technical,Postsecondary nondegree award,960,33.62,69930,1223,1147,1159.7
+15-1299,"Computer Occupations, All Other",Computer & Mathematical,Bachelor's degree,931,53.62,111530,1403,1468,1381.0
+43-6011,Executive Secretaries and Executive Administrative Assistants,Office & Administrative Support,High school diploma or equivalent,912,34.02,70762,913,872,870.7
+13-1151,Training and Development Specialists,Business & Financial Operations,Bachelor's degree,883,37.41,77813,716,902,817.7
+11-9111,Medical and Health Services Managers,Management,Bachelor's degree,861,61.87,128690,901,1068,905.8
+33-3051,Police and Sheriff's Patrol Officers,Protective Service,High school diploma or equivalent,854,33.13,68910,1170,1120,1123.1
+13-1111,Management Analysts,Business & Financial Operations,Bachelor's degree,852,51.69,107515,939,972,846.7
+47-1011,First-Line Supervisors of Construction Trades and Extraction Workers,Construction & Extraction,High school diploma or equivalent,839,39.66,82493,1084,1091,1044.3
+11-2022,Sales Managers,Management,Bachelor's degree,816,66.66,138653,937,1024,983.2
+41-3021,Insurance Sales Agents,Sales,High school diploma or equivalent,788,34.0,70720,953,928,981.3
+25-9031,Instructional Coordinators,Educational Instruction & Library,Master's degree,775,37.67,78354,774,805,774.3
+11-9021,Construction Managers,Management,Bachelor's degree,770,49.74,103459,909,978,922.2
+11-9032,"Education Administrators, Kindergarten through Secondary",Management,Master's degree,705,50.65,105350,1005,1021,1018.3
+49-1011,"First-Line Supervisors of Mechanics, Installers, and Repairers","Installation, Maintenance & Repair",High school diploma or equivalent,687,39.93,83054,817,810,776.5
+23-2011,Paralegals and Legal Assistants,Legal,Associate's degree,676,32.29,67163,682,613,668.3
+21-1021,"Child, Family, and School Social Workers",Community & Social Service,Bachelor's degree,650,32.38,67350,629,705,667.9
+17-2051,Civil Engineers,Architecture & Engineering,Bachelor's degree,589,45.96,95597,775,812,778.8
+11-9051,Food Service Managers,Management,High school diploma or equivalent,585,37.46,77917,583,519,505.6
+29-1171,Nurse Practitioners,Healthcare Practitioners & Technical,Master's degree,575,64.78,134742,698,918,720.5
+11-9033,"Education Administrators, Postsecondary",Management,Master's degree,544,50.22,104458,831,753,743.9
+25-2052,"Special Education Teachers, Kindergarten and Elementary School",Educational Instruction & Library,Bachelor's degree,535,35.67,74200,756,746,741.5
+23-1011,Lawyers,Legal,Doctoral or professional degree,528,61.21,127317,1277,1311,1349.4
+13-1121,"Meeting, Convention, and Event Planners",Business & Financial Operations,Bachelor's degree,505,35.73,74318,410,482,452.8
+13-1131,Fundraisers,Business & Financial Operations,Bachelor's degree,504,34.87,72530,517,604,573.6
+19-2041,"Environmental Scientists and Specialists, Including Health","Life, Physical & Social Science",Bachelor's degree,499,37.24,77459,466,511,493.1
+11-3013,Facilities Managers,Management,Bachelor's degree,492,42.65,88712,454,523,509.9
+25-2058,"Special Education Teachers, Secondary School",Educational Instruction & Library,Bachelor's degree,463,38.15,79360,693,645,642.5
+11-3012,Administrative Services Managers,Management,Bachelor's degree,443,46.65,97032,503,531,504.8
+15-1211,Computer Systems Analysts,Computer & Mathematical,Bachelor's degree,442,47.89,99611,635,704,638.9
+17-2071,Electrical Engineers,Architecture & Engineering,Bachelor's degree,439,53.51,111301,820,772,793.5
+13-2052,Personal Financial Advisors,Business & Financial Operations,Bachelor's degree,423,52.89,110011,508,584,533.8
+41-4011,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",Sales,Bachelor's degree,387,46.11,95909,486,423,410.1
+11-9072,"Entertainment and Recreation Managers, Except Gambling",Management,Bachelor's degree,386,44.38,92310,225,289,272.9
+13-1081,Logisticians,Business & Financial Operations,Bachelor's degree,384,40.17,83554,353,397,360.8
+29-1292,Dental Hygienists,Healthcare Practitioners & Technical,Associate's degree,367,46.86,97469,542,547,553.1
+21-1023,Mental Health and Substance Abuse Social Workers,Community & Social Service,Master's degree,363,35.2,73216,350,367,330.8
+11-3051,Industrial Production Managers,Management,Bachelor's degree,353,54.88,114150,474,485,479.7
+11-3071,"Transportation, Storage, and Distribution Managers",Management,High school diploma or equivalent,342,48.97,101858,399,414,408.0
+29-1123,Physical Therapists,Healthcare Practitioners & Technical,Doctoral or professional degree,342,47.1,97968,712,741,759.8
+15-1244,Network and Computer Systems Administrators,Computer & Mathematical,Bachelor's degree,340,41.36,86029,579,597,619.4
+11-3121,Human Resources Managers,Management,Bachelor's degree,337,63.49,132059,427,432,411.6
+25-2057,"Special Education Teachers, Middle School",Educational Instruction & Library,Bachelor's degree,335,35.15,73110,435,450,449.1
+29-2018,Clinical Laboratory Technologists and Technicians,Healthcare Practitioners & Technical,Bachelor's degree,327,37.83,78686,523,499,492.7
+11-1011,Chief Executives,Management,Bachelor's degree,323,84.17,175074,494,445,411.6
+17-2141,Mechanical Engineers,Architecture & Engineering,Bachelor's degree,320,51.6,107328,528,562,528.9
+17-2112,Industrial Engineers,Architecture & Engineering,Bachelor's degree,317,49.52,103002,474,493,466.2
+31-9011,Massage Therapists,Healthcare Support,Postsecondary nondegree award,306,41.81,86957,127,207,175.4

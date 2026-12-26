@@ -35,6 +35,7 @@ Nothing in the app reads these files.
 | `11_regions_counties.csv` | Regions / Counties compared | 15 rows |
 | `12_demand_what_postings_ask.csv` | Demand & growth / General demand | 18 rows |
 | `13_regions_county_map.csv` | Regions / County map | 14 rows |
+| `13_top_jobs.csv` | Opportunities / Top jobs | 68 rows |
 | `14_home_tiles.csv` | Home | 4 rows |
 | `15_labor_force_cps.csv` | Home / Employed Vermonters | 14 rows |
 

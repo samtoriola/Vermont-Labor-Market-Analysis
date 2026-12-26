@@ -62,6 +62,9 @@ o = pd.DataFrame({
     "jobs21": upd["2021 Jobs"].astype(float),
     "jobs25": upd["2025 Jobs"].astype(float),
     "jobs30": upd["2030 Jobs"].astype(float),
+    "jobs24": upd["2024 Jobs"].astype(float),
+    "jobs34": upd["2034 Jobs"].astype(float),
+    "open10": upd["2024 - 2034 Openings"].astype(float),
     "chg": upd["2021 - 2025 Change"].astype(float),
     "openTot": upd["2021 - 2025 Openings"].astype(float),
     "sep25": upd["2025 Separations"].astype(float),
@@ -270,7 +273,11 @@ out["allOcc"] = [
      "sep": round(r["sep25"], 1),
      "turn": (round(r["turn"] * 1000) / 10 if pd.notna(r["turn"]) else None),
      "lq": (round(r["lq"], 2) if pd.notna(r["lq"]) else None),
-     "t": r["tier"], "f": r["family"]}
+     "t": r["tier"], "f": r["family"],
+     # Top jobs (Vermont DOL Most Promising Jobs method): openings 2024-2034,
+     # employment 2024 and 2034, and the detailed entry education.
+     "o10": round(r["open10"]), "j24": round(r["jobs24"]), "j34": round(r["jobs34"]),
+     "e": r["edu_detail"]}
     for _, r in o.iterrows() if r["family"] not in ("Military", "Other")]
 
 # ---- industry: Core LMI carries every year, so sectors now have a 2021 baseline

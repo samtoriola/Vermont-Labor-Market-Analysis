@@ -1,6 +1,6 @@
 'use client';
 
-import { SERIES_HEX, ORDINAL_HEX, GOOD_HEX, BAD_HEX, lwHourly, lwAnnual, LC, TOTJ, DEMAND } from '@/lib/data';
+import { SERIES_HEX, ORDINAL_HEX, GOOD_HEX, BAD_HEX, lwHourly, lwAnnual, LC, TOTJ, DEMAND, TOP_JOBS, topJobs } from '@/lib/data';
 import { money, fmt } from '@/lib/format';
 
 // Jobs the charts total: the 22 occupation groups, without military and unclassified codes.
@@ -211,6 +211,15 @@ export default function Methods({ lw }) {
                 '08_opportunity_scores.csv',
               ],
             },
+            {
+              cells: [
+                'Opportunities · Top jobs',
+                'Occupations paying a median above $32 an hour with 300+ projected openings over 2024–2034, ranked by openings',
+                'Lightcast occupations (Core LMI projections) · OEWS',
+                'lightcast.json',
+                '13_top_jobs.csv',
+              ],
+            },
 
             {
               cells: [
@@ -295,6 +304,10 @@ export default function Methods({ lw }) {
             [
               'Opportunity index',
               'Mean of four percentile ranks, 25% each: employment, projected growth, stability, median pay. Occupations with 100+ jobs and a published wage. Stability is the replacement rate inverted — an occupation replacing less of its workforce each year ranks higher — and it replaced postings per 100 jobs at the November 2025 review. Read it knowing that it ranks r = +0.611 against pay, where postings ranked +0.394: Vermont’s high-replacement work is its low-paid work, and inverting the sign flips that relationship rather than removing it, so the pay dimension carries more of this score than its quarter. The panel shows all four ranks for that reason.',
+            ],
+            [
+              'Top jobs',
+              `The Vermont Department of Labor’s “Most Promising Jobs” test, applied to the Core LMI projections rather than the Department’s own: a median wage above $${TOP_JOBS.hourly} an hour (${LC.jobsYear} wages at ${fmt(TOP_JOBS.hours)} hours) and at least ${fmt(TOP_JOBS.openings)} openings over ${TOP_JOBS.from}–${TOP_JOBS.to}. Openings are growth plus replacements for each year from ${TOP_JOBS.from} through ${TOP_JOBS.to - 1}, the years that carry employment from ${TOP_JOBS.from} to ${TOP_JOBS.to}. ${fmt(topJobs().length)} occupations pass both tests. The Department’s published list comes from its own projections and wage survey, so the two lists overlap but are not identical.`,
             ],
             [
               'Openings that ask for a VSCS credential',

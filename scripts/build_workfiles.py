@@ -335,6 +335,22 @@ write(
     % O["nEligible"],
 )
 
+# ----------------------------------------------------------------- Top jobs --
+# Vermont DOL "Most Promising Jobs" test on Core LMI: median > $32/hr at 2,080
+# hours, and 300+ openings over 2024-2034. Mirrors topJobs() in lib/data.js.
+TOP = sorted([o for o in LC["allOcc"]
+              if o.get("m") and o["m"] / 2080 > 32 and (o.get("o10") or 0) >= 300],
+             key=lambda o: -o["o10"])
+write(
+    "13_top_jobs.csv",
+    ["soc", "occupation", "occupation_group", "typical_entry_education",
+     "openings_2024_2034", "median_hourly", "median_annual", "jobs_2024", "jobs_2034", "jobs_2025"],
+    [[o["s"], o["n"], o["f"], o["e"], o["o10"], round(o["m"] / 2080, 2), o["m"],
+      o["j24"], o["j34"], n1(o["j"])] for o in TOP],
+    "Opportunities / Top jobs. Median hourly = median annual / 2,080. Openings are "
+    "growth plus replacements summed over 2024-2033. %d occupations pass." % len(TOP),
+)
+
 # ------------------------------------------------------------ VSCS alignment --
 V = SOW["vscs"]
 cred_open = defaultdict(float)

@@ -73,6 +73,10 @@ def load_vt_occ(release=None, area=VT):
         out[f"{y} Jobs"] = emp[y]
     out["2021 - 2025 Change"] = emp[2025] - emp[2021]
     out["2021 - 2025 Openings"] = opn.loc[:, 2021:2024].sum(axis=1)
+    # Ten-year projection window, as Vermont DOL's Most Promising Jobs uses it:
+    # openings in years 2024..2033 carry employment from 2024 to 2034.
+    out["2034 Jobs"] = emp[2034]
+    out["2024 - 2034 Openings"] = opn.loc[:, 2024:2033].sum(axis=1)
     out["Annual Replacements"] = a.replacements.unstack("year").loc[:, 2021:2024].sum(axis=1) / 4
     out["Annual Growth"] = a.growth.unstack("year").loc[:, 2021:2024].sum(axis=1) / 4
 
@@ -106,7 +110,8 @@ def load_vt_occ(release=None, area=VT):
     # export printed it. Left as NaN it would reach the app's JSON as an invalid NaN.
     counts = [c for c in out.columns if c.endswith((" Jobs", " Hires", " Separations"))] + [
         "Annual Replacements", "Annual Growth"]
-    out[counts + ["2021 - 2025 Openings"]] = out[counts + ["2021 - 2025 Openings"]].fillna(0.0)
+    opens = ["2021 - 2025 Openings", "2024 - 2034 Openings"]
+    out[counts + opens] = out[counts + opens].fillna(0.0)
     out["2021 - 2025 Change"] = out["2025 Jobs"] - out["2021 Jobs"]
     out["Replacement Rate"] = np.where(out["2025 Jobs"] > 0,
                                        out["Annual Replacements"] / out["2025 Jobs"], np.nan)

@@ -50,7 +50,7 @@ SQL = {
     "occ": f"""
         SELECT CAST(year AS INT64) AS year, areaid, classid, occid, emp, growth, replacements
         FROM `{P}.corelmi_us_v3_dat_occ`
-        WHERE areaid IN ({AREA_SQL}) AND classid IN ({CLASSES}) AND year BETWEEN 2021 AND 2030""",
+        WHERE areaid IN ({AREA_SQL}) AND classid IN ({CLASSES}) AND year BETWEEN 2021 AND 2036""",
     "earn": f"""
         SELECT CAST(year AS INT64) AS year, areaid, classid, occid, emp, earn_avg,
                earn_p10, earn_p25, earn_p50, earn_p75, earn_p90
@@ -87,6 +87,8 @@ SQL_EMPLOYMENT = {
 }
 if "--set" in sys.argv and sys.argv[sys.argv.index("--set") + 1] == "employment":
     SQL = SQL_EMPLOYMENT
+if "--only" in sys.argv:  # re-pull one table of the set, e.g. --only occ
+    SQL = {k: v for k, v in SQL.items() if k == sys.argv[sys.argv.index("--only") + 1]}
 
 client = bigquery.Client(project="strada-data-lab-c9d1")
 meta = {r.key: r.value for r in client.query(
@@ -111,6 +113,6 @@ for name, sql in SQL.items():
     df.to_parquet(out / f"{name}.parquet", index=False)
     print(f"{name:11s} {len(df):>9,} rows -> {out / (name + '.parquet')}")
 (out / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
-if SQL is not SQL_EMPLOYMENT:
+if SQL is not SQL_EMPLOYMENT and "--only" not in sys.argv:
     (ROOT / "LATEST").write_text(release, encoding="utf-8")
 print("release", release, "written to", out)

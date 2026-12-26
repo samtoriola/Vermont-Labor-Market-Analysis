@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { LC, SOW, TIER_ORDER, lwAnnual, occByFamily } from '@/lib/data';
+import { LC, SOW, TIER_ORDER, TOP_JOBS, lwAnnual, occByFamily, topJobs } from '@/lib/data';
 import { opportunityScreen, screenCols, SCREEN_TIERS, SUPPLY } from '@/lib/screen';
 import { fmt, money } from '@/lib/format';
-import { scoreCols } from '@/lib/tables';
+import { scoreCols, topJobsCols } from '@/lib/tables';
 import { Callout, HowTo, Legend, Panel, Picker, Ranked, VHead, N } from '../ui';
 import Filters, { ActiveFilters } from '../Filters';
 import { useFilters } from '../FilterContext';
@@ -192,6 +192,39 @@ export default function Q5({ lw, setLw, section }) {
   // occupation list on the dashboard.
   const poolFor = (cred) => apply(cred === 'all' ? O.top : O.byTier[cred]);
 
+  // TOP JOBS. Vermont DOL's Most Promising Jobs test on our projections. The
+  // bar is ten-year openings, coloured by the credential the work asks for, so
+  // the credential picker and the colour say the same thing.
+  const TOP = topJobs();
+  // Five credential levels, so the five-step ordinal ramp (darker = more
+  // schooling) rather than the four-colour categorical series.
+  const TIER_COL = ['--ord5', '--ord4', '--ord3', '--ord2', '--ord1'];
+  const tierCol = (t) => TIER_COL[TIER_ORDER.indexOf(t)];
+  const T = TOP_JOBS;
+  const hr = (v) => '$' + v.toFixed(2);
+  const TOP_CREDS = [{ id: 'all', label: 'All credentials' }].concat(
+    TIER_ORDER.filter((t) => TOP.some((r) => r.t === t)).map((t) => ({ id: t, label: t }))
+  );
+  const topDetail = (r) => ({
+    label: 'Top job',
+    title: r.n,
+    stats: [
+      [fmt(r.o10), `Openings ${T.from}–${T.to}`],
+      [hr(r.hr), 'Median hourly wage'],
+      [fmt(r.j), 'Jobs today'],
+    ],
+    note: `Passes both tests: a median above ${hr(T.hourly)} an hour and at least ${fmt(T.openings)} openings over ${T.from}–${T.to}.`,
+    cols: ['Measure', 'Value'],
+    rows: [
+      ['Openings a year, on average', fmt(Math.round(r.oy))],
+      [`Jobs ${T.from} → ${T.to}`, `${fmt(r.j24)} → ${fmt(r.j34)} (${r.g10 >= 0 ? '+' : ''}${fmt(r.g10)})`],
+      ['Median annual wage', money(r.m)],
+      ['Typical entry education', r.e],
+      ['Occupation group', r.f],
+    ],
+    more: { label: `All occupations in ${r.f}`, onClick: () => occDrillFor(r) },
+  });
+
   return (
     <>
       <VHead
@@ -295,6 +328,82 @@ export default function Q5({ lw, setLw, section }) {
                                     clickHint: 'Click for its four ranks and its group',
                                     aria:
                                       'Highest-scoring occupations, each bar split into the four ranks it is the mean of',
+                                  }}
+                                />
+                              )}
+                            </Ranked>
+                          )}
+                        </Split>
+                      </Panel>
+                    );
+                  }}
+                </Picker>
+              </>
+            ),
+          },
+          {
+            id: 'top-jobs',
+            label: 'Top jobs',
+            render: () => (
+              <>
+                <HowTo>
+                  The Vermont Department of Labor’s “Most Promising Jobs” test, run on
+                  this dashboard’s own projections: an occupation is a top job if its
+                  median wage is above {hr(T.hourly)} an hour and it is projected to have at
+                  least {fmt(T.openings)} openings in Vermont over {T.from}–{T.to}. Two
+                  pass-or-fail tests, not a score — every bar here passes both, and the
+                  bar is how many openings. Pick a credential to see the top jobs that
+                  ask for it. Click a bar for its detail.
+                </HowTo>
+                <ActiveFilters />
+                <Picker id="q5-top" label="Credential" options={TOP_CREDS}>
+                  {(cred) => {
+                    const shown = apply(cred === 'all' ? TOP : TOP.filter((r) => r.t === cred));
+                    const opens = shown.reduce((a, r) => a + r.o10, 0);
+                    return (
+                      <Panel
+                        title={
+                          cred === 'all'
+                            ? 'Which jobs pay well and keep opening up?'
+                            : `Which top jobs ask for ${cred.toLowerCase()}?`
+                        }
+                        cap={
+                          `${fmt(shown.length)} occupations pay a median above ${hr(T.hourly)} an hour and are projected to open at least ${fmt(T.openings)} positions over ${T.from}–${T.to}` +
+                          ` — ${fmt(opens)} openings between them. Openings count both new jobs and the ones that come free as workers retire or leave the occupation.` +
+                          ` The bar is ten-year openings; its colour is the credential the work typically asks for at entry. Click a bar for the detail.`
+                        }
+                        src={`Vermont occupation data, Core LMI ${LC.release} · projected openings ${T.from}–${T.to} · median wage ${LC.jobsYear} at ${fmt(T.hours)} hours · Vermont Department of Labor’s Most Promising Jobs method`}
+                        data={{ cols: topJobsCols(), rows: shown, label: 'top-jobs',
+                                initialSort: { k: 'o10', dir: -1 }, unit: 'occupations' }}
+                      >
+                        <Legend
+                          labels={TIER_ORDER.filter((t) => shown.some((r) => r.t === t))}
+                          colors={TIER_ORDER.filter((t) => shown.some((r) => r.t === t)).map(tierCol)}
+                        />
+                        <Split items={shown} keyOf={(r) => r.n} detail={topDetail}>
+                          {(select, active, width) => (
+                            <Ranked id="q5-top" rows={shown} show={10}>
+                              {(pick) => (
+                                <RankedBars
+                                  rows={pick.map((r) => ({
+                                    label: r.n,
+                                    value: r.o10,
+                                    color: tierCol(r.t),
+                                    onClick: () => select(r.n),
+                                    active: active === r.n,
+                                    big: [[fmt(r.o10), `Openings ${T.from}–${T.to}`]],
+                                    extra: [
+                                      ['Median hourly wage', hr(r.hr)],
+                                      ['Jobs today', fmt(r.j)],
+                                      ['Typical entry education', r.e],
+                                    ],
+                                  }))}
+                                  opts={{
+                                    width,
+                                    labelWidth: 300,
+                                    valueLabel: `Openings ${T.from}–${T.to}`,
+                                    clickHint: 'Click for its wage, growth and group',
+                                    aria: 'Top jobs by projected openings, coloured by typical entry education',
                                   }}
                                 />
                               )}
