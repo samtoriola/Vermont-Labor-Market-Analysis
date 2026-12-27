@@ -253,16 +253,16 @@ export default function Methods({ lw }) {
                 'Regions · Area map',
                 'Jobs, change since 2021, average pay, job postings and completions for the 13 labor market areas, at each credential level; the largest occupations and colleges in each',
                 'Lightcast Core LMI by census tract · Strada autocoded job postings 2025 · IPEDS 2024 · Census 2023 town boundaries · Vermont Department of Labor 2015 labor market areas',
-                'areas.json, areas-map.json',
+                'lma13.json, lma13-geo.json',
                 '16_regions_labor_market_areas.csv',
               ],
             },
             {
               cells: [
                 'Regions · Areas compared',
-                'The same figures, one measure at a time across the 13 areas',
+                'The same figures for all 13 areas in one sortable table, at each credential level',
                 'As the area map',
-                'areas.json',
+                'lma13.json',
                 '16_regions_labor_market_areas.csv',
               ],
             },
@@ -279,7 +279,7 @@ export default function Methods({ lw }) {
             ],
             [
               'Labor market areas',
-              'The Regions tab’s 13 areas are the Vermont Department of Labor’s 2015 labor market areas, built from towns, with the eight smallest merged into a bordering area: the unassigned islands into Burlington–South Burlington; Northfield–Waitsfield into Barre–Montpelier; Randolph, Woodstock and Newbury into White River Junction; Littleton into St. Johnsbury; Colebrook into Derby; North Adams into Bennington. Nothing is shared out from a county. Jobs are the sum of each area’s census tracts in Core LMI (classes 1+2, as everywhere else); the tracts add up exactly to the county figures, 17 rural tracts that cross an area edge are counted where most of their land is, and jobs Core LMI places in no county are in the state total only. Pay is Core LMI average earnings, each occupation at its county figure, weighted by the area’s own jobs — an average, not the midpoint used elsewhere. Postings are Strada’s autocoded postings for 2025, matched to the area by town; fully remote postings and postings with no city are in the state total only. Completions are IPEDS 2024 at each institution’s IPEDS address, so Vermont State University counts in White River Junction and CCV in Barre–Montpelier, wherever their campuses are. The credential filter puts jobs and postings at the entry credential the occupation typically asks for, and completions at their award level.',
+              'The Regions tab’s 13 areas are the Vermont Department of Labor’s 2015 labor market areas, built from towns, with the eight smallest merged into a bordering area: the unassigned islands into Burlington–South Burlington; Northfield–Waitsfield into Barre–Montpelier; Randolph, Woodstock and Newbury into White River Junction; Littleton into St. Johnsbury; Colebrook into Derby; North Adams into Bennington. Nothing is shared out from a county. Jobs are the sum of each area’s census tracts in Core LMI (class 1, covered employment, so area totals sit a little below the classes 1+2 figures used elsewhere); the tracts add up exactly to the county figures, 17 rural tracts that cross an area edge are counted where most of their land is, and jobs Core LMI places in no county are in the state total only. Pay is Core LMI average hourly earnings, each occupation at its county figure, weighted by the area’s own jobs — an average, not the midpoint used elsewhere. Postings are Strada’s autocoded postings for 2025, matched to the area by town; fully remote postings and postings with no city are in the state total only. Completions are IPEDS 2024 at each institution’s IPEDS address, so Vermont State University counts in White River Junction and CCV in Barre–Montpelier, wherever their campuses are. The credential filter (certificate, associate, bachelor’s, graduate) puts jobs and postings at the entry education the occupation typically asks for, and completions at their award level; jobs needing a high school diploma or less appear under All only.',
             ],
             [
               'Openings',

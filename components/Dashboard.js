@@ -130,7 +130,7 @@ export default function Dashboard() {
                   {view === 'home' ? (
                     <Home onGo={go} />
                   ) : (
-                    <View lw={lw} setLw={selectLw} section={section} />
+                    <View lw={lw} setLw={selectLw} section={section} onGo={go} />
                   )}
                 </section>
               </div>

@@ -463,32 +463,40 @@ write(
 )
 
 # ------------------------------------------- Regions / labor market areas ----
-AR = D("areas.json")
+AR = D("lma13.json")
+NAMES = {"BU": "Burlington-South Burlington", "BA": "Barre-Montpelier", "LE": "White River Junction", "BR": "Brattleboro",
+         "RU": "Rutland", "MW": "Morristown-Waterbury", "MI": "Middlebury", "SJ": "St. Johnsbury", "BE": "Bennington",
+         "MA": "Manchester", "DE": "Derby", "SP": "Springfield", "HG": "Highgate", "IS": "unassigned islands",
+         "NF": "Northfield-Waitsfield", "RA": "Randolph", "WO": "Woodstock", "NB": "Newbury", "LI": "Littleton",
+         "CB": "Colebrook", "NA": "North Adams"}
+CREDS = [("all", "All"), ("cert", "Certificate"), ("assoc", "Associate"), ("ba", "Bachelor's"), ("grad", "Graduate")]
 rows = []
-for a in AR["areas"]:
-    for tier in ["all"] + AR["tiers"]:
-        t = a["t"][tier]
-        comp = sum(s["c"] for s in t["sites"])
-        rows.append([a["n"], "All credentials" if tier == "all" else tier, n1(t["emp"]), n1(t["emp21"]),
-                     n1((t["emp"] - t["emp21"]) / t["emp21"] * 100) if t["emp21"] else "",
-                     t["pay"] or "", n1(t["post"]), n1(t["post"] / t["emp"] * 100) if t["emp"] else "",
-                     n1(comp), n1(a["pop"]), a["towns"], "; ".join(a["parts"]),
+for k in sorted(AR["lma"], key=lambda k: -AR["lma"][k]["c"]["all"]["jobs"]):
+    a = AR["lma"][k]
+    for ck, cl in CREDS:
+        t = a["c"][ck]
+        comp = sum(s["tot"] for s in t["sites"])
+        rows.append([NAMES[k], cl, n1(t["jobs"]), n1(t["j21"]),
+                     n1((t["jobs"] - t["j21"]) / t["j21"] * 100) if t["j21"] else "",
+                     round(t["wage"], 2) if t["wage"] else "", n1(t["post"]),
+                     n1(t["post"] / t["jobs"] * 100) if t["jobs"] else "",
+                     n1(comp), n1(a["pop"]), a["towns"], "; ".join(NAMES[x] for x in a["parts"][1:]),
                      a["split"]["n"], n1(a["split"]["j"])])
-S_ = AR["state"]
 write(
     "16_regions_labor_market_areas.csv",
-    ["area", "credential", "jobs", "jobs_2021", "change_pct", "average_pay", "postings_2025",
+    ["area", "credential", "jobs", "jobs_2021", "change_pct", "average_hourly_wage", "postings_2025",
      "postings_per_100_jobs", "completions_2024", "residents_2020", "towns", "includes_2015_areas",
      "tracts_crossing_the_edge", "jobs_in_those_tracts"],
     rows,
-    "Regions / Area map and Areas compared. Jobs are Core LMI occupation employment summed over each area's "
-    "census tracts, classes 1+2; %d jobs Core LMI places in no county are in the state total (%d) and in no "
-    "area. average_pay is Core LMI average earnings x 2,080, weighted by the area's jobs, each occupation at "
-    "its county figure. Postings are Strada autocoded postings for 2025 matched by town; %d fully remote and "
-    "%d with no city are in no area. Completions are IPEDS 2024, first major, at the institution's IPEDS "
-    "address. A credential row counts jobs and postings at the occupation's typical entry credential and "
-    "completions at their award level; jobs_in_those_tracts are counted whole in this area."
-    % (S_["unplaced"], S_["emp"], S_["postRemote"], S_["postNoCity"]),
+    "Regions / Area map and Areas compared. Jobs are Core LMI occupation employment (class 1) summed over each "
+    "area's census tracts; %d jobs Core LMI places in no county are in the state total (%d) and in no area. "
+    "average_hourly_wage is Core LMI average hourly earnings, each occupation at its county figure, weighted by "
+    "the area's jobs. Postings are Strada autocoded postings for 2025 matched by town; %d fully remote and %d "
+    "with no city are in no area. Completions are IPEDS 2024, first major, at the institution's IPEDS address. "
+    "A credential row counts jobs and postings at the occupation's typical entry education and completions at "
+    "their award level; jobs needing a high school diploma or less are in All only. jobs_in_those_tracts are "
+    "counted whole in this area."
+    % (AR["unplaced"], AR["stateJobs"], AR["postRemote"], AR["postUnplaced"]),
 )
 
 # ------------------------------------------------------------ the home page --
