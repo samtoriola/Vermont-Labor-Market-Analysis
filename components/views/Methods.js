@@ -70,7 +70,7 @@ export default function Methods({ lw }) {
             {
               cells: [
                 'ACS (IPUMS)',
-                'County attainment and median income, on the Regions map',
+                'County attainment and median income (the earlier county Regions map, not currently shown)',
                 '5-year 2016–2020',
                 '“County survey data”',
               ],
@@ -78,7 +78,7 @@ export default function Methods({ lw }) {
             {
               cells: [
                 'IPEDS',
-                'CCV and Vermont State University completions',
+                'CCV and Vermont State University completions; every Vermont institution’s completions on the Regions area map',
                 '2024',
                 '“Federal completions data”',
               ],
@@ -250,20 +250,20 @@ export default function Methods({ lw }) {
             },
             {
               cells: [
-                'Regions · County map',
-                'County attainment, median income and the local cost floor',
-                'ACS 5-year · MIT by county · simplified county outlines',
-                'sow.json, counties.json, vt-map.json',
-                '13_regions_county_map.csv',
+                'Regions · Area map',
+                'Jobs, change since 2021, average pay, job postings and completions for the 13 labor market areas, at each credential level; the largest occupations and colleges in each',
+                'Lightcast Core LMI by census tract · Strada autocoded job postings 2025 · IPEDS 2024 · Census 2023 town boundaries · Vermont Department of Labor 2015 labor market areas',
+                'areas.json, areas-map.json',
+                '16_regions_labor_market_areas.csv',
               ],
             },
             {
               cells: [
-                'Regions · Counties compared',
-                'County jobs, median pay, change since 2021, and what each county is concentrated in',
-                'Lightcast Core LMI county slice',
-                'counties.json',
-                '11_regions_counties.csv',
+                'Regions · Areas compared',
+                'The same figures, one measure at a time across the 13 areas',
+                'As the area map',
+                'areas.json',
+                '16_regions_labor_market_areas.csv',
               ],
             },
           ]}
@@ -275,7 +275,11 @@ export default function Methods({ lw }) {
           items={[
             [
               'Jobs vs workers',
-              'Every chart that ranks or compares work counts jobs and what a job asks for at entry. The credential a job asks for is not the credential the person in it holds, and nothing here measures the second — the section that did is not currently in the dashboard. Where the Census surveys do appear, on the Regions map and the home page, they count people, and no chart puts a jobs figure and a people figure on the same scale.',
+              'Every chart that ranks or compares work counts jobs and what a job asks for at entry. The credential a job asks for is not the credential the person in it holds, and nothing here measures the second — the section that did is not currently in the dashboard. Where the Census surveys do appear, on the home page, they count people, and no chart puts a jobs figure and a people figure on the same scale.',
+            ],
+            [
+              'Labor market areas',
+              'The Regions tab’s 13 areas are the Vermont Department of Labor’s 2015 labor market areas, built from towns, with the eight smallest merged into a bordering area: the unassigned islands into Burlington–South Burlington; Northfield–Waitsfield into Barre–Montpelier; Randolph, Woodstock and Newbury into White River Junction; Littleton into St. Johnsbury; Colebrook into Derby; North Adams into Bennington. Nothing is shared out from a county. Jobs are the sum of each area’s census tracts in Core LMI (classes 1+2, as everywhere else); the tracts add up exactly to the county figures, 17 rural tracts that cross an area edge are counted where most of their land is, and jobs Core LMI places in no county are in the state total only. Pay is Core LMI average earnings, each occupation at its county figure, weighted by the area’s own jobs — an average, not the midpoint used elsewhere. Postings are Strada’s autocoded postings for 2025, matched to the area by town; fully remote postings and postings with no city are in the state total only. Completions are IPEDS 2024 at each institution’s IPEDS address, so Vermont State University counts in White River Junction and CCV in Barre–Montpelier, wherever their campuses are. The credential filter puts jobs and postings at the entry credential the occupation typically asks for, and completions at their award level.',
             ],
             [
               'Openings',

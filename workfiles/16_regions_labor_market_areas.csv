@@ -1,0 +1,80 @@
+﻿"# Regions / Area map and Areas compared. Jobs are Core LMI occupation employment summed over each area's census tracts, classes 1+2; 9131 jobs Core LMI places in no county are in the state total (326610) and in no area. average_pay is Core LMI average earnings x 2,080, weighted by the area's jobs, each occupation at its county figure. Postings are Strada autocoded postings for 2025 matched by town; 13550 fully remote and 7307 with no city are in no area. Completions are IPEDS 2024, first major, at the institution's IPEDS address. A credential row counts jobs and postings at the occupation's typical entry credential and completions at their award level; jobs_in_those_tracts are counted whole in this area."
+area,credential,jobs,jobs_2021,change_pct,average_pay,postings_2025,postings_per_100_jobs,completions_2024,residents_2020,towns,includes_2015_areas,tracts_crossing_the_edge,jobs_in_those_tracts
+Burlington–South Burlington,All credentials,129596.0,122727.0,5.6,73188,41923.0,32.3,5051.0,223044.0,37,the unassigned islands,1,1548.0
+Burlington–South Burlington,No formal credential,27664.0,25569.0,8.2,43782,7947.0,28.7,0.0,223044.0,37,the unassigned islands,1,1548.0
+Burlington–South Burlington,High school,41124.0,40150.0,2.4,58436,12558.0,30.5,0.0,223044.0,37,the unassigned islands,1,1548.0
+Burlington–South Burlington,Sub-baccalaureate,14990.0,14815.0,1.2,62072,6358.0,42.4,402.0,223044.0,37,the unassigned islands,1,1548.0
+Burlington–South Burlington,Bachelor's,35283.0,32197.0,9.6,101936,10535.0,29.9,3509.0,223044.0,37,the unassigned islands,1,1548.0
+Burlington–South Burlington,Graduate / professional,9947.0,9270.0,7.3,131577,3023.0,30.4,1140.0,223044.0,37,the unassigned islands,1,1548.0
+Barre–Montpelier,All credentials,28842.0,27376.0,5.4,70523,24190.0,83.9,1786.0,56547.0,19,Northfield–Waitsfield,1,1035.0
+Barre–Montpelier,No formal credential,5970.0,5448.0,9.6,43066,1792.0,30.0,0.0,56547.0,19,Northfield–Waitsfield,1,1035.0
+Barre–Montpelier,High school,9582.0,9584.0,-0.0,57835,5010.0,52.3,0.0,56547.0,19,Northfield–Waitsfield,1,1035.0
+Barre–Montpelier,Sub-baccalaureate,3074.0,3119.0,-1.4,58988,2273.0,73.9,655.0,56547.0,19,Northfield–Waitsfield,1,1035.0
+Barre–Montpelier,Bachelor's,8317.0,7422.0,12.1,96328,12829.0,154.3,700.0,56547.0,19,Northfield–Waitsfield,1,1035.0
+Barre–Montpelier,Graduate / professional,1792.0,1663.0,7.8,130448,1757.0,98.0,431.0,56547.0,19,Northfield–Waitsfield,1,1035.0
+White River Junction,All credentials,27462.0,26275.0,4.5,67981,8438.0,30.7,1629.0,66308.0,36,Randolph; Newbury; Woodstock,4,4166.0
+White River Junction,No formal credential,5941.0,5565.0,6.8,42942,1894.0,31.9,0.0,66308.0,36,Randolph; Newbury; Woodstock,4,4166.0
+White River Junction,High school,8893.0,8794.0,1.1,56009,2366.0,26.6,0.0,66308.0,36,Randolph; Newbury; Woodstock,4,4166.0
+White River Junction,Sub-baccalaureate,3082.0,3110.0,-0.9,56313,938.0,30.4,493.0,66308.0,36,Randolph; Newbury; Woodstock,4,4166.0
+White River Junction,Bachelor's,7410.0,6721.0,10.3,93210,1852.0,25.0,706.0,66308.0,36,Randolph; Newbury; Woodstock,4,4166.0
+White River Junction,Graduate / professional,2014.0,1924.0,4.7,120460,910.0,45.2,430.0,66308.0,36,Randolph; Newbury; Woodstock,4,4166.0
+Brattleboro,All credentials,20661.0,18768.0,10.1,63866,6866.0,33.2,191.0,44381.0,23,,1,683.0
+Brattleboro,No formal credential,5056.0,4366.0,15.8,42865,1404.0,27.8,0.0,44381.0,23,,1,683.0
+Brattleboro,High school,6963.0,6690.0,4.1,54706,1837.0,26.4,0.0,44381.0,23,,1,683.0
+Brattleboro,Sub-baccalaureate,2554.0,2421.0,5.5,56641,1048.0,41.0,57.0,44381.0,23,,1,683.0
+Brattleboro,Bachelor's,4846.0,4180.0,15.9,91835,1584.0,32.7,59.0,44381.0,23,,1,683.0
+Brattleboro,Graduate / professional,1144.0,986.0,16.0,111040,668.0,58.4,75.0,44381.0,23,,1,683.0
+Rutland,All credentials,20493.0,20041.0,2.3,63302,9574.0,46.7,0.0,40940.0,14,,3,2695.0
+Rutland,No formal credential,5501.0,5148.0,6.9,40320,1500.0,27.3,0.0,40940.0,14,,3,2695.0
+Rutland,High school,6604.0,6918.0,-4.5,53438,2454.0,37.2,0.0,40940.0,14,,3,2695.0
+Rutland,Sub-baccalaureate,2519.0,2466.0,2.1,57136,1676.0,66.5,0.0,40940.0,14,,3,2695.0
+Rutland,Bachelor's,4799.0,4387.0,9.4,93480,2492.0,51.9,0.0,40940.0,14,,3,2695.0
+Rutland,Graduate / professional,942.0,954.0,-1.3,130413,1211.0,128.6,0.0,40940.0,14,,3,2695.0
+Morristown–Waterbury,All credentials,19117.0,17565.0,8.8,65244,5571.0,29.1,25.0,33401.0,14,,2,2289.0
+Morristown–Waterbury,No formal credential,5596.0,4865.0,15.0,43807,1276.0,22.8,0.0,33401.0,14,,2,2289.0
+Morristown–Waterbury,High school,6120.0,5909.0,3.6,57468,1592.0,26.0,0.0,33401.0,14,,2,2289.0
+Morristown–Waterbury,Sub-baccalaureate,2061.0,1990.0,3.6,57575,564.0,27.4,2.0,33401.0,14,,2,2289.0
+Morristown–Waterbury,Bachelor's,4360.0,3793.0,14.9,96525,1279.0,29.3,23.0,33401.0,14,,2,2289.0
+Morristown–Waterbury,Graduate / professional,852.0,843.0,1.1,121440,468.0,54.9,0.0,33401.0,14,,2,2289.0
+Middlebury,All credentials,16589.0,15378.0,7.9,68034,4803.0,29.0,885.0,34965.0,21,,1,916.0
+Middlebury,No formal credential,3724.0,3429.0,8.6,41276,1030.0,27.7,0.0,34965.0,21,,1,916.0
+Middlebury,High school,5123.0,4947.0,3.6,54306,1112.0,21.7,0.0,34965.0,21,,1,916.0
+Middlebury,Sub-baccalaureate,1770.0,1692.0,4.6,56067,868.0,49.0,0.0,34965.0,21,,1,916.0
+Middlebury,Bachelor's,3945.0,3486.0,13.2,91825,1253.0,31.8,727.0,34965.0,21,,1,916.0
+Middlebury,Graduate / professional,1996.0,1786.0,11.8,117028,288.0,14.4,158.0,34965.0,21,,1,916.0
+St. Johnsbury,All credentials,10605.0,9660.0,9.8,63253,4505.0,42.5,0.0,29965.0,23,Littleton,0,0.0
+St. Johnsbury,No formal credential,2280.0,2079.0,9.7,39467,604.0,26.5,0.0,29965.0,23,Littleton,0,0.0
+St. Johnsbury,High school,3474.0,3229.0,7.6,53255,1225.0,35.3,0.0,29965.0,23,Littleton,0,0.0
+St. Johnsbury,Sub-baccalaureate,1338.0,1270.0,5.4,54935,576.0,43.0,0.0,29965.0,23,Littleton,0,0.0
+St. Johnsbury,Bachelor's,2800.0,2418.0,15.8,87752,1338.0,47.8,0.0,29965.0,23,Littleton,0,0.0
+St. Johnsbury,Graduate / professional,633.0,564.0,12.2,114251,540.0,85.3,0.0,29965.0,23,Littleton,0,0.0
+Bennington,All credentials,10542.0,10047.0,4.9,67461,4113.0,39.0,169.0,23410.0,6,North Adams,1,530.0
+Bennington,No formal credential,2154.0,2071.0,4.0,43094,653.0,30.3,0.0,23410.0,6,North Adams,1,530.0
+Bennington,High school,3155.0,3227.0,-2.2,53185,1064.0,33.7,0.0,23410.0,6,North Adams,1,530.0
+Bennington,Sub-baccalaureate,1463.0,1395.0,4.9,55555,617.0,42.2,0.0,23410.0,6,North Adams,1,530.0
+Bennington,Bachelor's,2866.0,2513.0,14.0,91051,898.0,31.3,128.0,23410.0,6,North Adams,1,530.0
+Bennington,Graduate / professional,825.0,740.0,11.5,126147,650.0,78.8,41.0,23410.0,6,North Adams,1,530.0
+Manchester,All credentials,10129.0,9493.0,6.7,61639,2921.0,28.8,0.0,23796.0,18,,1,284.0
+Manchester,No formal credential,3343.0,2955.0,13.1,42842,1060.0,31.7,0.0,23796.0,18,,1,284.0
+Manchester,High school,3475.0,3523.0,-1.4,55143,1044.0,30.0,0.0,23796.0,18,,1,284.0
+Manchester,Sub-baccalaureate,923.0,904.0,2.1,56219,229.0,24.8,0.0,23796.0,18,,1,284.0
+Manchester,Bachelor's,2027.0,1771.0,14.5,97416,341.0,16.8,0.0,23796.0,18,,1,284.0
+Manchester,Graduate / professional,360.0,338.0,6.5,111412,124.0,34.4,0.0,23796.0,18,,1,284.0
+Derby,All credentials,9157.0,8954.0,2.3,60465,3407.0,37.2,0.0,26920.0,27,Colebrook,1,347.0
+Derby,No formal credential,2562.0,2426.0,5.6,40560,529.0,20.6,0.0,26920.0,27,Colebrook,1,347.0
+Derby,High school,3011.0,3211.0,-6.2,53455,887.0,29.5,0.0,26920.0,27,Colebrook,1,347.0
+Derby,Sub-baccalaureate,1065.0,1037.0,2.7,54331,433.0,40.7,0.0,26920.0,27,Colebrook,1,347.0
+Derby,Bachelor's,2081.0,1820.0,14.3,87671,1038.0,49.9,0.0,26920.0,27,Colebrook,1,347.0
+Derby,Graduate / professional,420.0,437.0,-3.9,113183,359.0,85.5,0.0,26920.0,27,Colebrook,1,347.0
+Springfield,All credentials,8860.0,8556.0,3.6,64148,2369.0,26.7,0.0,21279.0,9,,1,846.0
+Springfield,No formal credential,2534.0,2483.0,2.1,44745,414.0,16.3,0.0,21279.0,9,,1,846.0
+Springfield,High school,2953.0,3033.0,-2.6,57071,693.0,23.5,0.0,21279.0,9,,1,846.0
+Springfield,Sub-baccalaureate,984.0,947.0,3.9,55899,357.0,36.3,0.0,21279.0,9,,1,846.0
+Springfield,Bachelor's,2009.0,1736.0,15.7,94126,540.0,26.9,0.0,21279.0,9,,1,846.0
+Springfield,Graduate / professional,335.0,294.0,13.9,118793,226.0,67.5,0.0,21279.0,9,,1,846.0
+Highgate,All credentials,5427.0,5523.0,-1.7,60608,879.0,16.2,0.0,18121.0,9,,0,0.0
+Highgate,No formal credential,1672.0,1689.0,-1.0,40463,226.0,13.5,0.0,18121.0,9,,0,0.0
+Highgate,High school,1691.0,1809.0,-6.5,56636,297.0,17.6,0.0,18121.0,9,,0,0.0
+Highgate,Sub-baccalaureate,635.0,599.0,6.0,54759,78.0,12.3,0.0,18121.0,9,,0,0.0
+Highgate,Bachelor's,1196.0,1203.0,-0.6,89790,154.0,12.9,0.0,18121.0,9,,0,0.0
+Highgate,Graduate / professional,209.0,196.0,6.6,105567,57.0,27.3,0.0,18121.0,9,,0,0.0

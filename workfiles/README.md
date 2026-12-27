@@ -38,6 +38,7 @@ Nothing in the app reads these files.
 | `13_top_jobs.csv` | Opportunities / Top jobs | 68 rows |
 | `14_home_tiles.csv` | Home | 4 rows |
 | `15_labor_force_cps.csv` | Home / Employed Vermonters | 14 rows |
+| `16_regions_labor_market_areas.csv` | Regions / Area map and Areas compared | 78 rows |
 
 ## How to check a figure by hand
 

@@ -462,6 +462,35 @@ write(
     "floor rather than as any one worker's position.",
 )
 
+# ------------------------------------------- Regions / labor market areas ----
+AR = D("areas.json")
+rows = []
+for a in AR["areas"]:
+    for tier in ["all"] + AR["tiers"]:
+        t = a["t"][tier]
+        comp = sum(s["c"] for s in t["sites"])
+        rows.append([a["n"], "All credentials" if tier == "all" else tier, n1(t["emp"]), n1(t["emp21"]),
+                     n1((t["emp"] - t["emp21"]) / t["emp21"] * 100) if t["emp21"] else "",
+                     t["pay"] or "", n1(t["post"]), n1(t["post"] / t["emp"] * 100) if t["emp"] else "",
+                     n1(comp), n1(a["pop"]), a["towns"], "; ".join(a["parts"]),
+                     a["split"]["n"], n1(a["split"]["j"])])
+S_ = AR["state"]
+write(
+    "16_regions_labor_market_areas.csv",
+    ["area", "credential", "jobs", "jobs_2021", "change_pct", "average_pay", "postings_2025",
+     "postings_per_100_jobs", "completions_2024", "residents_2020", "towns", "includes_2015_areas",
+     "tracts_crossing_the_edge", "jobs_in_those_tracts"],
+    rows,
+    "Regions / Area map and Areas compared. Jobs are Core LMI occupation employment summed over each area's "
+    "census tracts, classes 1+2; %d jobs Core LMI places in no county are in the state total (%d) and in no "
+    "area. average_pay is Core LMI average earnings x 2,080, weighted by the area's jobs, each occupation at "
+    "its county figure. Postings are Strada autocoded postings for 2025 matched by town; %d fully remote and "
+    "%d with no city are in no area. Completions are IPEDS 2024, first major, at the institution's IPEDS "
+    "address. A credential row counts jobs and postings at the occupation's typical entry credential and "
+    "completions at their award level; jobs_in_those_tracts are counted whole in this area."
+    % (S_["unplaced"], S_["emp"], S_["postRemote"], S_["postNoCity"]),
+)
+
 # ------------------------------------------------------------ the home page --
 # One row per tile, carrying what the tile's hover card says: the four headline
 # figures come from four sources and two universes -- jobs and people -- which do
