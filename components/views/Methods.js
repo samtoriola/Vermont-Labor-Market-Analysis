@@ -9,8 +9,8 @@ const GROUPJ = LC.families.reduce((s, f) => s + f.jobs, 0);
 
 /**
  * Methods, kept short: where the data comes from, what the key terms mean, the
- * few rules a reader needs, and a register of which source and workfile sits
- * behind each section. scripts/verify_app.py checks the register has a row per
+ * few rules a reader needs, and a register of which source sits behind each
+ * section. scripts/verify_app.py checks the register has a row per
  * section, and scripts/check_methods_cover.py checks the definitions that hidden
  * sub-tabs used to carry are still here.
  */
@@ -109,31 +109,28 @@ export default function Methods({ lw }) {
         />
       </Panel>
 
-      <Panel
-        title="Which source each section uses"
-        cap="Each workfile in workfiles/ reproduces a section’s figures step by step. Start at 00_headline_figures.csv."
-      >
+      <Panel title="Which source each section uses">
         <Table
-          cols={['Section', 'Source', 'Workfile']}
-          text={[1, 2]}
+          cols={['Section', 'Source']}
+          text={[1]}
           rows={[
-            { cells: ['Home', 'Lightcast occupations · Census household survey · IPEDS', '14_home_tiles.csv'] },
-            { cells: ['Overview', 'Lightcast occupations · MIT', '02_overview_and_wage_by_group.csv'] },
-            { cells: ['Employment · Industry sectors', 'Lightcast industries', '06_employment_sectors.csv'] },
-            { cells: ['Employment · Occupation', 'Lightcast occupations · BLS', '07_employment_occupation_groups.csv'] },
-            { cells: ['Wage quality · Wage benchmark', 'Lightcast occupations · MIT', '02_overview_and_wage_by_group.csv'] },
-            { cells: ['Wage quality · County living wage', 'Lightcast by county · MIT by county', '05_wage_county_floor.csv'] },
-            { cells: ['Demand & growth · General demand', 'Lightcast job postings', '12_demand_what_postings_ask.csv'] },
-            { cells: ['Demand & growth · Hiring and growth', 'Lightcast occupations and postings', '01_occupations_master.csv'] },
-            { cells: ['Pathways · By credential level', 'Lightcast occupations · MIT', '03_pathways_credential_ladder.csv'] },
-            { cells: ['Pathways · Which credentials pay', 'Lightcast occupations and openings · MIT', '04_pathways_openings_by_credential.csv'] },
-            { cells: ['Opportunities · Highest scoring', 'Lightcast occupations', '08_opportunity_scores.csv'] },
-            { cells: ['Opportunities · Top jobs', 'Lightcast projections', '13_top_jobs.csv'] },
-            { cells: ['VSCS alignment · Production by award', 'IPEDS', '10_vscs_production.csv'] },
-            { cells: ['VSCS alignment · Mock 1', 'IPEDS · CIP-to-SOC crosswalk · Lightcast openings', '—'] },
-            { cells: ['VSCS alignment · Mock 2', 'Lightcast openings · Lightcast worker profiles (where VSCS-educated people work now)', '—'] },
-            { cells: ['Regions · Area map', 'Lightcast by census tract · Strada autocoded postings · IPEDS · Census · Department of Labor areas', '16_regions_labor_market_areas.csv'] },
-            { cells: ['Regions · Areas compared', 'As the area map', '16_regions_labor_market_areas.csv'] },
+            { cells: ['Home', 'Lightcast occupations · Census household survey · IPEDS'] },
+            { cells: ['Overview', 'Lightcast occupations · MIT'] },
+            { cells: ['Employment · Industry sectors', 'Lightcast industries'] },
+            { cells: ['Employment · Occupation', 'Lightcast occupations · BLS'] },
+            { cells: ['Wage quality · Wage benchmark', 'Lightcast occupations · MIT'] },
+            { cells: ['Wage quality · County living wage', 'Lightcast by county · MIT by county'] },
+            { cells: ['Demand & growth · General demand', 'Lightcast job postings'] },
+            { cells: ['Demand & growth · Hiring and growth', 'Lightcast occupations and postings'] },
+            { cells: ['Pathways · By credential level', 'Lightcast occupations · MIT'] },
+            { cells: ['Pathways · Which credentials pay', 'Lightcast occupations and openings · MIT'] },
+            { cells: ['Opportunities · Highest scoring', 'Lightcast occupations'] },
+            { cells: ['Opportunities · Top jobs', 'Lightcast projections'] },
+            { cells: ['VSCS alignment · Production by award', 'IPEDS'] },
+            { cells: ['VSCS alignment · Mock 1', 'IPEDS · CIP-to-SOC crosswalk · Lightcast openings'] },
+            { cells: ['VSCS alignment · Mock 2', 'Lightcast openings · Lightcast worker profiles (where VSCS-educated people work now)'] },
+            { cells: ['Regions · Area map', 'Lightcast by census tract · Strada autocoded postings · IPEDS · Census · Department of Labor areas'] },
+            { cells: ['Regions · Areas compared', 'As the area map'] },
           ]}
         />
       </Panel>
