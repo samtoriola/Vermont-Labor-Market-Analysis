@@ -3020,6 +3020,8 @@ thead th[aria-sort='descending'] .sortmark {
 .lma13 .lm-src { margin-top: 32px; }
 .lma13 .lm-src p { max-width: 78ch; }
 .lma13 .lm-src summary { cursor: pointer; }
+.lma13 .lm-srcnote { margin-top: 32px; max-width: 110ch; line-height: 1.5; }
+.lma13 .lm-srcnote + .lm-src { margin-top: 10px; }
 @media (max-width: 860px) {
   .lma13 .lm-grid { grid-template-columns: minmax(0, 1fr); }
   .lma13 .lm-map { max-height: 72vh; }

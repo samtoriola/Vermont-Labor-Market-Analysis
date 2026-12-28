@@ -270,6 +270,13 @@ function Align({ sel, cr }) {
 
 function Sources() {
   return (
+    <>
+    <p className="srcline lm-srcnote">
+      Sources: Lightcast CoreLMI, 2021 and 2025, wage and salary jobs and average hourly earnings, summed from census tracts · Strada autocoded job
+      postings, 2025 · IPEDS completions, 2024 · Census 2020 population and 2023 town boundaries · Vermont Department of Labor 2015 labor market
+      areas, with the eight smallest merged into a neighbour. Credential levels use the occupation’s typical entry education (BLS) and the IPEDS
+      award level. No figure on this page is estimated.
+    </p>
     <details className="lm-src">
       <summary className="lm-note">Where the figures come from</summary>
       <div className="lm-note" style={{ marginTop: 10 }}>
@@ -312,6 +319,7 @@ function Sources() {
         </p>
       </div>
     </details>
+    </>
   );
 }
 
