@@ -2567,6 +2567,21 @@ thead th[aria-sort='descending'] .sortmark {
 
 .rfoot b { color: var(--ink-2); }
 
+.rsrclist { display: grid; gap: 4px 30px; }
+@media (min-width: 760px) { .rsrclist { grid-template-columns: 1fr 1.3fr; } }
+.rsrclist .rfh {
+  font-size: var(--t-xs);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.rsrclist ul { margin: 0; padding-left: 16px; }
+.rsrclist li { font-size: var(--t-xs); color: var(--ink-3); line-height: 1.5; margin: 0 0 3px; }
+.rsrclist b { color: var(--ink-2); font-weight: 600; }
+.rslide .rsrclist li, .rslide .rsrclist .rfh { font-size: 1.2cqw; }
+
 /* ---------- the deck ---------- */
 
 .rdeck { max-width: 960px; }
@@ -2865,6 +2880,7 @@ thead th[aria-sort='descending'] .sortmark {
 
   .rfoot { margin-top: 6pt; padding-top: 5pt; }
   .rfoot p { font-size: 5pt; line-height: 1.4; margin-bottom: 1.5pt; }
+  .rsrclist li, .rsrclist .rfh { font-size: 5pt; line-height: 1.4; margin-bottom: 1pt; }
 
   /* Only the slide on screen is measured, so a scale left on one of them would
      print at that size while the rest print full size. */

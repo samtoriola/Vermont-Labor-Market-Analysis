@@ -265,6 +265,34 @@ function Finding({ f, n }) {
   );
 }
 
+/** Sources and notes as short bullets, so a reader can scan them. */
+function SourceList({ notes = true }) {
+  return (
+    <div className="rsrclist">
+      <div>
+        <p className="rfh">Sources</p>
+        <ul>
+          {SOURCES.map(([k, v]) => (
+            <li key={k}>
+              <b>{k}:</b> {v}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {notes ? (
+      <div>
+        <p className="rfh">Notes</p>
+        <ul>
+          {CAVEATS.map((c, i) => (
+            <li key={i}>{c}</li>
+          ))}
+        </ul>
+      </div>
+      ) : null}
+    </div>
+  );
+}
+
 function Brief({ rep }) {
   return (
     <div className="rpage">
@@ -305,12 +333,7 @@ function Brief({ rep }) {
       </div>
 
       <div className="rfoot">
-        <p>
-          <b>Sources.</b> {SOURCES}
-        </p>
-        {CAVEATS.map((c, i) => (
-          <p key={i}>{c}</p>
-        ))}
+        <SourceList />
       </div>
     </div>
   );
@@ -434,7 +457,7 @@ function Slides({ rep }) {
             ))}
           </div>
         </div>
-        <div className="rsrc">{SOURCES}</div>
+        <div className="rsrc"><SourceList notes={false} /></div>
       </>
     )
   );
