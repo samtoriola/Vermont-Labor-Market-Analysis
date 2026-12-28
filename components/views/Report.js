@@ -1,3 +1,5 @@
+'use client';
+
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HowTo, LwPicker, Panel } from '../ui';
 import { FORMATS, SCOPE_KINDS, CAVEATS, SOURCES, buildReport, scopeOptions } from '@/lib/report';
@@ -112,8 +114,8 @@ const SLIDE_ROWS = 5;
 // finding and every "so what", and trims the evidence under them -- the rows
 // and bars past the first few -- rather than dropping findings. The tabs hold
 // the rest, and every trimmed figure says so on its own source line.
-const BRIEF_ROWS = 3;
-const BRIEF_BARS = 4;
+const BRIEF_ROWS = 4;
+const BRIEF_BARS = 6;
 // Four columns is what a half-width track holds. The columns are ordered with
 // the label first and the measure the headline names next, so the ones that
 // fall off the end are the supporting ones.
@@ -269,11 +271,9 @@ function Brief({ rep }) {
       <div className="rhead">
         <div className="rkick">
           <span>{rep.title}</span>
-          <span>
-            {'Benchmark: ' + rep.benchmark + ' — ' + money(rep.floor) + '/yr'}
-          </span>
+          <span>{rep.usesBenchmark ? 'Benchmark: ' + rep.benchmark + ' — ' + money(rep.floor) + '/yr' : rep.sub}</span>
         </div>
-        <h3>{rep.title + ': what the figures show'}</h3>
+        <h3>{rep.title + ': key takeaways'}</h3>
         <p className="rstand">{rep.standfirst}</p>
       </div>
 
@@ -288,6 +288,16 @@ function Brief({ rep }) {
         </div>
       ) : null}
 
+      <ol className="rtakes">
+        {rep.takeaways.map((t, i) => (
+          <li key={i}>
+            <span className="rn">{String(i + 1).padStart(2, '0')}</span>
+            <span>{t}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div className="rev">The evidence</div>
       <div className="rfnds">
         {rep.findings.map((f, i) => (
           <Finding key={f.id} f={f} n={i + 1} />
@@ -359,10 +369,18 @@ function Slides({ rep }) {
       0,
       <>
         <div className="rsk">Vermont Labor Market Overview</div>
-        <h3>{rep.title}</h3>
-        <p className="rthesis">{rep.standfirst}</p>
+        <h3>{rep.title + ': key takeaways'}</h3>
+        <ol className="rtakes rtakes-slide">
+          {rep.takeaways.map((t, i) => (
+            <li key={i}>
+              <span className="rn">{String(i + 1).padStart(2, '0')}</span>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ol>
         <div className="rmeta">
-          {rep.sub} · Benchmark: {rep.benchmark} at {money(rep.floor)} a year
+          {rep.sub}
+          {rep.usesBenchmark ? ' · Benchmark: ' + rep.benchmark + ' at ' + money(rep.floor) + ' a year' : ''}
           <br />
           Vermont State Colleges System &amp; Strada Education Foundation
         </div>
@@ -376,8 +394,8 @@ function Slides({ rep }) {
       slide(
         i + 1,
         <>
-          <div className="rsk">{'Finding ' + String(i + 1).padStart(2, '0')}</div>
-          <h3>{f.head}</h3>
+          <div className="rsk">{'Takeaway ' + String(i + 1).padStart(2, '0') + ' · ' + f.head}</div>
+          <h3>{f.take || f.head}</h3>
           <div className="rbody">
             {/* i is the finding's index; this is slide i + 1, because the
                 title slide is 0. Attaching the ref on `i === at` put it on a
@@ -471,9 +489,9 @@ export default function Report({ lw, setLw }) {
   return (
     <>
       <HowTo>
-        A report built for someone who will not open this dashboard. Pick what it covers and which
-        household it measures pay against; every figure comes from the same data the other tabs
-        show, and the figures are worked out when you choose, not written in advance. Print it, or
+        A short report for someone who will not open this dashboard. It leads with the takeaways,
+        each carried by its numbers, and follows with the evidence for each one. Pick what it
+        covers; every figure is worked out from the same data the other tabs show. Print it, or
         save it as a PDF, with the button below.
       </HowTo>
 
@@ -500,7 +518,7 @@ export default function Report({ lw, setLw }) {
             </label>
           </div>
         ) : null}
-        <LwPicker value={lw} onChange={setLw} />
+        {rep.usesBenchmark ? <LwPicker value={lw} onChange={setLw} /> : null}
         <div className="rptgo">
           <button
             type="button"
@@ -512,7 +530,7 @@ export default function Report({ lw, setLw }) {
             Print or save as PDF
           </button>
           <span className="ctrlnote">
-            {rep.findings.length + ' findings · ' + (fmtId === 'brief' ? 'one page' : rep.findings.length + 2 + ' slides')}
+            {rep.findings.length + ' takeaways · ' + (fmtId === 'brief' ? 'one page' : rep.findings.length + 2 + ' slides')}
           </span>
         </div>
       </div>
@@ -521,22 +539,15 @@ export default function Report({ lw, setLw }) {
         title={'Report preview — ' + rep.title}
         cap={
           fmtId === 'brief'
-            ? 'What you see here is what prints, caveats included, so nothing reaches a reader ' +
-              'that you have not read first. It is held to a single page: every finding and ' +
-              'every reading is here, and the evidence under them is trimmed to the first few ' +
-              'rows, with each trimmed figure saying so. The deck carries the explanatory ' +
-              'sentences and more of the rows.'
-            : 'What you see here is what prints, caveats included. One slide per finding, and ' +
-              'a closing slide carrying the rules the figures rest on.'
+            ? 'What you see here is what prints. The takeaways come first; the numbered evidence ' +
+              'under them backs each one.'
+            : 'What you see here is what prints. The opening slide lists the takeaways, then one ' +
+              'slide per takeaway with its evidence.'
         }
         src={
-          'Benchmark ' +
-          rep.benchmark +
-          ' · $' +
-          LC.livingWage[rep.benchmark].toFixed(2) +
-          '/hr at ' +
-          fmt(LC.hours) +
-          ' hours'
+          rep.usesBenchmark
+            ? 'Benchmark ' + rep.benchmark + ' · $' + LC.livingWage[rep.benchmark].toFixed(2) + '/hr at ' + fmt(LC.hours) + ' hours'
+            : null
         }
       >
         <div className={fmtId === 'brief' ? 'rpt rpt-brief' : 'rpt rpt-slides'} id="rpt-out">

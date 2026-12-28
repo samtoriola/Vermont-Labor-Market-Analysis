@@ -2488,6 +2488,36 @@ thead th[aria-sort='descending'] .sortmark {
 
 .rcell { background: var(--panel); padding: 12px 12px 13px; }
 
+/* The takeaways: one sentence per finding, numbered to match the evidence. */
+.rtakes {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 14px 16px 6px;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+.rtakes li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 4px;
+  margin: 0 0 9px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 92ch;
+}
+.rtakes li .rn { margin-right: 0; }
+.rev {
+  margin: 20px 0 0;
+  font-size: var(--t-xs);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 700;
+}
+.rslide .rtakes-slide { margin-top: 2cqw; padding: 1.4cqw 1.8cqw 0.6cqw; }
+.rslide .rtakes-slide li { font-size: 1.55cqw; grid-template-columns: 3cqw 1fr; margin-bottom: 0.9cqw; }
+
 .rfnds { display: grid; gap: 0 30px; }
 
 @media (min-width: 900px) {
