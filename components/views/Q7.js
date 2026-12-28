@@ -270,56 +270,10 @@ function Align({ sel, cr }) {
 
 function Sources() {
   return (
-    <>
     <p className="srcline lm-srcnote">
-      Sources: Lightcast CoreLMI, 2021 and 2025, wage and salary jobs and average hourly earnings, summed from census tracts · Strada autocoded job
-      postings, 2025 · IPEDS completions, 2024 · Census 2020 population and 2023 town boundaries · Vermont Department of Labor 2015 labor market
-      areas, with the eight smallest merged into a neighbour. Credential levels use the occupation’s typical entry education (BLS) and the IPEDS
-      award level. No figure on this page is estimated.
+      Sources: Lightcast CoreLMI, 2025 · Strada job postings, 2025 · IPEDS completions, 2024 · U.S. Census Bureau · Vermont Department of Labor
+      labor market areas, 2015. Details are on the Methods page.
     </p>
-    <details className="lm-src">
-      <summary className="lm-note">Where the figures come from</summary>
-      <div className="lm-note" style={{ marginTop: 10 }}>
-        <p>
-          <b>Areas.</b> Vermont Department of Labor 2015 labor market areas, built from Census 2023 town boundaries. Merged for reporting: the
-          unassigned islands into Burlington–South Burlington; Northfield–Waitsfield into Barre–Montpelier; Randolph, Woodstock and Newbury into
-          White River Junction; Littleton into St. Johnsbury; Colebrook into Derby; North Adams into Bennington.
-        </p>
-        <p>
-          <b>Jobs.</b> Lightcast CoreLMI (<code>corelmi_us_v3_dat_occ</code>), 2021 and 2025, classes 1+2 (wage and salary jobs), summed from Vermont’s census tracts; tracts add up
-          exactly to CoreLMI’s county totals. {D.splitN} rural tracts ({f0(D.splitJ)} jobs) cross an area edge; each is counted whole in the area
-          holding most of its land. {f0(D.unplaced)} jobs that CoreLMI does not assign to a county are left out of every area but kept in the state
-          total.
-        </p>
-        <p>
-          <b>Job postings.</b> Strada’s autocoded postings (<code>sandbox.autocoded_coded_postings</code>), posted in 2025, with occupations from the
-          Strada autocoder (<code>strada_soc_2</code>). Each posting’s city is matched to its town; villages and post-office names such as
-          Morrisville or Bellows Falls go to the town they sit in. {f0(D.postRemote)} fully remote postings, which Lightcast mostly places in
-          Montpelier, and {f0(D.postUnplaced)} with no city are counted for Vermont but in no area.
-        </p>
-        <p>
-          <b>Average wage.</b> CoreLMI average hourly earnings by occupation, weighted by the area’s own jobs. CoreLMI gives each tract its county’s
-          earnings for an occupation, so the figure reflects an area’s mix of jobs, not pay differences within a county.
-        </p>
-        <p>
-          <b>Colleges.</b> IPEDS 2024 completions, first major, at each institution’s IPEDS location. Vermont State University and the Community
-          College of Vermont each report as one institution, so their campuses and centers are not counted where they sit. Programs are grouped by
-          two-digit CIP family as a stand-in for the dashboard’s CIP–SOC crosswalk.
-        </p>
-        <p>
-          <b>Credential filter.</b> Jobs and postings are counted by the typical education needed to enter the occupation (BLS, from CoreLMI{' '}
-          <code>dim_occid</code>): certificate covers postsecondary nondegree awards and some college; graduate covers master’s, doctoral and
-          professional degrees. Jobs needing a high school diploma or less appear only under All. Completions are counted by IPEDS award level:
-          certificate covers awards below an associate degree; graduate covers master’s, doctoral and post-baccalaureate certificates. Postings whose
-          autocoded occupation has no entry-education match count under All only.
-        </p>
-        <p>
-          <b>Not shown.</b> Median wages and hires: CoreLMI publishes these by county, not by tract, so they cannot be given for these areas without
-          estimating.
-        </p>
-      </div>
-    </details>
-    </>
   );
 }
 
