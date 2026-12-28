@@ -488,7 +488,7 @@ write(
      "postings_per_100_jobs", "completions_2024", "residents_2020", "towns", "includes_2015_areas",
      "tracts_crossing_the_edge", "jobs_in_those_tracts"],
     rows,
-    "Regions / Area map and Areas compared. Jobs are Core LMI occupation employment (class 1) summed over each "
+    "Regions / Area map and Areas compared. Jobs are Core LMI occupation employment (classes 1+2) summed over each "
     "area's census tracts; %d jobs Core LMI places in no county are in the state total (%d) and in no area. "
     "average_hourly_wage is Core LMI average hourly earnings, each occupation at its county figure, weighted by "
     "the area's jobs. Postings are Strada autocoded postings for 2025 matched by town; %d fully remote and %d "

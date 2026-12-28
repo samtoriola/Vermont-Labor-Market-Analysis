@@ -279,7 +279,7 @@ function Sources() {
           White River Junction; Littleton into St. Johnsbury; Colebrook into Derby; North Adams into Bennington.
         </p>
         <p>
-          <b>Jobs.</b> Lightcast CoreLMI (<code>corelmi_us_v3_dat_occ</code>), 2021 and 2025, summed from Vermont’s census tracts; tracts add up
+          <b>Jobs.</b> Lightcast CoreLMI (<code>corelmi_us_v3_dat_occ</code>), 2021 and 2025, classes 1+2 (wage and salary jobs), summed from Vermont’s census tracts; tracts add up
           exactly to CoreLMI’s county totals. {D.splitN} rural tracts ({f0(D.splitJ)} jobs) cross an area edge; each is counted whole in the area
           holding most of its land. {f0(D.unplaced)} jobs that CoreLMI does not assign to a county are left out of every area but kept in the state
           total.

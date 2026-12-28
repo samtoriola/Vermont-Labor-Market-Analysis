@@ -1,67 +1,67 @@
-﻿"# Regions / Area map and Areas compared. Jobs are Core LMI occupation employment (class 1) summed over each area's census tracts; 9104 jobs Core LMI places in no county are in the state total (308223) and in no area. average_hourly_wage is Core LMI average hourly earnings, each occupation at its county figure, weighted by the area's jobs. Postings are Strada autocoded postings for 2025 matched by town; 13550 fully remote and 7307 with no city are in no area. Completions are IPEDS 2024, first major, at the institution's IPEDS address. A credential row counts jobs and postings at the occupation's typical entry education and completions at their award level; jobs needing a high school diploma or less are in All only. jobs_in_those_tracts are counted whole in this area."
+﻿"# Regions / Area map and Areas compared. Jobs are Core LMI occupation employment (classes 1+2) summed over each area's census tracts; 9131 jobs Core LMI places in no county are in the state total (326611) and in no area. average_hourly_wage is Core LMI average hourly earnings, each occupation at its county figure, weighted by the area's jobs. Postings are Strada autocoded postings for 2025 matched by town; 13550 fully remote and 7307 with no city are in no area. Completions are IPEDS 2024, first major, at the institution's IPEDS address. A credential row counts jobs and postings at the occupation's typical entry education and completions at their award level; jobs needing a high school diploma or less are in All only. jobs_in_those_tracts are counted whole in this area."
 area,credential,jobs,jobs_2021,change_pct,average_hourly_wage,postings_2025,postings_per_100_jobs,completions_2024,residents_2020,towns,includes_2015_areas,tracts_crossing_the_edge,jobs_in_those_tracts
-Burlington-South Burlington,All,121445.0,115556.0,5.1,35.31,41923.0,34.5,5051.0,223044.0,37,unassigned islands,1,1460.0
-Burlington-South Burlington,Certificate,11292.0,11054.0,2.2,28.08,3978.0,35.2,369.0,223044.0,37,unassigned islands,1,1460.0
-Burlington-South Burlington,Associate,3032.0,3139.0,-3.4,36.26,2380.0,78.5,33.0,223044.0,37,unassigned islands,1,1460.0
-Burlington-South Burlington,Bachelor's,33537.0,30729.0,9.1,49.29,10535.0,31.4,3509.0,223044.0,37,unassigned islands,1,1460.0
-Burlington-South Burlington,Graduate,8740.0,8286.0,5.5,65.16,3023.0,34.6,1140.0,223044.0,37,unassigned islands,1,1460.0
-Barre-Montpelier,All,27391.0,25992.0,5.4,33.74,24190.0,88.3,1786.0,56547.0,19,Northfield-Waitsfield,1,984.0
-Barre-Montpelier,Certificate,2465.0,2485.0,-0.8,27.12,1318.0,53.5,166.0,56547.0,19,Northfield-Waitsfield,1,984.0
-Barre-Montpelier,Associate,494.0,516.0,-4.3,33.76,955.0,193.3,489.0,56547.0,19,Northfield-Waitsfield,1,984.0
-Barre-Montpelier,Bachelor's,7973.0,7098.0,12.3,46.27,12829.0,160.9,700.0,56547.0,19,Northfield-Waitsfield,1,984.0
-Barre-Montpelier,Graduate,1559.0,1485.0,5.0,63.2,1757.0,112.7,431.0,56547.0,19,Northfield-Waitsfield,1,984.0
-White River Junction,All,25129.0,24127.0,4.2,32.52,8438.0,33.6,1629.0,66308.0,36,Randolph; Newbury; Woodstock,4,3473.0
-White River Junction,Certificate,2335.0,2343.0,-0.3,25.59,585.0,25.1,177.0,66308.0,36,Randolph; Newbury; Woodstock,4,3473.0
-White River Junction,Associate,548.0,576.0,-4.9,32.62,353.0,64.4,316.0,66308.0,36,Randolph; Newbury; Woodstock,4,3473.0
-White River Junction,Bachelor's,6806.0,6198.0,9.8,44.95,1852.0,27.2,706.0,66308.0,36,Randolph; Newbury; Woodstock,4,3473.0
-White River Junction,Graduate,1679.0,1659.0,1.2,58.04,910.0,54.2,430.0,66308.0,36,Randolph; Newbury; Woodstock,4,3473.0
-Brattleboro,All,19756.0,17880.0,10.5,30.56,6866.0,34.8,191.0,44381.0,23,,1,674.0
-Brattleboro,Certificate,2122.0,1973.0,7.6,25.94,593.0,27.9,0.0,44381.0,23,,1,674.0
-Brattleboro,Associate,352.0,365.0,-3.6,34.12,455.0,129.3,57.0,44381.0,23,,1,674.0
-Brattleboro,Bachelor's,4667.0,4013.0,16.3,44.01,1584.0,33.9,59.0,44381.0,23,,1,674.0
-Brattleboro,Graduate,1049.0,891.0,17.7,52.7,668.0,63.7,75.0,44381.0,23,,1,674.0
-Rutland,All,19550.0,19080.0,2.5,30.37,9574.0,49.0,0.0,40940.0,14,,3,2622.0
-Rutland,Certificate,1984.0,1927.0,3.0,25.67,1096.0,55.2,0.0,40940.0,14,,3,2622.0
-Rutland,Associate,436.0,438.0,-0.5,35.36,580.0,133.0,0.0,40940.0,14,,3,2622.0
-Rutland,Bachelor's,4549.0,4172.0,9.0,45.18,2492.0,54.8,0.0,40940.0,14,,3,2622.0
-Rutland,Graduate,890.0,905.0,-1.7,63.37,1211.0,136.1,0.0,40940.0,14,,3,2622.0
-Morristown-Waterbury,All,18081.0,16603.0,8.9,31.5,5571.0,30.8,25.0,33401.0,14,,2,2105.0
-Morristown-Waterbury,Certificate,1644.0,1580.0,4.1,26.24,323.0,19.6,0.0,33401.0,14,,2,2105.0
-Morristown-Waterbury,Associate,333.0,320.0,4.1,34.25,241.0,72.4,2.0,33401.0,14,,2,2105.0
-Morristown-Waterbury,Bachelor's,4182.0,3625.0,15.4,46.55,1279.0,30.6,23.0,33401.0,14,,2,2105.0
-Morristown-Waterbury,Graduate,804.0,792.0,1.5,58.74,468.0,58.2,0.0,33401.0,14,,2,2105.0
-Middlebury,All,15229.0,14215.0,7.1,32.76,4803.0,31.5,885.0,34965.0,21,,1,899.0
-Middlebury,Certificate,1386.0,1319.0,5.1,25.56,494.0,35.6,0.0,34965.0,21,,1,899.0
-Middlebury,Associate,288.0,290.0,-0.7,33.81,374.0,129.9,0.0,34965.0,21,,1,899.0
-Middlebury,Bachelor's,3649.0,3242.0,12.6,44.61,1253.0,34.3,727.0,34965.0,21,,1,899.0
-Middlebury,Graduate,1665.0,1538.0,8.3,57.92,288.0,17.3,158.0,34965.0,21,,1,899.0
-St. Johnsbury,All,10149.0,9176.0,10.6,30.4,4505.0,44.4,0.0,29965.0,23,Littleton,0,0.0
-St. Johnsbury,Certificate,1053.0,983.0,7.1,24.56,497.0,47.2,0.0,29965.0,23,Littleton,0,0.0
-St. Johnsbury,Associate,236.0,235.0,0.4,34.27,79.0,33.5,0.0,29965.0,23,Littleton,0,0.0
-St. Johnsbury,Bachelor's,2683.0,2306.0,16.3,42.25,1338.0,49.9,0.0,29965.0,23,Littleton,0,0.0
-St. Johnsbury,Graduate,612.0,539.0,13.5,55.0,540.0,88.2,0.0,29965.0,23,Littleton,0,0.0
-Bennington,All,10024.0,9451.0,6.1,32.56,4113.0,41.0,169.0,23410.0,6,North Adams,1,505.0
-Bennington,Certificate,1168.0,1100.0,6.2,24.97,465.0,39.8,0.0,23410.0,6,North Adams,1,505.0
-Bennington,Associate,242.0,238.0,1.7,34.76,152.0,62.8,0.0,23410.0,6,North Adams,1,505.0
-Bennington,Bachelor's,2745.0,2388.0,14.9,43.92,898.0,32.7,128.0,23410.0,6,North Adams,1,505.0
-Bennington,Graduate,786.0,670.0,17.3,61.12,650.0,82.7,41.0,23410.0,6,North Adams,1,505.0
-Manchester,All,9852.0,9234.0,6.7,29.74,2921.0,29.6,0.0,23796.0,18,,1,261.0
-Manchester,Certificate,752.0,718.0,4.7,26.07,187.0,24.9,0.0,23796.0,18,,1,261.0
-Manchester,Associate,149.0,165.0,-9.7,32.2,42.0,28.2,0.0,23796.0,18,,1,261.0
-Manchester,Bachelor's,1968.0,1724.0,14.2,47.12,341.0,17.3,0.0,23796.0,18,,1,261.0
-Manchester,Graduate,354.0,335.0,5.7,53.7,124.0,35.0,0.0,23796.0,18,,1,261.0
-Derby,All,8835.0,8641.0,2.2,29.05,3407.0,38.6,0.0,26920.0,27,Colebrook,1,336.0
-Derby,Certificate,862.0,827.0,4.2,24.56,369.0,42.8,0.0,26920.0,27,Colebrook,1,336.0
-Derby,Associate,168.0,183.0,-8.2,34.16,64.0,38.1,0.0,26920.0,27,Colebrook,1,336.0
-Derby,Bachelor's,1983.0,1757.0,12.9,42.36,1038.0,52.3,0.0,26920.0,27,Colebrook,1,336.0
-Derby,Graduate,406.0,426.0,-4.7,54.55,359.0,88.4,0.0,26920.0,27,Colebrook,1,336.0
-Springfield,All,8485.0,8167.0,3.9,30.89,2369.0,27.9,0.0,21279.0,9,,1,826.0
-Springfield,Certificate,790.0,741.0,6.6,26.04,215.0,27.2,0.0,21279.0,9,,1,826.0
-Springfield,Associate,161.0,171.0,-5.8,30.23,142.0,88.2,0.0,21279.0,9,,1,826.0
-Springfield,Bachelor's,1938.0,1671.0,16.0,45.23,540.0,27.9,0.0,21279.0,9,,1,826.0
-Springfield,Graduate,329.0,288.0,14.2,56.86,226.0,68.7,0.0,21279.0,9,,1,826.0
-Highgate,All,5193.0,5301.0,-2.0,29.15,879.0,16.9,0.0,18121.0,9,,0,0.0
-Highgate,Certificate,551.0,500.0,10.2,25.53,69.0,12.5,0.0,18121.0,9,,0,0.0
-Highgate,Associate,65.0,79.0,-17.7,32.19,9.0,13.8,0.0,18121.0,9,,0,0.0
-Highgate,Bachelor's,1148.0,1164.0,-1.4,43.13,154.0,13.4,0.0,18121.0,9,,0,0.0
-Highgate,Graduate,202.0,190.0,6.3,50.37,57.0,28.2,0.0,18121.0,9,,0,0.0
+Burlington-South Burlington,All,129596.0,122727.0,5.6,35.19,41923.0,32.3,5051.0,223044.0,37,unassigned islands,1,1548.0
+Burlington-South Burlington,Certificate,11801.0,11541.0,2.3,28.17,3978.0,33.7,369.0,223044.0,37,unassigned islands,1,1548.0
+Burlington-South Burlington,Associate,3189.0,3274.0,-2.6,36.04,2380.0,74.6,33.0,223044.0,37,unassigned islands,1,1548.0
+Burlington-South Burlington,Bachelor's,35283.0,32197.0,9.6,49.01,10535.0,29.9,3509.0,223044.0,37,unassigned islands,1,1548.0
+Burlington-South Burlington,Graduate,9947.0,9270.0,7.3,63.26,3023.0,30.4,1140.0,223044.0,37,unassigned islands,1,1548.0
+Barre-Montpelier,All,28842.0,27376.0,5.4,33.91,24190.0,83.9,1786.0,56547.0,19,Northfield-Waitsfield,1,1035.0
+Barre-Montpelier,Certificate,2557.0,2580.0,-0.9,27.29,1318.0,51.5,166.0,56547.0,19,Northfield-Waitsfield,1,1035.0
+Barre-Montpelier,Associate,517.0,539.0,-4.1,33.66,955.0,184.7,489.0,56547.0,19,Northfield-Waitsfield,1,1035.0
+Barre-Montpelier,Bachelor's,8317.0,7422.0,12.1,46.31,12829.0,154.3,700.0,56547.0,19,Northfield-Waitsfield,1,1035.0
+Barre-Montpelier,Graduate,1792.0,1663.0,7.8,62.72,1757.0,98.0,431.0,56547.0,19,Northfield-Waitsfield,1,1035.0
+White River Junction,All,27462.0,26275.0,4.5,32.68,8438.0,30.7,1629.0,66308.0,36,Randolph; Newbury; Woodstock,4,4166.0
+White River Junction,Certificate,2492.0,2496.0,-0.2,25.78,585.0,23.5,177.0,66308.0,36,Randolph; Newbury; Woodstock,4,4166.0
+White River Junction,Associate,589.0,614.0,-4.1,32.53,353.0,59.9,316.0,66308.0,36,Randolph; Newbury; Woodstock,4,4166.0
+White River Junction,Bachelor's,7410.0,6721.0,10.3,44.81,1852.0,25.0,706.0,66308.0,36,Randolph; Newbury; Woodstock,4,4166.0
+White River Junction,Graduate,2014.0,1924.0,4.7,57.91,910.0,45.2,430.0,66308.0,36,Randolph; Newbury; Woodstock,4,4166.0
+Brattleboro,All,20661.0,18768.0,10.1,30.7,6866.0,33.2,191.0,44381.0,23,,1,683.0
+Brattleboro,Certificate,2186.0,2041.0,7.1,26.09,593.0,27.1,0.0,44381.0,23,,1,683.0
+Brattleboro,Associate,368.0,380.0,-3.2,33.98,455.0,123.6,57.0,44381.0,23,,1,683.0
+Brattleboro,Bachelor's,4846.0,4180.0,15.9,44.15,1584.0,32.7,59.0,44381.0,23,,1,683.0
+Brattleboro,Graduate,1144.0,986.0,16.0,53.38,668.0,58.4,75.0,44381.0,23,,1,683.0
+Rutland,All,20493.0,20041.0,2.3,30.43,9574.0,46.7,0.0,40940.0,14,,3,2695.0
+Rutland,Certificate,2061.0,2008.0,2.6,25.78,1096.0,53.2,0.0,40940.0,14,,3,2695.0
+Rutland,Associate,457.0,458.0,-0.2,35.08,580.0,126.9,0.0,40940.0,14,,3,2695.0
+Rutland,Bachelor's,4799.0,4387.0,9.4,44.94,2492.0,51.9,0.0,40940.0,14,,3,2695.0
+Rutland,Graduate,942.0,954.0,-1.3,62.7,1211.0,128.6,0.0,40940.0,14,,3,2695.0
+Morristown-Waterbury,All,19117.0,17565.0,8.8,31.37,5571.0,29.1,25.0,33401.0,14,,2,2289.0
+Morristown-Waterbury,Certificate,1711.0,1653.0,3.5,26.38,323.0,18.9,0.0,33401.0,14,,2,2289.0
+Morristown-Waterbury,Associate,350.0,337.0,3.9,34.04,241.0,68.9,2.0,33401.0,14,,2,2289.0
+Morristown-Waterbury,Bachelor's,4360.0,3793.0,14.9,46.41,1279.0,29.3,23.0,33401.0,14,,2,2289.0
+Morristown-Waterbury,Graduate,852.0,843.0,1.1,58.38,468.0,54.9,0.0,33401.0,14,,2,2289.0
+Middlebury,All,16589.0,15378.0,7.9,32.71,4803.0,29.0,885.0,34965.0,21,,1,916.0
+Middlebury,Certificate,1464.0,1385.0,5.7,25.59,494.0,33.7,0.0,34965.0,21,,1,916.0
+Middlebury,Associate,306.0,307.0,-0.3,33.5,374.0,122.2,0.0,34965.0,21,,1,916.0
+Middlebury,Bachelor's,3945.0,3486.0,13.2,44.15,1253.0,31.8,727.0,34965.0,21,,1,916.0
+Middlebury,Graduate,1996.0,1786.0,11.8,56.26,288.0,14.4,158.0,34965.0,21,,1,916.0
+St. Johnsbury,All,10605.0,9660.0,9.8,30.41,4505.0,42.5,0.0,29965.0,23,Littleton,0,0.0
+St. Johnsbury,Certificate,1092.0,1025.0,6.5,24.69,497.0,45.5,0.0,29965.0,23,Littleton,0,0.0
+St. Johnsbury,Associate,247.0,246.0,0.4,34.03,79.0,32.0,0.0,29965.0,23,Littleton,0,0.0
+St. Johnsbury,Bachelor's,2800.0,2418.0,15.8,42.19,1338.0,47.8,0.0,29965.0,23,Littleton,0,0.0
+St. Johnsbury,Graduate,633.0,564.0,12.2,54.93,540.0,85.3,0.0,29965.0,23,Littleton,0,0.0
+Bennington,All,10542.0,10047.0,4.9,32.43,4113.0,39.0,169.0,23410.0,6,North Adams,1,530.0
+Bennington,Certificate,1209.0,1145.0,5.6,25.08,465.0,38.5,0.0,23410.0,6,North Adams,1,530.0
+Bennington,Associate,254.0,250.0,1.6,34.47,152.0,59.8,0.0,23410.0,6,North Adams,1,530.0
+Bennington,Bachelor's,2866.0,2513.0,14.0,43.77,898.0,31.3,128.0,23410.0,6,North Adams,1,530.0
+Bennington,Graduate,825.0,740.0,11.5,60.65,650.0,78.8,41.0,23410.0,6,North Adams,1,530.0
+Manchester,All,10129.0,9493.0,6.7,29.63,2921.0,28.8,0.0,23796.0,18,,1,284.0
+Manchester,Certificate,768.0,735.0,4.5,26.04,187.0,24.3,0.0,23796.0,18,,1,284.0
+Manchester,Associate,154.0,169.0,-8.9,31.95,42.0,27.3,0.0,23796.0,18,,1,284.0
+Manchester,Bachelor's,2027.0,1771.0,14.5,46.83,341.0,16.8,0.0,23796.0,18,,1,284.0
+Manchester,Graduate,360.0,338.0,6.5,53.56,124.0,34.4,0.0,23796.0,18,,1,284.0
+Derby,All,9157.0,8954.0,2.3,29.07,3407.0,37.2,0.0,26920.0,27,Colebrook,1,347.0
+Derby,Certificate,888.0,848.0,4.7,24.59,369.0,41.6,0.0,26920.0,27,Colebrook,1,347.0
+Derby,Associate,176.0,189.0,-6.9,33.86,64.0,36.4,0.0,26920.0,27,Colebrook,1,347.0
+Derby,Bachelor's,2081.0,1820.0,14.3,42.15,1038.0,49.9,0.0,26920.0,27,Colebrook,1,347.0
+Derby,Graduate,420.0,437.0,-3.9,54.41,359.0,85.5,0.0,26920.0,27,Colebrook,1,347.0
+Springfield,All,8860.0,8556.0,3.6,30.84,2369.0,26.7,0.0,21279.0,9,,1,846.0
+Springfield,Certificate,815.0,769.0,6.0,26.18,215.0,26.4,0.0,21279.0,9,,1,846.0
+Springfield,Associate,168.0,178.0,-5.6,30.21,142.0,84.5,0.0,21279.0,9,,1,846.0
+Springfield,Bachelor's,2009.0,1736.0,15.7,45.25,540.0,26.9,0.0,21279.0,9,,1,846.0
+Springfield,Graduate,335.0,294.0,13.9,57.11,226.0,67.5,0.0,21279.0,9,,1,846.0
+Highgate,All,5427.0,5523.0,-1.7,29.14,879.0,16.2,0.0,18121.0,9,,0,0.0
+Highgate,Certificate,566.0,516.0,9.7,25.62,69.0,12.2,0.0,18121.0,9,,0,0.0
+Highgate,Associate,69.0,83.0,-16.9,32.09,9.0,13.0,0.0,18121.0,9,,0,0.0
+Highgate,Bachelor's,1196.0,1203.0,-0.6,43.17,154.0,12.9,0.0,18121.0,9,,0,0.0
+Highgate,Graduate,209.0,196.0,6.6,50.75,57.0,27.3,0.0,18121.0,9,,0,0.0
