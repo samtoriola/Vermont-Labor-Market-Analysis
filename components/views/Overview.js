@@ -17,21 +17,41 @@ import { marketShape } from '@/lib/insight';
  * work for someone who will not click anything else, and a grid of headline
  * numbers does not tell that reader what the analysis found.
  *
- * So: every occupation group on one chart, as long as it is big and as dark as
- * its work is underpaid. Two measures in one mark -- length for scale, fill for
- * how much of it pays below a living wage -- which is the only way the state
- * fits on one screen without the reader doing the joining themselves. Office &
- * Admin Support and Food Preparation are nearly the same size and at opposite
- * ends of the shading, and that contrast is the finding.
+ * So: every occupation group on one chart, as long as it is big and with as
+ * much of it inked as pays below a living wage. Two measures in one mark --
+ * the whole bar for scale, the filled part for how much of that work pays
+ * below the benchmark -- which is the only way the state fits on one screen
+ * without the reader doing the joining themselves. Office & Admin Support and
+ * Food Preparation are nearly the same size and fill to opposite extents, and
+ * that contrast is the finding.
  *
- * THE RAMP
- * --ovr1 to --ovr5: the house Ocean tints, but over the top four fifths of the
- * scale rather than all of it. The grid and the age mix use the full --ord1..5
- * and are right to -- they are small cells. A bar is long and sits against the
- * page, and --ord1 at 20% tint was a bar you had to hunt for, which is what the
- * review caught. Not a red ramp: red reads as a warning the reader is meant to
- * act on, and this is a measurement. The ramp inverts between light and dark so
- * the first step is always the least and the fifth the most.
+ * WHY NOT A RAMP
+ * It was five Ocean tints, --ovr1 to --ovr5, and the steps were too close to
+ * read: 4.5-5.9 dE2000 to normal vision and 2.1-2.6 simulated dichromatic,
+ * where about 5 is the threshold for telling two patches apart side by side.
+ * The bands also fell away from the data. Sorted, the twenty-two shares run
+ * 2, 2, 3, 3, 5, 7, 10, 24, 24, 29 ... and the widest gap in the whole series,
+ * the fourteen points between 10% and 24%, sat INSIDE one band and so drew as
+ * no difference at all, while 7% and 10% drew as two.
+ *
+ * A length fixes that, because the eye reads a length far more accurately than
+ * a shade, and because every bar starts at the same x so the short ones are
+ * still comparable down the column. The alternative tried first -- one bar
+ * with a rule marking the cut -- was rejected on a mock: at 3% the rule lands
+ * about six pixels from the bar's own edge and reads as a border, so it failed
+ * in exactly the band that prompted the change.
+ *
+ * STILL NOT RED
+ * Ember would be the semantic choice for below-a-living-wage and is still the
+ * wrong one here, for the reason Q2.js records: a bar that is 87% red reads as
+ * an alarm rather than a measurement. Ocean against the --track remainder is
+ * the pairing Q2 settled on for this same question.
+ *
+ * WHAT IT COSTS
+ * The remainder is now --track rather than a tint of the series colour, so a
+ * group whose work nearly all pays enough -- Legal, Architecture & Engineering
+ * -- carries less ink on the page than it did. Its length is unchanged and its
+ * figures are printed; what it loses is weight in a glance.
  *
  * WHAT LEFT
  * The jobs-require-against-workers-hold chart and the four labour-force tiles.
@@ -39,15 +59,12 @@ import { marketShape } from '@/lib/insight';
  * putting back somewhere; it is a one-line restore.
  */
 
-// Bands for the fill. Cut where the answers differ rather than at even
-// intervals: under a tenth and over three quarters are different kinds of work,
-// and the middle three are where most of the groups actually land.
-const BANDS = [
-  { max: 10, color: '--ovr1', label: 'Under 10%' },
-  { max: 30, color: '--ovr2', label: '10 to 30%' },
-  { max: 50, color: '--ovr3', label: '30 to 50%' },
-  { max: 75, color: '--ovr4', label: '50 to 75%' },
-  { max: Infinity, color: '--ovr5', label: '75% and over' },
+// Two parts, not five bands. The filled part is the measure; the remainder is
+// the rest of the group's work, in the house track colour rather than a sixth
+// shade of the same hue.
+const PARTS = [
+  { color: '--s1', label: 'Pays below a living wage' },
+  { color: '--track', label: 'At or above it' },
 ];
 
 // Narrowing to a tier asks a different question of the same chart: not "how much
@@ -64,10 +81,6 @@ const SORTS = [
   { id: 'jobs', label: 'Jobs' },
   { id: 'below', label: 'Share below' },
 ];
-
-function bandOf(pc) {
-  return (BANDS.filter((b) => pc < b.max)[0] || BANDS[BANDS.length - 1]).color;
-}
 
 export default function Overview({ lw, setLw }) {
   const LWA = lwAnnual(lw);
@@ -121,11 +134,15 @@ export default function Overview({ lw, setLw }) {
       onMore: () => groupDrill(r),
     });
 
+  // The bar is the jobs paying below the benchmark; the backdrop behind it is
+  // the whole group. So the ink is the finding and the full length is still the
+  // scale, and the share is the ratio between them rather than a shade.
   const bar = (r, select, active) => ({
     label: r.f,
-    value: r.jobs,
-    color: bandOf(r.below),
-    right: r.below.toFixed(0) + '%',
+    value: r.belowN,
+    backdrop: r.jobs,
+    right: fmt(r.jobs),
+    right2: r.below.toFixed(0) + '%',
     onClick: () => select(r.f),
     active: active === r.f,
     big: [[r.below.toFixed(1) + '%', 'Below the benchmark']],
@@ -158,7 +175,7 @@ export default function Overview({ lw, setLw }) {
       <Panel
         title="What Vermont does for a living, and how much of it pays enough"
         note={marketShape(groups, subHead ? subHead.jobs : TOTJ)}
-        cap={`Bar length is jobs${scope}. Shading is the share of that group’s jobs${scope} paying below a living wage for ${lw}, read off each occupation’s own pay distribution rather than from its median. Click any bar for the occupations inside it.`}
+        cap={`The whole bar is jobs${scope}. The filled part is the jobs${scope} paying below a living wage for ${lw}, read off each occupation’s own pay distribution rather than from its median. Click any bar for the occupations inside it.`}
         src={`Vermont occupation data, 2025 · ${fmt(subHead ? subHead.jobs : 0)} jobs with a published pay distribution${scope} · benchmark ${money(LWA)} a year (${lw})`}
         data={{
           cols: [
@@ -181,8 +198,8 @@ export default function Overview({ lw, setLw }) {
         }}
       >
         <Legend
-          labels={BANDS.map((b) => b.label)}
-          colors={BANDS.map((b) => b.color)}
+          labels={PARTS.map((b) => b.label)}
+          colors={PARTS.map((b) => b.color)}
         />
         <Split items={groups} keyOf={(r) => r.f} detail={groupDetail}>
           {(select, active, width) => (
@@ -190,16 +207,17 @@ export default function Overview({ lw, setLw }) {
               rows={groups.map((r) => bar(r, select, active))}
               opts={{
                 width,
-                // The fill is the second measure here, so a chosen bar must not
-                // fade the other twenty-one into one colour.
+                // The filled length is the second measure here, so a chosen
+                // bar must not fade the other twenty-one out of comparison.
                 keepFill: true,
                 labelWidth: 206,
-                valueLabel: 'Jobs',
-                valueHead: 'JOBS',
-                rightHead: 'BELOW',
+                valueLabel: 'Jobs paying below the benchmark',
+                valueHead: 'BELOW',
+                rightHead: 'JOBS',
+                rightHead2: 'SHARE',
                 clickHint: 'Click for the occupations inside it',
                 aria:
-                  'Vermont employment by occupation group, shaded by how much of it pays below a living wage',
+                  'Vermont employment by occupation group, with the part paying below a living wage filled in',
               }}
             />
           )}

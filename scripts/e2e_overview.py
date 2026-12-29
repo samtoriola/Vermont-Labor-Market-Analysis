@@ -1,23 +1,33 @@
-"""The front page, checked against the arithmetic behind its shading.
+"""The front page, checked against the arithmetic behind its bars.
 
-The Overview carries two measures in one mark -- bar length for how many jobs an
-occupation group holds, fill for how much of that work pays below a living wage.
-Length is checkable by eye; fill is not. A band computed from the wrong column,
-or a ramp that collapses to one colour, draws a chart that looks entirely
-plausible and says something false.
+The Overview carries two measures in one mark: the whole bar is how many jobs an
+occupation group holds, and the filled part of it is how much of that work pays
+below a living wage. A bar drawn from the wrong column looks entirely plausible
+and says something false, so this recomputes both straight from
+data/lightcast.json and data/percentiles.json, without importing anything the
+app uses.
 
-So this recomputes both measures straight from data/lightcast.json and
-data/percentiles.json, without importing anything the app uses, and checks:
+This used to check a five-step ramp, and the strongest thing it could say was
+"same band, same colour". The share is a length now, so the check is arithmetic
+instead: the drawn width of the filled rect over the width of the one behind it
+IS the share, and it has to come back as the number recomputed here. That is a
+far harder thing to pass by accident than a palette lookup.
 
-  Every one of the 22 groups is drawn, in descending order of jobs, with the
-  printed job counts matching the recomputed ones.
+Checked here:
 
-  The fill of each bar is the band its share-below falls in. All five bands are
-  on screen -- a ramp where every bar lands in one bucket is a ramp that is not
-  saying anything.
+  Every one of the 22 groups is drawn, in descending order of jobs.
 
-  The second column prints the share-below, because a reader cannot recover a
-  percentage from a colour and the chart is the front page.
+  The ratio of the two rects in each bar reproduces that group's share below
+  the benchmark, to within a point and a half -- the slack is the 1.5px floor
+  RankedBars puts under a bar so the smallest never disappears.
+
+  Exactly two fills are in play. More than two means the ramp is back.
+
+  The shares are not all alike: a chart drawing one constant proportion has
+  stopped saying anything, which is the failure the old band check watched for.
+
+  All three columns print -- jobs below, jobs, share -- because a reader cannot
+  recover a figure from a length either, and this is the front page.
 
 Run against a dev or `next start` server on VT_PORT.
 """
@@ -42,8 +52,11 @@ def D(name):
 LC, PCT = D("lightcast.json"), D("percentiles.json")
 LWA = LC["livingWage"][LC["defaultLW"]] * LC["hours"]
 PTS = [(10, "p10"), (25, "p25"), (50, "p50"), (75, "p75"), (90, "p90")]
-# Must track BANDS in components/views/Overview.js.
-BANDS = [10, 30, 50, 75]
+# How far the drawn ratio may sit from the recomputed share, in points. A bar is
+# floored at 1.5px so the smallest group still shows, which on the shortest bar
+# here -- Architecture & Engineering, 109 jobs below -- is about a fifth of a
+# point. The rest is sub-pixel rounding.
+TOL = 1.5
 
 
 def ladder(box):
@@ -68,13 +81,6 @@ def share_below(xs, floor):
     return None
 
 
-def band(pc):
-    for i, b in enumerate(BANDS):
-        if pc < b:
-            return i
-    return len(BANDS)
-
-
 POOL = [o for o in LC["allOcc"] if ladder(PCT["occ"].get(o["s"]))]
 by = defaultdict(list)
 for o in POOL:
@@ -84,7 +90,7 @@ GROUPS = []
 for f, ms in by.items():
     jobs = sum(o["j"] for o in ms)
     below = sum(o["j"] * share_below(ladder(PCT["occ"][o["s"]]), LWA) / 100 for o in ms)
-    GROUPS.append({"f": f, "jobs": jobs, "below": below / jobs * 100})
+    GROUPS.append({"f": f, "jobs": jobs, "belowN": below, "below": below / jobs * 100})
 GROUPS.sort(key=lambda r: -r["jobs"])
 
 
@@ -131,61 +137,87 @@ with sync_playwright() as pw:
     if labels and not GROUPS[0]["f"].lower().startswith(labels[0].split(" &")[0].lower()):
         fails.append("leads with %r, expected %r" % (labels[0], GROUPS[0]["f"]))
 
-    shown = [t.strip() for t in pg.eval_on_selector_all(
-        ".view svg.chart text.vlab", "els => els.map(e => e.textContent)")]
+    # The bar is the jobs paying below the benchmark, so the figure beside it is
+    # that and not the group's size, which has moved to the second column. A
+    # swap between the two would leave every number on the page still looking
+    # like a job count, so both are checked against their own recomputation.
+    def nums(sel):
+        out = []
+        for t in pg.eval_on_selector_all(sel, "els => els.map(e => e.textContent)"):
+            t = t.strip().replace(",", "")
+            out.append(int(t) if t.isdigit() else None)
+        return out
+
     # Compared as numbers with a job of slack, not as strings. Lightcast reports
     # employment to one decimal, so a group of fifty-odd occupations can sum to
     # exactly x.5 -- Construction & Extraction does, at 14549.5 -- and whether
     # that lands above or below the half depends on the order the two languages
     # happen to accumulate the floats in. A one-job difference on a 14,000-job
     # group is not a defect worth failing a build over; a wrong column is.
-    off = []
-    for r, t in zip(GROUPS, shown):
-        try:
-            got = int(t.replace(",", ""))
-        except ValueError:
-            off.append((r["f"], t)); continue
-        if abs(got - r["jobs"]) > 1:
-            off.append((r["f"], "%s vs %.1f" % (t, r["jobs"])))
-    print("  %d printed job counts, %d off by more than a job" % (len(shown), len(off)))
-    if len(shown) != len(GROUPS):
-        fails.append("%d job counts printed, expected %d" % (len(shown), len(GROUPS)))
-    if off:
-        fails.append("printed job counts not reproducible: %s" % off[:4])
+    def column(got, key, what):
+        off = []
+        for r, g in zip(GROUPS, got):
+            if g is None or abs(g - r[key]) > 1:
+                off.append((r["f"], "%s vs %.1f" % (g, r[key])))
+        print("  %d printed %s, %d off by more than a job" % (len(got), what, len(off)))
+        if len(got) != len(GROUPS):
+            fails.append("%d %s printed, expected %d" % (len(got), what, len(GROUPS)))
+        if off:
+            fails.append("printed %s not reproducible: %s" % (what, off[:4]))
 
-    # ---- the fill is the band, and every band is used -------------------
-    # Only the rects that paint. A mark also carries a transparent band so the
-    # whole row is a click target, and that is not part of the ramp.
-    fills = pg.evaluate("""() => [...document.querySelectorAll('.view svg.chart g.bar rect')]
-        .filter(r => (r.getAttribute('fill') || '').startsWith('var'))
-        .map(r => getComputedStyle(r).fill)""")
-    print("--- shading ---")
-    print("  %d distinct fills across %d bars" % (len(set(fills)), len(fills)))
-    if len(set(fills)) != len(BANDS) + 1:
-        fails.append("%d distinct fills, expected %d -- the ramp has collapsed"
-                     % (len(set(fills)), len(BANDS) + 1))
+    column(nums(".view svg.chart text.vlab"), "belowN", "jobs-below figures")
+    # nbadge also paints the axis ticks, so take only the ones inside a bar.
+    badges = nums(".view svg.chart g.bar text.nbadge")
+    column(badges[0::2], "jobs", "job counts")
 
-    # Same band must mean same colour, and a different band a different colour.
-    seen = {}
-    for r, fill in zip(GROUPS, fills):
-        k = band(r["below"])
-        if k in seen and seen[k] != fill:
-            fails.append("%s (%.0f%%) is shaded %s, but its band is already %s"
-                         % (r["f"], r["below"], fill, seen[k]))
-        seen[k] = fill
-    if len(set(seen.values())) != len(seen):
-        fails.append("two bands share a colour")
-    print("  %d bands in use, each a distinct colour: %s"
-          % (len(seen), len(set(seen.values())) == len(seen)))
+    # ---- the share is a length, and the length is the share -------------
+    # Two painting rects per bar: the group behind, the part paying below in
+    # front. A transparent one carries the click and is not part of the mark.
+    bars = pg.evaluate("""() => [...document.querySelectorAll('.view svg.chart g.bar')]
+        .map(g => [...g.querySelectorAll('rect')]
+          .filter(r => (r.getAttribute('fill') || '').startsWith('var'))
+          .map(r => ({w: parseFloat(r.getAttribute('width')),
+                      fill: getComputedStyle(r).fill})))""")
+    print("--- the filled part ---")
+    paints = {s["fill"] for g in bars for s in g}
+    print("  %d distinct fills across %d bars" % (len(paints), len(bars)))
+    if len(paints) != 2:
+        fails.append("%d distinct fills, expected 2 -- a ramp is back on the chart"
+                     % len(paints))
+    wrong, drawn = [], []
+    for r, g in zip(GROUPS, bars):
+        if len(g) != 2:
+            wrong.append((r["f"], "%d painting rects, expected 2" % len(g)))
+            continue
+        back, ink = g[0]["w"], g[1]["w"]
+        pc = ink / back * 100 if back else None
+        drawn.append(pc)
+        if pc is None or abs(pc - r["below"]) > TOL:
+            wrong.append((r["f"], "drawn %.1f%%, recomputed %.1f%%" % (pc or 0, r["below"])))
+    print("  drawn shares run %.0f%% to %.0f%%, recomputed %.0f%% to %.0f%%"
+          % (min(drawn), max(drawn), min(r["below"] for r in GROUPS),
+             max(r["below"] for r in GROUPS)) if drawn else "  nothing drawn")
+    if wrong:
+        fails.append("the filled length is not the share: %s" % wrong[:4])
+    # A chart drawing one constant proportion has stopped saying anything. This
+    # is what the old "all five bands are on screen" check was really for.
+    if drawn and max(drawn) - min(drawn) < 20:
+        fails.append("every bar fills to about the same point (%.0f%% to %.0f%%), "
+                     "so the chart is not distinguishing the groups"
+                     % (min(drawn), max(drawn)))
 
-    # ---- the percentage is printed, not only encoded --------------------
-    right = [t.strip() for t in pg.eval_on_selector_all(
-        ".view svg.chart text.nbadge", "els => els.map(e => e.textContent)")]
-    want_pc = {"%.0f%%" % r["below"] for r in GROUPS}
-    hit = [t for t in right if t in want_pc]
-    print("  %d printed shares matching the recomputed ones" % len(hit))
-    if len(hit) < len(GROUPS) - 2:   # duplicates collapse in the set
-        fails.append("only %d of %d share figures printed" % (len(hit), len(GROUPS)))
+    # ---- the share is printed, not only drawn ---------------------------
+    shares = [t.strip() for t in
+              pg.eval_on_selector_all(".view svg.chart g.bar text.nbadge",
+                                      "els => els.map(e => e.textContent)")][1::2]
+    want_pc = ["%.0f%%" % r["below"] for r in GROUPS]
+    bad_pc = [(r["f"], g, w) for r, g, w in zip(GROUPS, shares, want_pc) if g != w]
+    print("  %d printed shares, %d not matching the recomputed one"
+          % (len(shares), len(bad_pc)))
+    if len(shares) != len(GROUPS):
+        fails.append("%d share figures printed, expected %d" % (len(shares), len(GROUPS)))
+    if bad_pc:
+        fails.append("printed shares not reproducible: %s" % bad_pc[:4])
 
     note = " ".join(pg.locator(".view .pnote").first.inner_text().split())
     print("--- read-out ---\n  %s" % note[:150])
@@ -215,9 +247,9 @@ with sync_playwright() as pw:
     if before == after:
         fails.append("the chart did not narrow to make room for the pane")
 
-    # The fill carries the second measure, so choosing a bar must not fade the
-    # others -- five shaded bands washing out to one is the regression this
-    # guards. The labels do the fading instead.
+    # The filled length carries the second measure, so choosing a bar must not
+    # fade the others out of comparison -- the reader clicks one group to ask
+    # how it sits against the rest. The labels do the fading instead.
     ops = pg.evaluate(
         "() => [...document.querySelectorAll('.view svg.chart g.bar rect')]"
         ".filter(r => (r.getAttribute('fill') || '').startsWith('var'))"
