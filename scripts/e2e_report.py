@@ -94,15 +94,22 @@ def state_below(lw_key):
 
 
 OPEN = LC["openTotal"] / LC["openYears"]
-# Net change, which is what the page used to print, and gross -- the jobs added
-# over the occupations the projection puts up, which is what it prints now.
-ADDED = sum((o.get("g5") or 0) for o in LC["allOcc"]) / 5
-GROSS = sum(max(o.get("g5") or 0, 0) for o in LC["allOcc"]) / 5
+# The jobs added over the occupations that grew, measured over 2021-2025 -- the
+# same years as the openings, and over the same openYears. The other two are the
+# figures the page must NOT be printing, kept so the checks below can tell them
+# apart: NET charges posts lost in one occupation against posts created in
+# another, and PROJ is the 2025-2030 forecast the page used to subtract from
+# 2021-2025 openings. All three draw a plausible bar. Only GROSS shares a window
+# with the openings it is taken out of.
+GROSS = sum(max(o.get("chg") or 0, 0) for o in LC["allOcc"]) / LC["openYears"]
+NET = sum((o.get("chg") or 0) for o in LC["allOcc"]) / LC["openYears"]
+PROJ = sum(max(o.get("g5") or 0, 0) for o in LC["allOcc"]) / 5
 BELOW_DEFAULT = state_below(LC["defaultLW"])
 
-print("expected: openings %s/yr, added %s/yr gross (%s/yr net), below %.1f%%"
-      % ("{:,.0f}".format(OPEN), "{:,.0f}".format(GROSS),
-         "{:,.0f}".format(ADDED), BELOW_DEFAULT))
+print("expected: openings %s/yr, added %s/yr observed gross "
+      "(not %s/yr net, not %s/yr projected), below %.1f%%"
+      % ("{:,.0f}".format(OPEN), "{:,.0f}".format(GROSS), "{:,.0f}".format(NET),
+         "{:,.0f}".format(PROJ), BELOW_DEFAULT))
 
 # Words the output must not contain, mirroring check_report_language.py.
 BANNED = ["best", "worst", "poor", "problem", "crisis", "failing", "underpaid",
@@ -413,19 +420,36 @@ with sync_playwright() as pw:
     pg.locator("#lw-select").select_option(value=LC["defaultLW"])
     pg.wait_for_timeout(650)
 
-    # Growth openings are the jobs ADDED, over the occupations the projection
-    # puts up. Netting the ones it puts down against them understated the added
-    # side by 12% and put the ratio at 22.7 refills per added job, not 19.8.
+    # The jobs taken out of openings have to come from the openings' own years.
+    # Both terms are now 2021-2025. Subtracting the 2025-2030 projection instead
+    # put the refilled share at 96.8% against 80.3% here -- sixteen points off a
+    # headline, from a seam between two windows and not from anything in
+    # Vermont. The wrong figure is as plausible as the right one on the page, so
+    # it is not enough to look for the right number: the two the page must not be
+    # printing are named and checked for.
     t = out_text(pg)
+    # Its own list, not `fails`: that one already carries every earlier failure
+    # in this run, so testing it here would report the split as broken whenever
+    # anything else was, and stay silent about the split when it was fine.
+    split = []
     if "{:,}".format(round(GROSS)) not in t:
-        fails.append("the openings split does not print %s, the jobs added a year"
-                     % "{:,}".format(round(GROSS)))
+        split.append("the openings split does not print %s, the jobs added a year "
+                     "over 2021-2025" % "{:,}".format(round(GROSS)))
     elif ("%.1f" % round((OPEN - GROSS) / GROSS, 1)) not in t:
-        fails.append("the openings split does not print the ratio %.1f"
+        split.append("the openings split does not print the ratio %.1f"
                      % round((OPEN - GROSS) / GROSS, 1))
-    else:
-        print("  openings split: %s added a year, %.1f refilled per added job"
-              % ("{:,}".format(round(GROSS)), (OPEN - GROSS) / GROSS))
+    for nm, v in (("the 2025-2030 projection", PROJ),
+                  ("net of the occupations that shrank", NET)):
+        if "{:,}".format(round(v)) in t:
+            split.append("the openings split prints %s, which is %s, not the jobs "
+                         "added over the openings' own 2021-2025"
+                         % ("{:,}".format(round(v)), nm))
+    fails.extend(split)
+    if not split:
+        print("  openings split: %s added a year over 2021-2025, %.1f refilled per "
+              "added job (not %s projected, not %s net)"
+              % ("{:,}".format(round(GROSS)), (OPEN - GROSS) / GROSS,
+                 "{:,}".format(round(PROJ)), "{:,}".format(round(NET))))
 
     # The "Occupation mix" finding this used to check is gone from
     # lib/report.js -- the area scope now carries Size and growth, pay by
