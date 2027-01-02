@@ -13,11 +13,18 @@ these checks exist because the first build did exactly that:
 
 Both are recomputed here from data/ and compared with what the page prints.
 
-Also checked: every scope builds (all 14 counties, all 22 groups, a sample of
-programs), both formats render, the benchmark moves the figures, the caveats
-reach the output, and the rendered text carries none of the words
+Also checked: every scope builds (all 13 labor market areas, all 22 groups, a
+sample of programs), both formats render, the benchmark moves the figures, the
+caveats reach the output, and the rendered text carries none of the words
 check_report_language.py bans -- that check reads the source, this one reads
 what a person would actually see, which includes anything arriving from data.
+
+The county scope became "A labor market area" and nothing here followed it, so
+every run since died on a chip that no longer exists -- before reaching 4c, the
+check that counts printed pages. The one-pager had gone to two pages for
+Vermont and for an area in the meantime, with its own guard dead in the water.
+That is why 4d exists now: page count alone can always be bought back by
+shrinking the type, so the floor under the type is asserted beside it.
 
 Run against a dev or `next start` server on VT_PORT.
 """
@@ -146,13 +153,19 @@ with sync_playwright() as pw:
     else:
         print("  share below printed as %s, matching Wage quality" % want_below)
 
-    # The number of findings should match what the control bar claims.
+    # The number of findings should match what the control bar claims. The bar
+    # counts them as "takeaways" now and this looked for "findings", so the
+    # count went unchecked and the failure it raised read as a contradiction:
+    # says '6 takeaways' but the page has 6 findings. Either word counts.
     n_fnd = pg.locator("#rpt-out .rfnd").count()
     claim = pg.locator(".rptgo .ctrlnote").inner_text()
-    m = re.search(r"(\d+) findings", claim)
+    m = re.search(r"(\d+) (?:findings|takeaways)", claim)
     if not m or int(m.group(1)) != n_fnd:
         fails.append("control bar says %r but the page has %d findings" % (claim, n_fnd))
-    print("  %d findings rendered, control bar agrees" % n_fnd)
+    else:
+        # Printed only when it is true: this line used to go out regardless,
+        # directly under a failure saying the opposite.
+        print("  %d findings rendered, control bar agrees" % n_fnd)
 
     # Every finding needs a figure the reader can check, not just a headline.
     thin = []
@@ -247,7 +260,7 @@ with sync_playwright() as pw:
     # ---- 4. every scope builds
     print("\n--- every scope ---")
     for group, label, sel_id, n_expect in [
-        ("Scope", "A county", "#rpt-pick", 14),
+        ("Scope", "A labor market area", "#rpt-pick", 13),
         ("Scope", "An occupation group", "#rpt-pick", 22),
         ("Scope", "A VSCS program", "#rpt-pick", None),
     ]:
@@ -414,31 +427,14 @@ with sync_playwright() as pw:
         print("  openings split: %s added a year, %.1f refilled per added job"
               % ("{:,}".format(round(GROSS)), (OPEN - GROSS) / GROSS))
 
-    # The group a reading names has to have a row under it.
-    pick_chip(pg, "Scope", "A county")
-    opts = pg.locator("#rpt-pick option")
-    missing = []
-    for i in range(opts.count()):
-        pg.locator("#rpt-pick").select_option(value=opts.nth(i).get_attribute("value"))
-        pg.wait_for_timeout(380)
-        got = pg.evaluate("""() => {
-          const f = Array.from(document.querySelectorAll('.rfnd')).filter(
-            (x) => /Occupation mix/.test(x.querySelector('h4').textContent))[0];
-          if (!f) return null;
-          return { read: (f.querySelector('.rread') || {}).textContent || '',
-                   rows: Array.from(f.querySelectorAll('tbody tr td:first-child'))
-                          .map((td) => td.textContent.trim()) };
-        }""")
-        if not got:
-            continue
-        named = got["read"].split(" differs most")[0].strip()
-        if named and named not in got["rows"]:
-            missing.append(named)
-    if missing:
-        fails.append("the mix reading names a group with no row beneath it: %s" % missing)
-    else:
-        print("  occupation mix: the group named as differing most has a row in all "
-              "%d counties" % opts.count())
+    # The "Occupation mix" finding this used to check is gone from
+    # lib/report.js -- the area scope now carries Size and growth, pay by
+    # credential, postings, jobs against completions, and the largest
+    # occupations. The loop survived the removal and kept passing, because a
+    # finding it cannot find makes it `continue`: it iterated every option,
+    # asserted nothing, and printed that the group named as differing most had
+    # a row in all of them. Retired rather than repointed, since the sentence
+    # it guarded is no longer written anywhere.
 
     # And the geography bars carry the statewide share, so the comparison the
     # headline used to assert is on the page instead.
@@ -475,7 +471,7 @@ with sync_playwright() as pw:
     # measurement of the report itself would have shown that.
     print()
     pick_chip(pg, "Format", "One-pager")
-    for label in ["Vermont", "A county", "An occupation group", "A VSCS program"]:
+    for label in ["Vermont", "A labor market area", "An occupation group", "A VSCS program"]:
         pick_chip(pg, "Scope", label)
         pdf = pg.pdf(format="Letter", print_background=True,
                      margin={"top": "0.5in", "bottom": "0.5in",
@@ -498,6 +494,134 @@ with sync_playwright() as pw:
     if n != want:
         fails.append("the deck prints %d pages for %d slides" % (n, want))
     pick_chip(pg, "Format", "One-pager")
+
+    # ---- 4d. one page, but not at any price --------------------------
+    # 4c can always be satisfied by making the letters smaller, and that is
+    # what had happened: to hold a page the one-pager had gone to 8pt body,
+    # 6.5pt bar labels and table cells, 5.5pt column headings and source lines,
+    # 5pt footer. It printed two pages anyway, because the one block the print
+    # rules never sized -- the takeaways, left at their 15px screen size --
+    # was taking 400 of the 960 points on the page, more than all six findings,
+    # their bars and their tables put together.
+    #
+    # So the promise has two halves and both are asserted. The page count is
+    # 4c. The floor under the type is here, because at 5pt a source line is
+    # not small print, it is decoration.
+    print()
+    PT = 96.0 / 72.0          # one point, in CSS pixels
+    FLOOR = 6.0               # points; the footer and the sources list sit here
+
+    for label in ["Vermont", "A labor market area", "An occupation group", "A VSCS program"]:
+        pick_chip(pg, "Scope", label)
+        pg.emulate_media(media="print")
+        pg.set_viewport_size({"width": 720, "height": 960})
+        pg.wait_for_timeout(300)
+        small = pg.evaluate("""() => {
+          const out = [];
+          document.querySelectorAll('.rpage *').forEach((e) => {
+            const t = (e.textContent || '').trim();
+            if (!t) return;
+            // only the element that actually carries the text, not its wrappers
+            if ([...e.children].some((k) => (k.textContent || '').trim() === t)) return;
+            out.push({ px: parseFloat(getComputedStyle(e).fontSize),
+                       cls: String(e.className || e.tagName).slice(0, 24) });
+          });
+          return out;
+        }""")
+        # A printed bar label is held to one line and ellipsed, so it can lose
+        # text with nothing on the page saying so -- "General and Operations
+        # Managers · $47.42/hr" printed without its wage, and a label broke off
+        # mid-clause. Raising the type from 6.5pt made it worse before
+        # shortLabel and a wider label track made it go away. On a document
+        # that leaves the tool, text silently dropped is worse than a short bar.
+        chopped = pg.evaluate("""() => [...document.querySelectorAll('.rpage .rbl')]
+            .filter((e) => e.scrollWidth - e.clientWidth > 1)
+            .map((e) => e.textContent.trim().slice(0, 46))""")
+        pg.emulate_media(media="screen")
+        pg.set_viewport_size({"width": 1600, "height": 1200})
+        pg.wait_for_timeout(260)
+
+        if chopped:
+            fails.append("printed %s cuts %d bar label(s) off: %s"
+                         % (label, len(chopped), chopped[:3]))
+
+        under = sorted({(round(s["px"] / PT, 2), s["cls"]) for s in small
+                        if s["px"] / PT < FLOOR - 0.01})
+        least = min((s["px"] for s in small), default=0) / PT
+        if under:
+            fails.append("printed %s sets text below %.1fpt: %s"
+                         % (label, FLOOR, under[:4]))
+        elif not chopped:
+            print("  print type / %-22s smallest is %.1fpt across %d elements"
+                  % (label, least, len(small)))
+
+    # ---- 4e. the one-pager on screen ---------------------------------
+    # Three things a reader meets before any figure does, each of which had
+    # gone wrong while every arithmetic check above stayed green: labels that
+    # wrapped mid-phrase, small print below the contrast floor, and a finding
+    # left alone in its row with an empty track beside it.
+    print()
+    for label in ["Vermont", "A labor market area", "An occupation group", "A VSCS program"]:
+        pick_chip(pg, "Scope", label)
+        pg.wait_for_timeout(430)
+        got = pg.evaluate("""() => {
+          const lum = (c) => {
+            const f = (x) => { x /= 255; return x <= 0.04045 ? x / 12.92
+                                      : Math.pow((x + 0.055) / 1.055, 2.4); };
+            return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+          };
+          // parseFloat, not Number: the last component of "rgb(119, 124, 129)"
+          // splits as " 129)", Number gives NaN, every ratio came out NaN, and
+          // `NaN < 4.5` is false -- so this reported that the small print
+          // cleared the floor no matter what colour it actually was.
+          const rgb = (s) => s.slice(s.indexOf('(') + 1).split(',').slice(0, 3)
+                              .map((v) => parseFloat(v));
+          const ratio = (a, b) => { const x = lum(a), y = lum(b);
+            return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+
+          // the background actually behind the page, not an assumed white
+          let bg = [255, 255, 255];
+          for (let e = document.querySelector('.rpage'); e; e = e.parentElement) {
+            const c = getComputedStyle(e).backgroundColor;
+            if (c && c.indexOf('rgba(0, 0, 0, 0)') !== 0) { bg = rgb(c); break; }
+          }
+
+          const wrapped = [...document.querySelectorAll('.rpage .rbl')].filter((e) => {
+            const lh = parseFloat(getComputedStyle(e).lineHeight);
+            return e.getBoundingClientRect().height > lh * 1.4;
+          }).map((e) => e.textContent.trim().slice(0, 40));
+
+          const dim = [...document.querySelectorAll(
+              '.rpage .rsrc, .rpage .rtbl th, .rpage .rcell .rk, .rpage .rstat .rk,'
+              + ' .rpage .rsrclist li, .rpage .rsrclist .rfh')]
+            .map((e) => [Math.round(ratio(rgb(getComputedStyle(e).color), bg) * 100) / 100,
+                         String(e.className || e.tagName).slice(0, 20)])
+            .filter((r) => r[0] < 4.5);
+
+          const f = [...document.querySelectorAll('.rpage .rfnd')]
+            .map((e) => Math.round(e.getBoundingClientRect().width));
+          const full = f.length ? Math.max(...f) : 0;
+          const narrow = f.filter((w) => w < full * 0.75).length;
+
+          return { wrapped, dim, n: f.length, narrow, wide: f.length - narrow,
+                   lab: document.querySelectorAll('.rpage .rbl').length };
+        }""")
+        if got["wrapped"]:
+            fails.append("%s: %d bar label(s) wrap on screen, e.g. %s"
+                         % (label, len(got["wrapped"]), got["wrapped"][:2]))
+        if got["dim"]:
+            fails.append("%s: small print under 4.5:1 on the one-pager -- %s"
+                         % (label, got["dim"][:3]))
+        # Narrow findings sit two to a row, so an odd count means one of them
+        # is alone with a column of white beside it.
+        if got["narrow"] % 2:
+            fails.append("%s: %d narrow findings, so one is left alone in its row"
+                         % (label, got["narrow"]))
+        if not (got["wrapped"] or got["dim"] or got["narrow"] % 2):
+            print("  screen / %-22s %d findings (%d paired, %d full width), "
+                  "%d labels, none wrapped, small print clears 4.5:1"
+                  % (label, got["n"], got["narrow"], got["wide"], got["lab"]))
+    pick_chip(pg, "Scope", "Vermont")
 
     # ---- 5. back to Vermont, and the rendered text stays clean
     pick_chip(pg, "Scope", "Vermont")

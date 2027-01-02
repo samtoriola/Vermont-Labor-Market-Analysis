@@ -2427,6 +2427,31 @@ thead th[aria-sort='descending'] .sortmark {
 
 .rpage { max-width: 940px; }
 
+/* The bar rows.
+   At 940px each of the two columns is about 455px wide, and the three-column
+   row left the label roughly 200 of them -- so 8 of 18 labels wrapped in the
+   middle of a phrase and the rows lost their rhythm. The deck has never had
+   this problem: its label column is 490px, which is what the same text needs.
+   This buys the one-pager that width by spending a line on it, so the name
+   reads across the track and the bar runs its full length underneath.
+   Paper keeps its own one-line rows, where a label is held with nowrap. */
+@media screen {
+  .rpage .rbars { gap: 12px; }
+  .rpage .rbar { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 11px; }
+  .rpage .rbl { grid-column: 1 / -1; color: var(--ink); }
+}
+
+/* --ink-3 is 4.21:1 on white, under the 4.5:1 floor, and here it is set at
+   10.5px. Elsewhere on the dashboard it labels a figure the reader can also
+   see; on a report that leaves the tool these lines are the only statement of
+   where a number came from, so they go to --ink-2 at 8.08:1. */
+.rpage .rsrc,
+.rpage .rtbl th,
+.rpage .rcell .rk,
+.rpage .rstat .rk,
+.rpage .rsrclist li,
+.rpage .rsrclist .rfh { color: var(--ink-2); }
+
 .rhead { border-bottom: 2px solid var(--ink); padding-bottom: 11px; }
 
 .rkick {
@@ -2489,7 +2514,9 @@ thead th[aria-sort='descending'] .sortmark {
   font-size: 15px;
   line-height: 1.45;
   color: var(--ink);
-  max-width: 92ch;
+  /* 92ch let a takeaway run the full 870px of the box, about 95 characters a
+     line. Prose stops being scannable well before that. */
+  max-width: 74ch;
 }
 .rtakes li .rn { margin-right: 0; }
 .rev {
@@ -2609,6 +2636,14 @@ thead th[aria-sort='descending'] .sortmark {
   margin: 1cqw 0 0;
   text-wrap: balance;
 }
+
+/* The two headlines in the deck that run past 185 characters. Report.js sets
+   the class; the threshold is measured, not chosen -- across 82 slides every
+   headline to 184 characters sets in three lines or fewer, and the next one
+   up is 194. Without this the 276-character headline took five lines, left
+   the body 146px for 206px of content, and clipped even after the auto-fit
+   had shrunk it to its 0.72 floor. */
+.rslide h3.long { font-size: 2.6cqw; }
 
 .rslide .rbody { flex: 1; min-height: 0; margin-top: 1.7cqw; overflow: hidden; }
 
@@ -2826,46 +2861,92 @@ thead th[aria-sort='descending'] .sortmark {
      these apply only to paper, where the budget is about 960px of content for
      a header, a figure strip, seven findings and the caveats. */
 
-  .rpage { font-size: 8pt; line-height: 1.4; }
-  .rhead { padding-bottom: 5pt; }
+  .rpage { font-size: 8pt; line-height: 1.42; }
+  .rhead { padding-bottom: 3pt; }
   .rhead h3 { font-size: 14pt; margin-top: 3pt; }
-  .rstand { font-size: 7.5pt; margin-top: 3pt; }
-  .rkick { font-size: 6pt; }
-  .rcell { padding: 4pt 5pt 5pt; }
+  .rstand { font-size: 7pt; margin-top: 2pt; }
+  .rkick { font-size: 6.5pt; }
+  .rcell { padding: 2.5pt 5pt 3pt; }
   .rcell .rv { font-size: 11pt; }
-  .rcell .rk { font-size: 5.5pt; }
+  .rcell .rk { font-size: 6pt; }
 
   .rfnds { gap: 0 16pt; }
   /* On paper every finding flows into a track: the full-width span exists for
      the screen, where the type is twice the size and a wide table would clip. */
   .rfnd.wide { grid-column: auto; }
-  .rfnd { break-inside: avoid; padding: 5pt 0 6pt; }
-  .rfnd h4 { font-size: 8pt; line-height: 1.28; }
+  .rfnd { break-inside: avoid; padding: 2pt 0 3pt; }
+  .rfnd h4 { font-size: 8.5pt; line-height: 1.28; }
   .rn { font-size: 9pt; margin-right: 4pt; }
-  .rstats { gap: 12pt; margin: 5pt 0 1pt; }
+  .rstats { gap: 12pt; margin: 4pt 0 1pt; }
   .rstat .rv { font-size: 12pt; }
-  .rstat .rk { font-size: 5.5pt; }
+  .rstat .rk { font-size: 6pt; }
 
-  .rbars { gap: 2.5pt; margin: 4pt 0 1pt; }
+  .rbars { gap: 2pt; margin: 2pt 0 1pt; }
   /* One line per bar: a wrapped label in a 345px column was costing three
      lines a row, which is most of why this ran to five pages. The label track
-     is wider than on screen so that holding it to one line truncates less. */
-  .rbar { grid-template-columns: minmax(0, 1.6fr) 1fr auto; gap: 0 6pt; }
-  .rbl { font-size: 6.5pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+     is wider than on screen so that holding it to one line truncates less.
+     Widened again from 1.6fr, and with shortLabel now applied to the name,
+     because at 1.6fr three of the Vermont report's eighteen labels were
+     losing text to the ellipsis -- one of them its wage. The bar track it
+     comes out of is still about 75pt, and every bar prints its own value, so
+     length is the comparison and not the measurement. */
+  .rbar { grid-template-columns: minmax(0, 2.9fr) 1fr auto; gap: 0 6pt; }
+  .rbl { font-size: 7.5pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rtrk { height: 6pt; }
-  .rbv { font-size: 6.5pt; }
+  .rbv { font-size: 7.5pt; }
 
-  .rtblwrap { margin: 4pt 0 1pt; }
-  .rtbl { font-size: 6.5pt; }
-  .rtbl th { font-size: 5.5pt; padding: 0 0 3pt 6pt; }
-  .rtbl td { padding: 2.5pt 0 2.5pt 6pt; }
+  .rtblwrap { margin: 2pt 0 1pt; }
+  .rtbl { font-size: 7.5pt; }
+  .rtbl th { font-size: 6.5pt; padding: 0 0 3pt 6pt; }
+  .rtbl td { padding: 1.75pt 0 1.75pt 6pt; }
 
-  .rread { margin-top: 4pt; padding-left: 5pt; border-left-width: 2pt; font-size: 7pt; line-height: 1.35; }
-  .rsrc { font-size: 5.5pt; margin-top: 4pt; }
+  .rread { margin-top: 3pt; padding-left: 5pt; border-left-width: 2pt; font-size: 7.5pt; line-height: 1.35; }
+  .rsrc { font-size: 6.5pt; margin-top: 2.5pt; }
 
-  .rfoot { margin-top: 6pt; padding-top: 5pt; }
-  .rfoot p { font-size: 5pt; line-height: 1.4; margin-bottom: 1.5pt; }
-  .rsrclist li, .rsrclist .rfh { font-size: 5pt; line-height: 1.4; margin-bottom: 1pt; }
+  .rfoot { margin-top: 3pt; padding-top: 3pt; }
+  .rfoot p { font-size: 6pt; line-height: 1.4; margin-bottom: 1.5pt; }
+  .rsrclist li, .rsrclist .rfh { font-size: 6pt; line-height: 1.4; margin-bottom: 1pt; }
+  /* Sources and notes run on, rather than standing as bullets.
+     As a bulleted pair of columns this footer took 123px -- an eighth of the
+     page -- to say where five figures came from, and it was the last thing
+     left holding the rest of the page at 5.5pt. Set as flowing lines it says
+     the same in a third of the room, and a reader checking provenance reads a
+     sentence more easily than a 6pt bullet anyway. */
+  .rsrclist ul { padding-left: 0; list-style: none; }
+  .rsrclist li { display: inline; }
+  .rsrclist li + li::before { content: ' · '; color: var(--ink-3); }
+
+  /* ---- the takeaways ----
+     Every other part of the one-pager is sized above: the header, the figure
+     strip, the findings, their bars, their tables, the footer. The takeaways
+     were not, so they printed at their 15px screen size while the body around
+     them dropped to 8pt, and six sentences took 400px of a 960px page -- more
+     than the six findings, their bars and their tables put together. That is
+     the overflow the rest of this block was shrinking to 5.5pt to absorb, and
+     sizing them here is what pays for those sizes going back up. */
+  .rtakes {
+    margin-top: 5pt;
+    padding: 4pt 7pt 1pt;
+    border-left-width: 2pt;
+  }
+  /* Two columns, as the evidence below them already is. Six takeaways in one
+     column ran 166pt down a 960pt page and left 8pt of slack at the foot --
+     close enough that one wrapped line anywhere would have pushed the
+     document onto a second sheet. Side by side they take half that, and the
+     numbering carries the order the way it does in the grid underneath. */
+  .rtakes {
+    columns: 2;
+    column-gap: 16pt;
+  }
+  .rtakes li {
+    font-size: 7.5pt;
+    line-height: 1.32;
+    margin-bottom: 2pt;
+    grid-template-columns: 15pt 1fr;
+    max-width: none;
+    break-inside: avoid;
+  }
+  .rev { font-size: 6pt; margin-top: 5pt; }
 
   /* Only the slide on screen is measured, so a scale left on one of them would
      print at that size while the rest print full size. */

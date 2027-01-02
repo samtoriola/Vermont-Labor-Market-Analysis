@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { HowTo, LwPicker, Panel } from '../ui';
 import { FORMATS, SCOPE_KINDS, CAVEATS, SOURCES, buildReport, scopeOptions } from '@/lib/report';
 import { LC } from '@/lib/data';
+import { shortLabel } from '@/lib/labels';
 import { fmt, money } from '@/lib/format';
 
 /**
@@ -76,6 +77,27 @@ function Chips({ label, options, value, onPick, id }) {
   );
 }
 
+/**
+ * Bar labels are written as "name · figure" throughout lib/report.js, and the
+ * name is the part that runs long. On paper the label track holds one line and
+ * ellipses the rest, so three of the Vermont report's eighteen labels were
+ * losing text -- "General and Operations Managers · $47.42/hr" printed without
+ * its wage, and "Business Operations Specialists, All Other · $34.48/hr" broke
+ * off mid-clause. Truncation on a document that leaves the tool is worse than
+ * a shorter bar, because nothing on the page says anything is missing.
+ *
+ * shortLabel is what every other chart here names occupations with, so the
+ * report now agrees with the tabs it was built from rather than inventing a
+ * second naming rule. Only the name is passed through it: the figure after the
+ * separator is the label's own reading and is left exactly as written.
+ */
+function barLabel(s) {
+  const str = String(s == null ? '' : s);
+  const at = str.indexOf(' · ');
+  if (at < 0) return shortLabel(str);
+  return shortLabel(str.slice(0, at)) + str.slice(at);
+}
+
 /** To-scale rows. The value is printed on every row, so no row needs the axis. */
 function Bars({ rows, twoCol }) {
   if (!rows || !rows.length) return null;
@@ -83,7 +105,7 @@ function Bars({ rows, twoCol }) {
     <div className={twoCol ? 'rbars two' : 'rbars'}>
       {rows.map((r, i) => (
         <div className="rbar" key={r.label + i}>
-          <span className="rbl">{r.label}</span>
+          <span className="rbl">{barLabel(r.label)}</span>
           <span className="rtrk">
             <span
               className="rfil"
@@ -233,7 +255,19 @@ function Stats({ stats }) {
  * this has to be decided here: a scrollbar hides the overflow from whoever
  * generates the report, and loses the columns for whoever prints it.
  */
-function Finding({ f, n }) {
+/**
+ * How many columns a table has once the brief has trimmed it.
+ *
+ * Both the layout pass in Brief and the finding itself need this, and they have
+ * to agree: if one thinks a table takes two tracks and the other thinks it
+ * takes one, the grid leaves a hole or overlaps a row.
+ */
+function briefCols(f) {
+  const t = trimCols(f.table, BRIEF_COLS).table;
+  return t ? t.cols.length : 0;
+}
+
+function Finding({ f, n, span }) {
   // Four columns was still 16px too wide for a half track at 1500px, so the
   // threshold is three: a table of four or more takes the full width.
   const col = trimCols(f.table, BRIEF_COLS);
@@ -241,7 +275,14 @@ function Finding({ f, n }) {
   const bar = trimBars(f.bars, f.twoCol ? BRIEF_BARS + 2 : BRIEF_BARS);
   // On screen a four-column table still needs the full width; on paper the
   // type is small enough that it flows into a track like everything else.
-  const wide = !!(cut.table && cut.table.cols.length > 3);
+  //
+  // Measured rather than assumed, because it is worth knowing the rule is not
+  // over-cautious: forced into a 455px track the four-column table squeezes
+  // its name column to 168px and wraps every row, "Management" included, and
+  // letting the column headings wrap frees nothing -- the numbers and their
+  // headings still take the rest. So the span stays, and Brief closes the gap
+  // it opens rather than this trying not to open one.
+  const wide = span === undefined ? !!(cut.table && cut.table.cols.length > 3) : span;
   const src = [f.src, col.note, cut.note, bar.note].filter(Boolean).join(' · ');
   return (
     <div className={wide ? 'rfnd wide' : 'rfnd'}>
@@ -294,6 +335,32 @@ function SourceList({ notes = true }) {
 }
 
 function Brief({ rep }) {
+  /**
+   * Work out which findings take both tracks before drawing any of them.
+   *
+   * A finding whose table needs the full width has to start a row, so the
+   * narrow one before it can be left alone with a column of white beside it.
+   * That is what happened to the Vermont report: finding 05 sat by itself and
+   * about 470px of nothing ran down the page between its bars and the footer.
+   * Giving that stranded one the full width as well closes the gap and costs
+   * nothing -- its bars simply get the width the page already was not using.
+   *
+   * Paper is untouched: the print rules set .rfnd.wide back to one track, so
+   * there every finding flows and there is no row to strand anyone in.
+   */
+  const spans = [];
+  let col = 0;
+  rep.findings.forEach((f, i) => {
+    if (briefCols(f) > 3) {
+      if (col === 1) spans[i - 1] = true;
+      spans[i] = true;
+      col = 0;
+    } else {
+      spans[i] = false;
+      col = (col + 1) % 2;
+    }
+  });
+
   return (
     <div className="rpage">
       <div className="rhead">
@@ -328,7 +395,7 @@ function Brief({ rep }) {
       <div className="rev">The evidence</div>
       <div className="rfnds">
         {rep.findings.map((f, i) => (
-          <Finding key={f.id} f={f} n={i + 1} />
+          <Finding key={f.id} f={f} n={i + 1} span={spans[i]} />
         ))}
       </div>
 
@@ -413,12 +480,22 @@ function Slides({ rep }) {
 
   rep.findings.forEach((f, i) => {
     const cut = trimForSlide(f.table);
+    const head = f.take || f.head;
     frames.push(
       slide(
         i + 1,
         <>
           <div className="rsk">{'Takeaway ' + String(i + 1).padStart(2, '0') + ' · ' + f.head}</div>
-          <h3>{f.take || f.head}</h3>
+          {/* A long headline is taken off the body, and the body is what runs
+              out. Measured over 82 slides across all four scopes: every
+              headline up to 184 characters sets in three lines or fewer, and
+              only two in the whole deck go past it -- one at 194 and one at
+              276. That last one set five lines, left 146px of body for 206px
+              of content, drove the fit scale to its 0.72 floor and clipped
+              anyway. Setting those two a step smaller gives the body the line
+              back, and a slightly smaller headline reads better than a chart
+              with its last row cut off. */}
+          <h3 className={head.length > 185 ? 'long' : undefined}>{head}</h3>
           <div className="rbody">
             {/* i is the finding's index; this is slide i + 1, because the
                 title slide is 0. Attaching the ref on `i === at` put it on a
